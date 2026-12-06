@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Precursor Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a documentation page with a sticky section outline on wide screens, one column on phones.
+   Subject: CMS nursing-home inspection data; the accent is the "harm" band of the scope/severity grid. */
+:root {
+  --bg: #f7f8f6;
+  --surface: #ffffff;
+  --fg: #1c2321;
+  --muted: #5b6662;
+  --rule: #d9dedb;
+  --accent: #1f6f5c;
+  --accent-soft: #e3efea;
+  --harm: #b5542a;
+  --harm-soft: #f6e4da;
+  --ij: #8c2b1f;
+  --code-bg: #eef1ef;
+  --font-body: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --step--1: 0.82rem;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: 1.5rem;
+  --step-3: 2.1rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121615; --surface: #1a201e; --fg: #e4e9e6; --muted: #9aa6a1; --rule: #2d3532;
+    --accent: #6cc2a8; --accent-soft: #1f3530; --harm: #e08a5f; --harm-soft: #3a2519; --ij: #f0a090;
+    --code-bg: #20272a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121615; --surface: #1a201e; --fg: #e4e9e6; --muted: #9aa6a1; --rule: #2d3532;
+  --accent: #6cc2a8; --accent-soft: #1f3530; --harm: #e08a5f; --harm-soft: #3a2519; --ij: #f0a090;
+  --code-bg: #20272a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: var(--step-0);
+  line-height: 1.6; margin: 0;
+}
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+header.site { border-bottom: 1px solid var(--rule); background: var(--surface); }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-block: 18px; }
+.brand { font-weight: 800; letter-spacing: -0.01em; font-size: var(--step-1); }
+.brand small { display: block; font-weight: 400; color: var(--muted); font-size: var(--step--1); letter-spacing: 0; }
+.meta { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-block: 36px 64px; }
+nav.outline { align-self: start; }
+nav.outline h2 { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 10px; }
+nav.outline ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: o; }
+nav.outline li { counter-increment: o; }
+nav.outline a {
+  display: flex; gap: 10px; align-items: baseline; padding: 6px 10px; border-radius: 6px; color: var(--fg); text-decoration: none;
+}
+nav.outline a::before { content: counter(o); font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); width: 1ch; }
+nav.outline a:hover { background: var(--accent-soft); }
+nav.outline a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+nav.outline a:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.status { margin-left: auto; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.status.done { color: var(--accent); }
+main { min-width: 0; }
+main section.page > * + * { margin-top: 0; }
+h1 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; text-wrap: balance; }
+.lede { font-size: var(--step-1); color: var(--muted); max-width: 62ch; margin: 0 0 32px; }
+h2 { font-size: var(--step-2); letter-spacing: -0.01em; margin: 48px 0 12px; text-wrap: balance; }
+h3 { font-size: var(--step-1); margin: 28px 0 8px; }
+p, li { max-width: 68ch; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+.table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; background: var(--bg); }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin: 20px 0; }
+.facts div { background: var(--surface); padding: 14px 16px; }
+.facts b { display: block; font-size: var(--step-2); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.facts span { font-size: var(--step--1); color: var(--muted); }
+.grid-sev { display: grid; grid-template-columns: auto repeat(3, 64px); gap: 4px; align-items: center; font-family: var(--font-mono); font-size: var(--step--1); margin: 12px 0; }
+.grid-sev .cell { height: 34px; display: grid; place-items: center; border-radius: 4px; background: var(--code-bg); color: var(--muted); font-weight: 600; }
+.grid-sev .cell.harm { background: var(--harm-soft); color: var(--harm); }
+.grid-sev .cell.ij { background: var(--harm); color: var(--surface); }
+.grid-sev .lab { color: var(--muted); padding-right: 8px; }
+.grid-sev .lab.hd { padding-right: 0; text-align: center; font-size: 0.68rem; }
+.sev-wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+.sev-wrap p { margin: 0; flex: 1 1 260px; min-width: 0; }
+.diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0; }
+.diagram pre { margin: 0; }
+.diagram.arch { padding: 12px; background: #ffffff; }
+.arch-scroll { overflow-x: auto; }
+.arch-svg { display: block; width: 100%; min-width: 900px; height: auto; }
+.diagram.arch figcaption { color: #5f6368; }
+/* interactive architecture diagram */
+.arch-svg .stage { cursor: pointer; outline: none; }
+.arch-svg .stage .lbl { font-size: 17px; }
+.arch-svg .stage .cap { font-size: 13.5px; }
+@media (min-width: 900px) {
+  /* the architecture figure and its panel use the full page width, under the outline */
+  main .diagram.arch, main .stage-tabs, main .stage-panel { margin-left: -268px; }
+  .arch-svg { min-width: 0; }
+}
+.arch-svg .stage .stage-tile { transition: fill .15s, stroke .15s; }
+.arch-svg .stage:hover .stage-tile { stroke: #1a73e8; }
+.arch-svg .stage:focus-visible .stage-tile { stroke: #1a73e8; stroke-width: 3; }
+.arch-svg .stage.active .stage-tile { stroke: #1a73e8; stroke-width: 2.5; fill: #e8f0fe; }
+.arch-svg .more { fill: #ffffff; stroke: #9aa0a6; stroke-width: 1; }
+.arch-svg .more-plus { stroke: #5f6368; stroke-width: 1.6; stroke-linecap: round; }
+.arch-svg .stage.active .more { fill: #1a73e8; stroke: #1a73e8; }
+.arch-svg .stage.active .more-plus { stroke: #ffffff; }
+.arch-svg .flowing { stroke-dasharray: 9 6; animation: pi-flow 0.9s linear infinite; }
+@keyframes pi-flow { to { stroke-dashoffset: -15; } }
+.stage-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
+.stage-tabs button {
+  font: inherit; font-size: 0.88rem; font-weight: 600; padding: 7px 14px 7px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--rule); background: var(--surface); color: var(--fg); display: inline-flex; align-items: center; gap: 8px;
+}
+.stage-tabs button i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.stage-tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.stage-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stage-panel { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 18px 20px; margin: 8px 0 16px; }
+.stage-panel h4 { margin: 0 0 4px; font-size: var(--step-1); display: flex; align-items: center; gap: 10px; }
+.stage-panel h4 i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.stage-panel > p { margin: 0 0 14px; color: var(--muted); }
+.substeps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; counter-reset: sub; }
+.substeps li {
+  position: relative; counter-increment: sub; min-width: 0;
+  border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px 10px 12px; background: var(--bg);
+  transition: border-color .3s, background .3s, box-shadow .3s;
+}
+.substeps li::before {
+  content: counter(sub); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--muted);
+  display: block; margin-bottom: 2px;
+}
+.substeps li b { display: block; font-size: 0.92rem; }
+.substeps li span { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.substeps li code { font-size: 0.76rem; overflow-wrap: anywhere; }
+.substeps li.now { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
+.stage-io { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 20px; margin: 0; }
+.stage-io div { min-width: 0; }
+.stage-io dt { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.stage-io dd { margin: 2px 0 0; font-size: 0.88rem; }
+@media (prefers-reduced-motion: reduce) {
+  .arch-svg .flowing { animation: none; stroke-dasharray: none; }
+  .substeps li { transition: none; }
+}
+/* interactive DAG diagram */
+.dag-svg .dg-name { font-family: Consolas, "Cascadia Mono", monospace; font-size: 11px; fill: #202124; }
+.dag-svg .dg-asset { font-family: Consolas, "Cascadia Mono", monospace; font-size: 10.5px; fill: #1a73e8; }
+.dag-svg .dg-mapped { font-size: 12px; font-weight: 700; fill: #5f6368; }
+.dag-svg .dg-teardown { fill: none; stroke: #6b5ba8; stroke-width: 1.4; stroke-dasharray: 3 4; marker-end: url(#ah); }
+.dag-svg .dg-status { fill: #dadce0; }
+.dag-svg .task { cursor: pointer; outline: none; }
+.dag-svg .task .task-tile { transition: fill .2s, stroke .2s; }
+.dag-svg .task:hover .task-tile { stroke: #1a73e8; }
+.dag-svg .task:focus-visible .task-tile { stroke: #1a73e8; stroke-width: 3; }
+.dag-svg .task.active .task-tile { fill: #e8f0fe; stroke: #1a73e8; stroke-width: 2.5; }
+.dag-svg .task.planned .dg-status { fill: none; stroke: #9aa0a6; stroke-dasharray: 2 2; }
+.dag-svg .task.dg-run .task-tile { stroke: #34a853; stroke-width: 2.5; }
+.dag-svg .task.dg-run .dg-status { fill: #34a853; animation: dg-pulse 0.9s ease-in-out infinite; }
+.dag-svg .task.dg-ok .dg-status { fill: #188038; }
+@keyframes dg-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .dag-svg .task.dg-run .dg-status { animation: none; } }
+.stage-tabs button small { font-weight: 400; color: var(--muted); }
+.stage-tabs button code { background: none; padding: 0; }
+figcaption { font-size: var(--step--1); color: var(--muted); margin-top: 6px; }
+.flow { font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5; white-space: pre; color: var(--fg); }
+ul.mods { padding-left: 1.1rem; display: grid; gap: 6px; }
+ul.mods code { white-space: nowrap; }
+.note { border-left: 3px solid var(--harm); background: var(--harm-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; max-width: 68ch; }
+.videos { display: grid; gap: 32px; }
+.videos figure { margin: 0; }
+.videos video, .modeling-fig img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; background: #000; display: block; }
+.modeling-fig img { background: var(--surface); }
+.videos figcaption, .modeling-fig figcaption { color: var(--muted); font-size: var(--step--1); margin-top: 8px; }
+.upcoming { border: 1px dashed var(--rule); border-radius: 8px; padding: 20px; color: var(--muted); background: var(--surface); }
+.pill { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: middle; }
+.pill.wip { background: var(--code-bg); color: var(--muted); }
+details.cols { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); margin: 8px 0; }
+details.cols > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style-position: inside; }
+details.cols > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+details.cols .count { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); font-weight: 400; margin-left: 6px; }
+details.cols .table { margin: 0; border: none; border-top: 1px solid var(--rule); border-radius: 0 0 8px 8px; }
+td.muted { color: var(--muted); font-style: italic; }
+footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--step--1); }
+footer .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+@media (max-width: 820px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px 48px; }
+  nav.outline { position: static; }
+  nav.outline ol { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<style>img{max-width:100%} [hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">Precursor Intelligence<small>IE7275 MLOps · Northeastern University · Fall 2026</small></div>
+    <div class="meta">gold V = 2026-08 · branch <code>dev</code></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="outline" aria-label="Project outline">
+    <h2>Outline</h2>
+    <ol>
+      <li><a href="#videos">Videos <span class="status done">new</span></a></li>
+      <li><a href="#introduction">Introduction <span class="status done">done</span></a></li>
+      <li><a href="#scoping">Scoping <span class="status done">done</span></a></li>
+      <li><a href="#data">Data <span class="status done">done</span></a></li>
+      <li><a href="#modeling">Modeling <span class="status done">done</span></a></li>
+      <li><a href="#deployment">Deployment <span class="status">later</span></a></li>
+      <li><a href="#monitoring">Monitoring <span class="status">later</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- 0. Videos -->
+    <section class="page" id="page-videos" data-page="videos" hidden>
+      <h1>Videos</h1>
+      <p class="lede">A one-minute product film, and a three-minute walkthrough of how the whole system is built.</p>
+      <div class="videos">
+        <figure>
+          <h2>Product video (1:00)</h2>
+          <video controls preload="metadata" playsinline poster="assets/videos/product.jpg" src="assets/videos/product.mp4"></video>
+          <figcaption>What an underwriter sees: the risk book, a facility's score and its drivers, and a brief whose every claim resolves to a CMS record.</figcaption>
+        </figure>
+        <figure>
+          <h2>MLOps walkthrough (2:55)</h2>
+          <video controls preload="metadata" playsinline poster="assets/videos/walkthrough.jpg" src="assets/videos/walkthrough.mp4"></video>
+          <figcaption>Seven chapters: problem, data pipeline, Airflow orchestration, ML pipeline, agents, serving and CI/CD, and the app.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 1. Introduction -->
+    <section class="page" id="page-introduction" data-page="introduction" hidden>
+      <h1>Introduction</h1>
+      <p class="lede">Every month, a calibrated probability that each U.S. nursing home will receive a serious health citation in the next 12 months, for long-term-care liability insurers.</p>
+      <p>Insurers price and underwrite nursing-home liability cover once a year, but the risk moves between renewals. Federal inspectors already record the warning signs: citation history, how overdue a home's next inspection is, staffing levels and turnover, fines and quality measures. CMS publishes all of it monthly as open data.</p>
+      <p>Precursor Intelligence turns those monthly releases into one score per home per month. Facility scores roll up to the operator (chain) account, and each score comes with the evidence behind it.</p>
+      <div class="facts" role="list">
+        <div role="listitem"><b>~15,300</b><span>CMS-certified homes scored</span></div>
+        <div role="listitem"><b>Monthly</b><span>new score per home</span></div>
+        <div role="listitem"><b>12 months</b><span>prediction horizon (6 as a secondary)</span></div>
+        <div role="listitem"><b>Airflow 3 · GCP</b><span>orchestration and cloud</span></div>
+      </div>
+      <h2>Stack</h2>
+      <p>Python 3.11/3.12 with <code>uv</code>, Polars on Parquet, Airflow 3 with one Docker image per task, Google Cloud Storage, DVC for data versioning, LightGBM for the model and four Pydantic AI agents that explain scores. Every layer is files on one object store: local disk in development, GCS in test and production.</p>
+    </section>
+
+    <!-- 2. Scoping -->
+    <section class="page" id="page-scoping" data-page="scoping" hidden>
+      <h1>Scoping</h1>
+      <p class="lede">What we predict, the two rules that keep the prediction honest, and how we judge it.</p>
+      <h2>1. Prediction targets</h2>
+      <div class="table"><table>
+        <thead><tr><th>Label</th><th>Definition</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>y_g12</code></td><td>Any health citation with scope/severity G–L on a survey dated in the next 12 months</td><td>Primary model</td></tr>
+          <tr><td><code>y_g6</code></td><td>The same over 6 months</td><td>Between-renewal early warning</td></tr>
+          <tr><td><code>y_pen12</code></td><td>Any fine or payment denial in the next 12 months</td><td>Built for comparison; role still open</td></tr>
+        </tbody>
+      </table></div>
+      <h2>2. The two leakage rules</h2>
+      <ol>
+        <li><b>Features</b> for month t use only what CMS had published in the release of month t (plus t−6 and t−12 for change features), so a record posted late can never leak in.</li>
+        <li><b>Labels</b> count only events dated strictly after the release date and within the horizon. They come from ledgers that union every release, because closed homes and old inspection cycles drop out of later files.</li>
+      </ol>
+      <h2>3. Success criteria</h2>
+      <p>Calibrated probabilities (the product is priced on them), precision in the top 5% of homes, recall and PR-AUC, and per-slice metrics so no kind of home is scored worse than the others.</p>
+    </section>
+
+    <!-- 3. Data -->
+    <section class="page" id="page-data" data-page="data" hidden>
+      <h1>Data</h1>
+      <p class="lede">From 67 monthly CMS archive zips to one point-in-time facility × month training table, rebuilt by a five-node Airflow DAG.</p>
+
+      <h2 id="d1">1. Dataset Information</h2>
+      <p>The data is the CMS <a href="https://data.cms.gov/provider-data/topics/nursing-homes" rel="noopener">Nursing Home Compare</a> open data (Care Compare / Provider Data Catalog). CMS republishes it every month as one release, a <em>vintage</em>, holding every certified nursing home's provider record, its health citations over about three inspection cycles, inspection dates, penalties over three years and quality measures. We use the vintages from 2021-01 to 2026-08.</p>
+      <p>The month a release describes is read from the <code>Processing Date</code> inside the files, never from the zip's file name: the zip date is usually the following month, and one month can arrive in two zips. Facilities are identified by their CMS Certification Number (CCN), always kept as 6-character text because about 1.8% are alphanumeric (for example <code>01A193</code>).</p>
+
+      <div class="sev-wrap">
+        <div class="grid-sev" role="img" aria-label="CMS scope and severity grid: letters A to L; G to I are actual harm, J to L are immediate jeopardy">
+          <span></span><span class="lab hd">isolated</span><span class="lab hd">pattern</span><span class="lab hd">widespread</span>
+          <span class="lab">immediate jeopardy</span><span class="cell ij">J</span><span class="cell ij">K</span><span class="cell ij">L</span>
+          <span class="lab">actual harm</span><span class="cell harm">G</span><span class="cell harm">H</span><span class="cell harm">I</span>
+          <span class="lab">potential harm</span><span class="cell">D</span><span class="cell">E</span><span class="cell">F</span>
+          <span class="lab">minimal harm</span><span class="cell">A</span><span class="cell">B</span><span class="cell">C</span>
+        </div>
+        <p><b>What we predict.</b> Every health citation carries a scope/severity letter. The target is a citation in the <b>G–L</b> band: actual harm to a resident (G, H, I) or immediate jeopardy (J, K, L). About 27% of labelled home-months see one within 12 months.</p>
+      </div>
+
+      <h2 id="d2">2. Data Card</h2>
+      <p>The output of the data pipeline is <code>gold/facility_month_dataset</code>, partitioned by prediction month t.</p>
+      <div class="facts" role="list">
+        <div role="listitem"><b>578,975</b><span>rows (home × month)</span></div>
+        <div role="listitem"><b>15,274</b><span>homes</span></div>
+        <div role="listitem"><b>39</b><span>monthly partitions, 2023-01 → 2026-08</span></div>
+        <div role="listitem"><b>107</b><span>columns</span></div>
+        <div role="listitem"><b>95</b><span>registered features (90 for the model)</span></div>
+      </div>
+      <div class="table"><table>
+        <thead><tr><th>Column group</th><th>Role</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>ccn</code>, <code>t</code></td><td>Key</td><td>String</td><td>Facility and prediction month (<code>YYYY-MM</code>); one row per pair</td></tr>
+          <tr><td>Survey timing (9)</td><td>Feature</td><td>Float, Int, Bool</td><td>Days since the last standard survey, days until it is due (456-day interval), overdue flag, surveys in 36 months</td></tr>
+          <tr><td>Citations (26)</td><td>Feature</td><td>Int, Float</td><td>Citation counts by severity band and category over 12 and 24 months, severity points, worst severity on the last two surveys</td></tr>
+          <tr><td>Enforcement (7)</td><td>Feature</td><td>Int, Float</td><td>Fines and payment denials over 36 months: counts, amounts, recency</td></tr>
+          <tr><td>Facility and staffing (47)</td><td>Feature</td><td>Float, String, Bool</td><td>Beds, ownership, hours per resident day by role, turnover, star sub-ratings, CMS footnotes, and their 6- and 12-month changes</td></tr>
+          <tr><td>Context (6)</td><td>Feature</td><td>Float, String</td><td>The state's G+ rate and median staffing, the home relative to its state, the star-rating era and the 2025-10 penalty regime</td></tr>
+          <tr><td><code>y_g12</code>, <code>y_g6</code>, <code>y_pen12</code></td><td>Label</td><td>Int8</td><td>1 or 0; null when the window has not matured or the home closed</td></tr>
+          <tr><td><code>status_*</code></td><td>Label status</td><td>String</td><td><code>positive</code>, <code>negative</code>, <code>immature</code> or <code>censored</code></td></tr>
+          <tr><td><code>split_*</code></td><td>Split</td><td>String</td><td><code>train</code>, <code>calib</code>, <code>purge</code>, <code>test</code> or <code>score</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>Quality-measure features (MDS and Claims) are ingested and in silver; their family joins gold after the measure selection is approved. The overall star rating and <code>chain_id</code> are kept for slicing and the product, never as model features.</p>
+
+      <h3 id="d2-columns">All 107 columns</h3>
+      <p>Every column of <code>facility_month_dataset</code>, read from the 2026-08 partition. <b>Use</b> comes from <code>configs/feature_registry.yaml</code>: <i>model</i> features train the model; <i>ablation</i> (the star ratings) and <i>product</i> (<code>chain_id</code>) never do. <b>Formula</b> is the registry's own short definition.</p>
+      <details class="cols" open>
+        <summary>Keys and date <span class="count">3</span></summary>
+        <div class="table"><table>
+          <thead><tr><th class="num">#</th><th>Column</th><th>Type</th><th>Use</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td><code>ccn</code></td><td>String</td><td>key</td><td>CMS Certification Number (6-character text)</td></tr>
+            <tr><td class="num">2</td><td><code>t</code></td><td>String</td><td>key</td><td>Prediction month (YYYY-MM)</td></tr>
+            <tr><td class="num">3</td><td><code>cutoff_date</code></td><td>Date</td><td>key</td><td>Release date of vintage t: the 1st of the month</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <details class="cols">
+        <summary>Survey timing <span class="count">9</span></summary>
+        <div class="table"><table>
+          <thead><tr><th class="num">#</th><th>Column</th><th>Type</th><th>Use</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td class="num">4</td><td><code>days_since_last_std</code></td><td>Float64</td><td>model</td><td>DATEDIFF(cutoff, MAX(date)); all history in the file; Type = Health Standard</td></tr>
+            <tr><td class="num">5</td><td><code>days_to_std_due</code></td><td>Float64</td><td>model</td><td>456 − DATEDIFF; all history; Type = Health Standard</td></tr>
+            <tr><td class="num">6</td><td><code>std_overdue</code></td><td>Boolean</td><td>model</td><td>FLAG (&gt; 456 days); all history; Type = Health Standard</td></tr>
+            <tr><td class="num">7</td><td><code>n_std_36m</code></td><td>Int64</td><td>model</td><td>COUNT DISTINCT; 36 months before cutoff; Type = Health Standard</td></tr>
+            <tr><td class="num">8</td><td><code>n_complaint_surveys_cited_12m</code></td><td>Int64</td><td>model</td><td>COUNT DISTINCT; 12 months; Type = Health Complaint</td></tr>
+            <tr><td class="num">9</td><td><code>n_complaint_surveys_cited_24m</code></td><td>Int64</td><td>model</td><td>COUNT DISTINCT; 24 months; Type = Health Complaint</td></tr>
+            <tr><td class="num">10</td><td><code>n_ic_surveys_12m</code></td><td>Int64</td><td>model</td><td>COUNT DISTINCT; 12 months; Type = Infection Control</td></tr>
+            <tr><td class="num">11</td><td><code>days_since_last_complaint_survey_cited</code></td><td>Float64</td><td>model</td><td>DATEDIFF(cutoff, MAX(date)); all history; Type = Health Complaint</td></tr>
+            <tr><td class="num">12</td><td><code>no_std_on_record</code></td><td>Boolean</td><td>model</td><td>ANY (boolean); all history; Type = Health Standard</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <details class="cols">
+        <summary>Citations <span class="count">26</span></summary>
+        <div class="table"><table>
+          <thead><tr><th class="num">#</th><th>Column</th><th>Type</th><th>Use</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td class="num">13</td><td><code>n_cit_12m</code></td><td>Int64</td><td>model</td><td>COUNT; 12 months; none</td></tr>
+            <tr><td class="num">14</td><td><code>n_cit_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; none</td></tr>
+            <tr><td class="num">15</td><td><code>n_cit_AC_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; severity A, B, C</td></tr>
+            <tr><td class="num">16</td><td><code>n_cit_DF_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; severity D, E, F</td></tr>
+            <tr><td class="num">17</td><td><code>n_cit_GI_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; severity G, H, I (actual harm)</td></tr>
+            <tr><td class="num">18</td><td><code>n_cit_JL_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; severity J, K, L (immediate jeopardy)</td></tr>
+            <tr><td class="num">19</td><td><code>sev_points_12m</code></td><td>Float64</td><td>model</td><td>SUM; 12 months; none</td></tr>
+            <tr><td class="num">20</td><td><code>sev_points_24m</code></td><td>Float64</td><td>model</td><td>SUM; 24 months; none</td></tr>
+            <tr><td class="num">21</td><td><code>sev_points_per_bed_24m</code></td><td>Float64</td><td>model</td><td>RATIO; 24 months; none</td></tr>
+            <tr><td class="num">22</td><td><code>max_sev_last_std</code></td><td>Float64</td><td>model</td><td>MAX; last standard survey; citations dated on the latest standard survey</td></tr>
+            <tr><td class="num">23</td><td><code>gplus_last_std</code></td><td>Boolean</td><td>model</td><td>ANY (boolean); last standard survey; latest standard survey</td></tr>
+            <tr><td class="num">24</td><td><code>max_sev_prev_std</code></td><td>Float64</td><td>model</td><td>MAX; previous standard survey; citations on the second-latest standard survey</td></tr>
+            <tr><td class="num">25</td><td><code>gplus_prev_std</code></td><td>Boolean</td><td>model</td><td>ANY (boolean); previous standard survey; previous standard survey</td></tr>
+            <tr><td class="num">26</td><td><code>n_gplus_surveys_36m</code></td><td>Int64</td><td>model</td><td>COUNT DISTINCT; 36 months; severity G–L</td></tr>
+            <tr><td class="num">27</td><td><code>days_since_last_gplus</code></td><td>Float64</td><td>model</td><td>DATEDIFF(cutoff, MAX(date)); all history; severity G–L</td></tr>
+            <tr><td class="num">28</td><td><code>n_complaint_cit_12m</code></td><td>Int64</td><td>model</td><td>COUNT; 12 months; Complaint Deficiency = Y</td></tr>
+            <tr><td class="num">29</td><td><code>n_complaint_gplus_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; complaint AND G–L</td></tr>
+            <tr><td class="num">30</td><td><code>n_ic_cit_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; category Infection Control OR IC flag = Y</td></tr>
+            <tr><td class="num">31</td><td><code>n_cat_abuse_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; category = Freedom from Abuse, Neglect, and Exploitation</td></tr>
+            <tr><td class="num">32</td><td><code>n_cat_qol_care_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; category = Quality of Life and Care</td></tr>
+            <tr><td class="num">33</td><td><code>n_cat_assessment_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; category = Resident Assessment and Care Planning</td></tr>
+            <tr><td class="num">34</td><td><code>n_cat_nursing_physician_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; category = Nursing and Physician Services</td></tr>
+            <tr><td class="num">35</td><td><code>n_cat_resident_rights_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; category = Resident Rights</td></tr>
+            <tr><td class="num">36</td><td><code>n_cat_administration_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; category = Administration</td></tr>
+            <tr><td class="num">37</td><td><code>n_repeat_tags_last_std</code></td><td>Float64</td><td>model</td><td>COUNT; last two standard surveys; tags on the last AND previous standard surveys</td></tr>
+            <tr><td class="num">38</td><td><code>n_uncorrected</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; status &#x27;plan of correction&#x27; / &#x27;no plan of correction&#x27; in the month-t file</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <details class="cols">
+        <summary>Enforcement <span class="count">7</span></summary>
+        <div class="table"><table>
+          <thead><tr><th class="num">#</th><th>Column</th><th>Type</th><th>Use</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td class="num">39</td><td><code>n_fines_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; Type = Fine</td></tr>
+            <tr><td class="num">40</td><td><code>fine_dollars_24m</code></td><td>Float64</td><td>model</td><td>SUM → log1p; 24 months; Type = Fine</td></tr>
+            <tr><td class="num">41</td><td><code>max_fine_24m</code></td><td>Float64</td><td>model</td><td>MAX; 24 months; Type = Fine</td></tr>
+            <tr><td class="num">42</td><td><code>n_denials_24m</code></td><td>Int64</td><td>model</td><td>COUNT; 24 months; Type = Payment Denial</td></tr>
+            <tr><td class="num">43</td><td><code>denial_days_24m</code></td><td>Float64</td><td>model</td><td>SUM; 24 months; Type = Payment Denial</td></tr>
+            <tr><td class="num">44</td><td><code>any_penalty_36m</code></td><td>Boolean</td><td>model</td><td>ANY (boolean); 36 months; any penalty</td></tr>
+            <tr><td class="num">45</td><td><code>days_since_last_penalty</code></td><td>Float64</td><td>model</td><td>DATEDIFF(cutoff, MAX(date)); all history in file; any penalty</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <details class="cols">
+        <summary>Facility and staffing <span class="count">47</span></summary>
+        <div class="table"><table>
+          <thead><tr><th class="num">#</th><th>Column</th><th>Type</th><th>Use</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td class="num">46</td><td><code>certified_beds</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">47</td><td><code>occupancy</code></td><td>Float64</td><td>model</td><td>RATIO; snapshot at t</td></tr>
+            <tr><td class="num">48</td><td><code>ownership_group</code></td><td>String</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">49</td><td><code>provider_type</code></td><td>String</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">50</td><td><code>state</code></td><td>String</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">51</td><td><code>resident_family_council</code></td><td>String</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">52</td><td><code>sprinkler_status</code></td><td>String</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">53</td><td><code>provider_in_hospital</code></td><td>Boolean</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">54</td><td><code>ccrc</code></td><td>Boolean</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">55</td><td><code>facility_age_years</code></td><td>Float64</td><td>model</td><td>DATEDIFF(cutoff, MAX(date)); snapshot at t</td></tr>
+            <tr><td class="num">56</td><td><code>sff_status</code></td><td>String</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">57</td><td><code>abuse_icon</code></td><td>Boolean</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">58</td><td><code>changed_ownership_12m</code></td><td>Boolean</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">59</td><td><code>most_recent_inspection_over_2y</code></td><td>Boolean</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">60</td><td><code>hprd_aide</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">61</td><td><code>hprd_lpn</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">62</td><td><code>hprd_rn</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">63</td><td><code>hprd_total</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">64</td><td><code>hprd_weekend_total</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">65</td><td><code>hprd_weekend_rn</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">66</td><td><code>hprd_pt</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">67</td><td><code>adj_hprd_rn</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">68</td><td><code>adj_hprd_total</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">69</td><td><code>rn_share</code></td><td>Float64</td><td>model</td><td>RATIO; snapshot at t</td></tr>
+            <tr><td class="num">70</td><td><code>weekend_gap</code></td><td>Float64</td><td>model</td><td>DIFF; snapshot at t</td></tr>
+            <tr><td class="num">71</td><td><code>turnover_total</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">72</td><td><code>turnover_rn</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">73</td><td><code>admin_departures</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">74</td><td><code>turnover_total_fn</code></td><td>String</td><td>model</td><td>MAP code → reason; snapshot at t</td></tr>
+            <tr><td class="num">75</td><td><code>turnover_rn_fn</code></td><td>String</td><td>model</td><td>MAP code → reason; snapshot at t</td></tr>
+            <tr><td class="num">76</td><td><code>admin_departures_fn</code></td><td>String</td><td>model</td><td>MAP code → reason; snapshot at t</td></tr>
+            <tr><td class="num">77</td><td><code>reported_staffing_fn</code></td><td>String</td><td>model</td><td>MAP code → reason; snapshot at t</td></tr>
+            <tr><td class="num">78</td><td><code>pt_staffing_fn</code></td><td>String</td><td>model</td><td>MAP code → reason; snapshot at t</td></tr>
+            <tr><td class="num">79</td><td><code>staffing_rating_fn</code></td><td>String</td><td>model</td><td>MAP code → reason; snapshot at t</td></tr>
+            <tr><td class="num">80</td><td><code>qm_rating_fn</code></td><td>String</td><td>model</td><td>MAP code → reason; snapshot at t; measure = rating</td></tr>
+            <tr><td class="num">81</td><td><code>avg_residents_per_day_fn</code></td><td>String</td><td>model</td><td>MAP code → reason; snapshot at t</td></tr>
+            <tr><td class="num">82</td><td><code>health_inspection_rating_fn</code></td><td>String</td><td class="muted">ablation</td><td>MAP code → reason; snapshot at t</td></tr>
+            <tr><td class="num">83</td><td><code>overall_rating_fn</code></td><td>String</td><td class="muted">ablation</td><td>MAP code → reason; snapshot at t</td></tr>
+            <tr><td class="num">84</td><td><code>staffing_rating</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">85</td><td><code>qm_rating</code></td><td>Float64</td><td>model</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">86</td><td><code>health_inspection_rating</code></td><td>Float64</td><td class="muted">ablation</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">87</td><td><code>overall_rating</code></td><td>Float64</td><td class="muted">ablation</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">88</td><td><code>chain_id</code></td><td>String</td><td class="muted">product</td><td>AS-IS (1:1); snapshot at t</td></tr>
+            <tr><td class="num">89</td><td><code>d6_hprd_total</code></td><td>Float64</td><td>model</td><td>DIFF (t vs t−k); t vs t−6 months</td></tr>
+            <tr><td class="num">90</td><td><code>d6_hprd_rn</code></td><td>Float64</td><td>model</td><td>DIFF (t vs t−k); t vs t−6 months</td></tr>
+            <tr><td class="num">91</td><td><code>d12_hprd_total</code></td><td>Float64</td><td>model</td><td>DIFF (t vs t−k); t vs t−12 months</td></tr>
+            <tr><td class="num">92</td><td><code>d12_turnover_total</code></td><td>Float64</td><td>model</td><td>DIFF (t vs t−k); t vs t−12 months</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <details class="cols">
+        <summary>Context <span class="count">6</span></summary>
+        <div class="table"><table>
+          <thead><tr><th class="num">#</th><th>Column</th><th>Type</th><th>Use</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td class="num">93</td><td><code>state_gplus_rate_12m</code></td><td>Float64</td><td>model</td><td>MEAN by state; 12 months; severity G–L, last 12 months</td></tr>
+            <tr><td class="num">94</td><td><code>state_median_hprd_total</code></td><td>Float64</td><td>model</td><td>MEDIAN by state; snapshot at t</td></tr>
+            <tr><td class="num">95</td><td><code>rel_hprd_total</code></td><td>Float64</td><td>model</td><td>RATIO to state median; snapshot at t</td></tr>
+            <tr><td class="num">96</td><td><code>rel_sev_points_24m</code></td><td>Float64</td><td>model</td><td>DIFF from state median; 24 months</td></tr>
+            <tr><td class="num">97</td><td><code>era</code></td><td>String</td><td>model</td><td>pre_2025_07 / 2025_07_plus</td></tr>
+            <tr><td class="num">98</td><td><code>penalty_regime_2025_10</code></td><td>Boolean</td><td>model</td><td>t &gt;= 2025-10</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <details class="cols">
+        <summary>Labels and splits <span class="count">9</span></summary>
+        <div class="table"><table>
+          <thead><tr><th class="num">#</th><th>Column</th><th>Type</th><th>Use</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td class="num">99</td><td><code>y_g12</code></td><td>Int8</td><td>label</td><td>1 / 0; null while immature or censored</td></tr>
+            <tr><td class="num">100</td><td><code>status_g12</code></td><td>String</td><td>label</td><td>positive / negative / immature / censored</td></tr>
+            <tr><td class="num">101</td><td><code>y_g6</code></td><td>Int8</td><td>label</td><td>1 / 0; null while immature or censored</td></tr>
+            <tr><td class="num">102</td><td><code>status_g6</code></td><td>String</td><td>label</td><td>positive / negative / immature / censored</td></tr>
+            <tr><td class="num">103</td><td><code>y_pen12</code></td><td>Int8</td><td>label</td><td>1 / 0; null while immature or censored</td></tr>
+            <tr><td class="num">104</td><td><code>status_pen12</code></td><td>String</td><td>label</td><td>positive / negative / immature / censored</td></tr>
+            <tr><td class="num">105</td><td><code>split_g12</code></td><td>String</td><td>label</td><td>train / calib / purge / test / score</td></tr>
+            <tr><td class="num">106</td><td><code>split_g6</code></td><td>String</td><td>label</td><td>train / calib / purge / test / score</td></tr>
+            <tr><td class="num">107</td><td><code>split_pen12</code></td><td>String</td><td>label</td><td>train / calib / purge / test / score</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+
+      <h3>Labels and splits for <code>y_g12</code></h3>
+      <p>A label is only final once late-posted records have had time to appear: 8 months for citations and 12 for penalties, measured on the archive. Labelled windows overlap, so a purge gap of H months separates training from test.</p>
+      <div class="table"><table>
+        <thead><tr><th>Split</th><th class="num">Rows</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>train</td><td class="num">90,419</td><td>Model fitting</td></tr>
+          <tr><td>calib</td><td class="num">44,959</td><td>Probability calibration</td></tr>
+          <tr><td>purge</td><td class="num">163,584</td><td>Not used: windows overlap test</td></tr>
+          <tr><td>test</td><td class="num">29,621</td><td>Held-out evaluation</td></tr>
+          <tr><td>score</td><td class="num">250,392</td><td>Recent months, label not yet mature: what the product scores</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="d3">3. Data Sources</h2>
+      <p>Seven tables of each CMS release, downloaded from the archive and current-release endpoints and checked against the CMS metastore API. Everything else in the release (ownership, fire safety, state averages, PBJ and others) is out of scope.</p>
+      <div class="table"><table>
+        <thead><tr><th>CMS table</th><th>Grain</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>Provider Information</td><td>home × release</td><td>Facility universe; facility, staffing, turnover and status features</td></tr>
+          <tr><td>Health Deficiencies</td><td>one citation</td><td>Citation-history features; the G–L labels</td></tr>
+          <tr><td>Inspection Dates</td><td>one survey</td><td>When the next inspection is due</td></tr>
+          <tr><td>Penalties</td><td>one penalty</td><td>Enforcement features; penalty labels</td></tr>
+          <tr><td>MDS Quality Measures</td><td>home × measure × release</td><td>Clinical-risk features (falls, pressure ulcers, antipsychotics)</td></tr>
+          <tr><td>Medicare Claims Quality Measures</td><td>home × measure × release</td><td>Hospitalisation and ED-visit features</td></tr>
+          <tr><td>Citation Code Look-up</td><td>one F-tag</td><td>Tag → category and description</td></tr>
+        </tbody>
+      </table></div>
+      <p>The pipeline is modular: each step is one CLI command in the <code>precursor-pipeline</code> image, logic lives in <code>src/precursorintelligence/</code>, behaviour lives in <code>configs/</code> (column maps, keep-lists, value maps, labels, splits, the feature registry), and every node is idempotent, so unchanged inputs are no-ops and gold comes out byte-identical.</p>
+
+      <h2 id="d4">4. Airflow Setup</h2>
+      <p>One Airflow 3 DAG, <code>cms_nh_pipeline</code>, runs daily on the GCP VM and on demand on a laptop (CMS sends no notification). A release check that skips days with no new release is planned. Each node is a TaskGroup and each task runs one command in the pipeline image through a <code>DockerOperator</code>. A run lock keeps it to one run at a time; it is released by an Airflow teardown, so a failed run still shows as failed. Exit codes decide retries: 1 is retried, 2 (bad data) and 3 (bad config) fail at once.</p>
+      <figure class="diagram arch">
+        <div class="arch-scroll">
+<svg viewBox="0 0 1800 520" role="img" aria-label="Airflow DAG cms_nh_pipeline: task groups ingestion, bronze, silver and gold with their validation tasks, the run lock and its teardown, alerts, and planned tasks" class="arch-svg dag-svg">
+  <defs>
+    <symbol id="d-gate" viewBox="0 0 48 48"><path class="ic" d="M24 6 L42 24 L24 42 L6 24 Z M18 24 H30 M24 18 V30"/></symbol>
+    <symbol id="d-lock" viewBox="0 0 48 48"><path class="ic" d="M12 22 H36 V42 H12 Z M17 22 V15 C17 7 31 7 31 15 V22 M24 30 V34"/></symbol>
+    <symbol id="d-unlock" viewBox="0 0 48 48"><path class="ic" d="M12 22 H36 V42 H12 Z M17 22 V15 C17 7 31 7 31 12 M24 30 V34"/></symbol>
+    <symbol id="d-download" viewBox="0 0 48 48"><path class="ic" d="M24 6 V28 M15 20 L24 29 L33 20 M8 30 V40 H40 V30"/></symbol>
+    <symbol id="d-list" viewBox="0 0 48 48"><path class="ic" d="M17 12 H40 M17 24 H40 M17 36 H40 M8 12 H10 M8 24 H10 M8 36 H10"/></symbol>
+    <symbol id="d-extract" viewBox="0 0 48 48"><path class="ic" d="M8 18 H40 V40 H8 Z M8 18 L14 8 H34 L40 18 M24 24 V34 M19 29 L24 34 L29 29"/></symbol>
+    <symbol id="d-check" viewBox="0 0 48 48"><path class="ic" d="M10 8 H38 V40 H10 Z M16 18 L20 22 L27 14 M16 32 H32"/></symbol>
+    <symbol id="d-search" viewBox="0 0 48 48"><circle class="ic" cx="21" cy="21" r="12"/><path class="ic" d="M30 30 L40 40"/></symbol>
+    <symbol id="d-bell" viewBox="0 0 48 48"><path class="ic" d="M14 32 V22 C14 15 18 11 24 11 C30 11 34 15 34 22 V32 L37 35 H11 Z M21 39 C22 41 26 41 27 39"/></symbol>
+    <symbol id="d-layers" viewBox="0 0 48 48"><path class="ic" d="M24 8 L42 17 L24 26 L6 17 Z M6 25 L24 34 L42 25 M6 33 L24 42 L42 33"/></symbol>
+    <symbol id="d-filter" viewBox="0 0 48 48"><path class="ic" d="M7 9 H41 L28 25 V39 L20 43 V25 Z"/></symbol>
+    <symbol id="d-table" viewBox="0 0 48 48"><path class="ic" d="M7 9 H41 V39 H7 Z M7 18 H41 M7 27 H41 M19 18 V39 M30 18 V39"/></symbol>
+    <symbol id="d-shield" viewBox="0 0 48 48"><path class="ic" d="M24 6 L39 12 V23 C39 33 32 39 24 42 C16 39 9 33 9 23 V12 Z M17 24 L22 29 L31 19"/></symbol>
+    <symbol id="d-model" viewBox="0 0 48 48"><circle class="ic" cx="10" cy="14" r="3.5"/><circle class="ic" cx="10" cy="34" r="3.5"/><circle class="ic" cx="24" cy="24" r="3.5"/><circle class="ic" cx="38" cy="14" r="3.5"/><circle class="ic" cx="38" cy="34" r="3.5"/><path class="ic" d="M13 15 L21 22 M13 33 L21 26 M27 22 L35 15 M27 26 L35 33"/></symbol>
+  </defs>
+  <rect width="1800" height="520" fill="#ffffff"/>
+  <text x="40" y="36" class="ttl">Airflow DAG · cms_nh_pipeline</text>
+  <text x="1760" y="36" class="sub" text-anchor="end">daily on the GCP VM · manual on a laptop · max_active_runs = 1</text>
+  <line x1="40" y1="52" x2="1760" y2="52" stroke="#dadce0"/>
+
+  <!-- task group frames -->
+  <rect x="24" y="112" width="144" height="170" class="frame-dash"/>
+  <text x="36" y="130" class="grp">PLANNED</text>
+  <rect x="200" y="112" width="700" height="318" class="frame-solid"/>
+  <text x="212" y="130" class="grp">TASKGROUP · INGESTION</text>
+  <rect x="930" y="112" width="144" height="186" class="frame-solid"/>
+  <text x="942" y="130" class="grp">BRONZE</text>
+  <rect x="1110" y="112" width="144" height="318" class="frame-solid"/>
+  <text x="1122" y="130" class="grp">SILVER</text>
+  <rect x="1290" y="112" width="144" height="318" class="frame-solid"/>
+  <text x="1302" y="130" class="grp">GOLD</text>
+  <rect x="1624" y="112" width="144" height="170" class="frame-dash"/>
+  <text x="1636" y="130" class="grp">DOWNSTREAM</text>
+
+  <!-- dependencies -->
+  <path d="M152,208 H222" class="wire-planned"/>
+  <path d="M336,208 H358" class="wire flowing"/>
+  <path d="M472,208 H494" class="wire flowing"/>
+  <path d="M608,208 H622" class="wire flowing"/>
+  <path d="M744,208 H766" class="wire flowing"/>
+  <path d="M866,246 V316" class="wire flowing"/>
+  <path d="M768,356 H746" class="wire"/>
+  <path d="M880,208 H944" class="wire-acc flowing"/>
+  <path d="M1058,208 H1124" class="wire-acc flowing"/>
+  <path d="M1226,246 V316" class="wire flowing"/>
+  <path d="M1238,356 H1272 V208 H1304" class="wire-acc flowing"/>
+  <path d="M1406,246 V316" class="wire flowing"/>
+  <path d="M1418,342 H1450 V208 H1638" class="wire-planned" style="stroke:#1a73e8"/>
+  <path d="M1418,378 H1468" class="wire flowing"/>
+  <path d="M234,246 V472 H1566 V396" class="dg-teardown"/>
+  <text x="700" y="490" class="cap" text-anchor="middle">teardown of acquire_lock · runs after a failure too, never hides one</text>
+
+  <!-- asset labels -->
+  <text x="246" y="420" class="dg-asset">emits cms_nh_landing</text>
+  <text x="1002" y="286" class="dg-asset" text-anchor="middle">emits cms_nh_bronze</text>
+  <text x="1182" y="427" class="dg-asset" text-anchor="middle">emits cms_nh_silver</text>
+  <text x="1362" y="427" class="dg-asset" text-anchor="middle">emits cms_nh_gold</text>
+  <text x="1544" y="198" class="cap" text-anchor="middle">when published + valid</text>
+
+  <!-- tasks -->
+    <g class="task planned" data-task="check_release" tabindex="0" role="button" aria-label="check_release: open task details">
+      <rect x="40" y="170" width="112" height="76" rx="4" class="tile task-tile" stroke-dasharray="4 3"/>
+      <use href="#d-gate" x="81" y="180" width="30" height="30"/>
+      <text x="96" y="230" class="dg-name" text-anchor="middle">check_release</text>
+      <circle cx="142" cy="180" r="5" class="dg-status"/>
+      <text x="96" y="264" class="cap" text-anchor="middle">release gate</text>
+    </g>
+    <g class="task" data-task="acquire_lock" tabindex="0" role="button" aria-label="acquire_lock: open task details">
+      <rect x="224" y="170" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-lock" x="265" y="180" width="30" height="30"/>
+      <text x="280" y="230" class="dg-name" text-anchor="middle">acquire_lock</text>
+      <circle cx="326" cy="180" r="5" class="dg-status"/>
+      <text x="280" y="264" class="cap" text-anchor="middle">run lock</text>
+    </g>
+    <g class="task" data-task="discover_download" tabindex="0" role="button" aria-label="discover_download: open task details">
+      <rect x="360" y="170" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-download" x="401" y="180" width="30" height="30"/>
+      <text x="416" y="230" class="dg-name" text-anchor="middle">discover_download</text>
+      <circle cx="462" cy="180" r="5" class="dg-status"/>
+      <text x="416" y="264" class="cap" text-anchor="middle">CMS → landing</text>
+    </g>
+    <g class="task" data-task="pending_entries" tabindex="0" role="button" aria-label="pending_entries: open task details">
+      <rect x="496" y="170" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-list" x="537" y="180" width="30" height="30"/>
+      <text x="552" y="230" class="dg-name" text-anchor="middle">pending_entries</text>
+      <circle cx="598" cy="180" r="5" class="dg-status"/>
+      <text x="552" y="264" class="cap" text-anchor="middle">zips to process</text>
+    </g>
+    <g class="task" data-task="extract_inventory" tabindex="0" role="button" aria-label="extract_inventory: open task details">
+      <rect x="640" y="162" width="112" height="76" rx="4" class="tile"/>
+      <rect x="636" y="166" width="112" height="76" rx="4" class="tile"/>
+      <rect x="632" y="170" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-extract" x="673" y="180" width="30" height="30"/>
+      <text x="688" y="230" class="dg-name" text-anchor="middle">extract_inventory</text>
+      <circle cx="734" cy="180" r="5" class="dg-status"/>
+      <text x="688" y="264" class="cap" text-anchor="middle">one per zip</text>
+      <text x="746" y="158" class="dg-mapped">×N</text>
+    </g>
+    <g class="task" data-task="resolve_report" tabindex="0" role="button" aria-label="resolve_report: open task details">
+      <rect x="768" y="170" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-check" x="809" y="180" width="30" height="30"/>
+      <text x="824" y="230" class="dg-name" text-anchor="middle">resolve_report</text>
+      <circle cx="870" cy="180" r="5" class="dg-status"/>
+      <text x="824" y="264" class="cap" text-anchor="middle">one file / month</text>
+    </g>
+    <g class="task" data-task="check_anomalies" tabindex="0" role="button" aria-label="check_anomalies: open task details">
+      <rect x="768" y="318" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-search" x="809" y="328" width="30" height="30"/>
+      <text x="824" y="378" class="dg-name" text-anchor="middle">check_anomalies</text>
+      <circle cx="870" cy="328" r="5" class="dg-status"/>
+      <text x="824" y="412" class="cap" text-anchor="middle">new errors?</text>
+    </g>
+    <g class="task" data-task="alert_anomalies" tabindex="0" role="button" aria-label="alert_anomalies: open task details">
+      <rect x="632" y="318" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-bell" x="673" y="328" width="30" height="30"/>
+      <text x="688" y="378" class="dg-name" text-anchor="middle">alert_anomalies</text>
+      <circle cx="734" cy="328" r="5" class="dg-status"/>
+      <text x="688" y="412" class="cap" text-anchor="middle">email</text>
+    </g>
+    <g class="task" data-task="load_bronze" tabindex="0" role="button" aria-label="load_bronze: open task details">
+      <rect x="946" y="170" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-layers" x="987" y="180" width="30" height="30"/>
+      <text x="1002" y="230" class="dg-name" text-anchor="middle">load_bronze</text>
+      <circle cx="1048" cy="180" r="5" class="dg-status"/>
+      <text x="1002" y="264" class="cap" text-anchor="middle">raw → Parquet</text>
+    </g>
+    <g class="task" data-task="build_silver" tabindex="0" role="button" aria-label="build_silver: open task details">
+      <rect x="1126" y="170" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-filter" x="1167" y="180" width="30" height="30"/>
+      <text x="1182" y="230" class="dg-name" text-anchor="middle">build_silver</text>
+      <circle cx="1228" cy="180" r="5" class="dg-status"/>
+      <text x="1182" y="264" class="cap" text-anchor="middle">clean · ledgers</text>
+    </g>
+    <g class="task" data-task="validate_silver" tabindex="0" role="button" aria-label="validate_silver: open task details">
+      <rect x="1126" y="318" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-shield" x="1167" y="328" width="30" height="30"/>
+      <text x="1182" y="378" class="dg-name" text-anchor="middle">validate_silver</text>
+      <circle cx="1228" cy="328" r="5" class="dg-status"/>
+      <text x="1182" y="410" class="cap" text-anchor="middle">schema · drift</text>
+    </g>
+    <g class="task" data-task="build_gold" tabindex="0" role="button" aria-label="build_gold: open task details">
+      <rect x="1306" y="170" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-table" x="1347" y="180" width="30" height="30"/>
+      <text x="1362" y="230" class="dg-name" text-anchor="middle">build_gold</text>
+      <circle cx="1408" cy="180" r="5" class="dg-status"/>
+      <text x="1362" y="264" class="cap" text-anchor="middle">build · gate</text>
+    </g>
+    <g class="task" data-task="validate_gold" tabindex="0" role="button" aria-label="validate_gold: open task details">
+      <rect x="1306" y="318" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-shield" x="1347" y="328" width="30" height="30"/>
+      <text x="1362" y="378" class="dg-name" text-anchor="middle">validate_gold</text>
+      <circle cx="1408" cy="328" r="5" class="dg-status"/>
+      <text x="1362" y="410" class="cap" text-anchor="middle">schema check</text>
+    </g>
+    <g class="task" data-task="release_lock" tabindex="0" role="button" aria-label="release_lock: open task details">
+      <rect x="1470" y="318" width="112" height="76" rx="4" class="tile task-tile"/>
+      <use href="#d-unlock" x="1511" y="328" width="30" height="30"/>
+      <text x="1526" y="378" class="dg-name" text-anchor="middle">release_lock</text>
+      <circle cx="1572" cy="328" r="5" class="dg-status"/>
+      <text x="1526" y="412" class="cap" text-anchor="middle">teardown</text>
+    </g>
+    <g class="task planned" data-task="ml_dags" tabindex="0" role="button" aria-label="ML DAGs: open task details">
+      <rect x="1640" y="170" width="112" height="76" rx="4" class="tile task-tile" stroke-dasharray="4 3"/>
+      <use href="#d-model" x="1681" y="180" width="30" height="30"/>
+      <text x="1696" y="230" class="dg-name" text-anchor="middle">ML DAGs</text>
+      <circle cx="1742" cy="180" r="5" class="dg-status"/>
+      <text x="1696" y="264" class="cap" text-anchor="middle">train · score</text>
+    </g>
+
+  <g transform="translate(1624,330)">
+    <rect x="0" y="0" width="144" height="128" class="frame"/>
+    <text x="12" y="18" class="grp">TASK STATE</text>
+    <circle cx="20" cy="40" r="5" fill="#dadce0"/><text x="32" y="44" class="cap">queued</text>
+    <circle cx="20" cy="62" r="5" fill="#34a853"/><text x="32" y="66" class="cap">running</text>
+    <circle cx="20" cy="84" r="5" fill="#188038"/><text x="32" y="88" class="cap">success</text>
+    <rect x="12" y="100" width="16" height="14" rx="2" fill="none" stroke="#5f6368" stroke-dasharray="3 2"/><text x="32" y="111" class="cap">planned</text>
+  </g>
+</svg>
+        </div>
+        <figcaption>The <code>cms_nh_pipeline</code> DAG. Each TaskGroup hands the next an Airflow asset (blue); validation gates each layer, and the lock's teardown releases it even after a failure. The task states show a simulated run in order. <b>Click a task</b> (or a tab below) for its command, inputs, outputs and retries.</figcaption>
+      </figure>
+      <div class="stage-tabs dag-tabs" role="tablist" aria-label="DAG task"></div>
+      <div class="stage-panel" id="dag-panel" role="tabpanel" aria-live="polite"></div>
+
+      <p>Local runs use the Docker Compose stack in <code>docker/</code> (runbook <code>docs/runbooks/airflow-local.md</code>); production runs on a GCP VM with a GCS bucket (one folder per layer), provisioned by Terraform in <code>infra/</code>.</p>
+
+      <h2 id="d5">5. Data Pipeline Components</h2>
+      <p>Five layers, each written as Parquet files on the object store and each with its own manifest and metadata rows in Postgres.</p>
+      <figure class="diagram arch">
+        <div class="arch-scroll">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1020" role="img" aria-label="Data pipeline architecture: CMS source, Airflow orchestration, ingestion, bronze, silver and gold stages, object store, metadata, and the planned downstream ML pipeline" class="arch-svg" font-family="Segoe UI, Roboto, Arial, sans-serif">
+  <defs>
+    <style>
+      .ttl { font-size: 20px; font-weight: 600; fill: #202124; }
+      .sub { font-size: 13px; fill: #5f6368; }
+      .lbl { font-size: 14px; font-weight: 600; fill: #202124; }
+      .cap { font-size: 12px; fill: #5f6368; }
+      .grp { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #5f6368; }
+      .frame { fill: none; stroke: #9aa0a6; stroke-width: 1; }
+      .frame-solid { fill: #fafbfc; stroke: #c4c9cf; stroke-width: 1; }
+      .frame-dash { fill: none; stroke: #9aa0a6; stroke-width: 1; stroke-dasharray: 5 4; }
+      .tile { fill: #ffffff; stroke: #c4c9cf; stroke-width: 1; }
+      .ic { fill: none; stroke: #3c4043; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .icf { fill: #3c4043; }
+      .acc { stroke: #1a73e8; }
+      .wire { fill: none; stroke: #5f6368; stroke-width: 1.5; marker-end: url(#ah); }
+      .wire-acc { fill: none; stroke: #1a73e8; stroke-width: 1.8; marker-end: url(#aha); }
+      .wire-dash { fill: none; stroke: #9aa0a6; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .wire-planned { fill: none; stroke: #5f6368; stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#ah); }
+      .badge { fill: #202124; }
+      .badge-t { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .key-n { font-size: 12px; font-weight: 700; fill: #202124; }
+      .key-t { font-size: 12.5px; fill: #3c4043; }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#5f6368" stroke-width="1.6"/></marker>
+    <marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1a73e8" stroke-width="1.8"/></marker>
+
+    <!-- icons, drawn in a 48 x 48 box -->
+    <symbol id="i-gov" viewBox="0 0 48 48"><path class="ic" d="M6 18 L24 7 L42 18 Z M9 40 H39 M7 44 H41 M12 22 V37 M20 22 V37 M28 22 V37 M36 22 V37"/></symbol>
+    <symbol id="i-download" viewBox="0 0 48 48"><path class="ic" d="M24 6 V28 M15 20 L24 29 L33 20 M8 30 V40 H40 V30"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 48 48"><path class="ic" d="M24 8 L42 17 L24 26 L6 17 Z M6 25 L24 34 L42 25 M6 33 L24 42 L42 33"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 48 48"><path class="ic" d="M7 9 H41 L28 25 V39 L20 43 V25 Z"/></symbol>
+    <symbol id="i-table" viewBox="0 0 48 48"><path class="ic" d="M7 9 H41 V39 H7 Z M7 18 H41 M7 27 H41 M19 18 V39 M30 18 V39"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 48 48"><circle class="ic" cx="24" cy="24" r="16"/><path class="ic" d="M24 14 V24 L31 29"/></symbol>
+    <symbol id="i-dag" viewBox="0 0 48 48"><circle class="ic" cx="10" cy="24" r="4"/><circle class="ic" cx="26" cy="12" r="4"/><circle class="ic" cx="26" cy="36" r="4"/><circle class="ic" cx="40" cy="24" r="4"/><path class="ic" d="M13.5 22 L22.5 14 M13.5 26 L22.5 34 M29.5 14 L36.5 22 M29.5 34 L36.5 26"/></symbol>
+    <symbol id="i-container" viewBox="0 0 48 48"><path class="ic" d="M24 6 L40 15 V33 L24 42 L8 33 V15 Z M8 15 L24 24 L40 15 M24 24 V42"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 48 48"><path class="ic" d="M14 32 V22 C14 15 18 11 24 11 C30 11 34 15 34 22 V32 L37 35 H11 Z M21 39 C22 41 26 41 27 39 M24 7 V11"/></symbol>
+    <symbol id="i-db" viewBox="0 0 48 48"><ellipse class="ic" cx="24" cy="11" rx="14" ry="5"/><path class="ic" d="M10 11 V37 C10 40 16 42 24 42 C32 42 38 40 38 37 V11 M10 24 C10 27 16 29 24 29 C32 29 38 27 38 24"/></symbol>
+    <symbol id="i-bucket" viewBox="0 0 48 48"><path class="ic" d="M8 12 H40 L36 40 H12 Z M8 12 C8 9 40 9 40 12"/></symbol>
+    <symbol id="i-model" viewBox="0 0 48 48"><circle class="ic" cx="10" cy="14" r="3.5"/><circle class="ic" cx="10" cy="34" r="3.5"/><circle class="ic" cx="24" cy="10" r="3.5"/><circle class="ic" cx="24" cy="24" r="3.5"/><circle class="ic" cx="24" cy="38" r="3.5"/><circle class="ic" cx="38" cy="24" r="3.5"/><path class="ic" d="M13 15 L21 11 M13 16 L21 23 M13 32 L21 25 M13 33 L21 37 M27 11 L35 22 M27 24 H34.5 M27 37 L35 26"/></symbol>
+    <symbol id="i-warehouse" viewBox="0 0 48 48"><path class="ic" d="M6 20 L24 8 L42 20 V40 H6 Z M14 40 V28 H34 V40 M14 34 H34"/></symbol>
+    <symbol id="i-ci" viewBox="0 0 48 48"><circle class="ic" cx="24" cy="24" r="16"/><path class="ic" d="M20 16 L32 24 L20 32 Z"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 48 48"><circle class="ic" cx="14" cy="10" r="4"/><circle class="ic" cx="14" cy="38" r="4"/><circle class="ic" cx="34" cy="18" r="4"/><path class="ic" d="M14 14 V34 M34 22 C34 30 22 28 15 34"/></symbol>
+    <symbol id="i-iac" viewBox="0 0 48 48"><path class="ic" d="M8 8 H22 V22 H8 Z M26 14 H40 V28 H26 Z M8 26 H22 V40 H8 Z M26 32 H40 V40"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 48 48"><path class="ic" d="M24 6 L39 12 V23 C39 33 32 39 24 42 C16 39 9 33 9 23 V12 Z M17 24 L22 29 L31 19"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 48 48"><path class="ic" d="M24 8 V40 M14 40 H34 M10 14 H38 M10 14 L4 28 H16 Z M38 14 L32 28 H44 Z"/></symbol>
+  </defs>
+
+  <rect width="1800" height="1020" fill="#ffffff"/>
+
+  <!-- header -->
+  <text x="40" y="40" class="ttl">Precursor Intelligence — Data Pipeline Architecture</text>
+  <text x="1760" y="40" class="sub" text-anchor="end">Version 2 · gold V = 2026-08</text>
+  <line x1="40" y1="58" x2="1760" y2="58" stroke="#dadce0"/>
+
+  <!-- external source -->
+  <rect x="40" y="96" width="180" height="300" class="frame"/>
+  <text x="52" y="114" class="grp">EXTERNAL</text>
+  <rect x="88" y="168" width="84" height="84" rx="4" class="tile"/>
+  <use href="#i-gov" x="106" y="186" width="48" height="48"/>
+  <text x="130" y="280" class="lbl" text-anchor="middle">CMS Provider</text>
+  <text x="130" y="298" class="lbl" text-anchor="middle">Data Catalog</text>
+  <text x="130" y="320" class="cap" text-anchor="middle">7 tables · monthly</text>
+
+  <!-- runtime environment -->
+  <rect x="260" y="80" width="1270" height="700" class="frame"/>
+  <rect x="260" y="80" width="372" height="22" fill="#f1f3f4" stroke="#9aa0a6"/>
+  <text x="272" y="96" class="grp">RUNTIME · LAPTOP (DOCKER COMPOSE) / GCP VM</text>
+
+  <!-- airflow group -->
+  <rect x="290" y="122" width="1210" height="104" class="frame-solid"/>
+  <text x="302" y="140" class="grp">ORCHESTRATION · APACHE AIRFLOW 3</text>
+  <g>
+    <rect x="320" y="152" width="56" height="56" rx="4" class="tile"/><use href="#i-clock" x="330" y="162" width="36" height="36"/>
+    <text x="390" y="176" class="lbl">Scheduler</text><text x="390" y="194" class="cap">daily / on demand</text>
+    <rect x="620" y="152" width="56" height="56" rx="4" class="tile"/><use href="#i-dag" x="630" y="162" width="36" height="36"/>
+    <text x="690" y="176" class="lbl">cms_nh_pipeline</text><text x="690" y="194" class="cap">one run at a time</text>
+    <rect x="920" y="152" width="56" height="56" rx="4" class="tile"/><use href="#i-container" x="930" y="162" width="36" height="36"/>
+    <text x="990" y="176" class="lbl">Task containers</text><text x="990" y="194" class="cap">one per task</text>
+    <rect x="1220" y="152" width="56" height="56" rx="4" class="tile"/><use href="#i-bell" x="1230" y="162" width="36" height="36"/>
+    <text x="1290" y="176" class="lbl">Alerts</text><text x="1290" y="194" class="cap">email on failure</text>
+  </g>
+
+  <!-- pipeline stages (clickable) -->
+  <g>
+    <g class="stage" data-stage="ingestion" tabindex="0" role="button" aria-label="Ingestion: open the inner process">
+      <rect x="345" y="284" width="150" height="96" rx="4" class="tile stage-tile"/>
+      <rect x="345" y="284" width="150" height="5" fill="#5f6368"/>
+      <use href="#i-download" x="396" y="306" width="48" height="48"/>
+      <circle cx="480" cy="302" r="8" class="more"/>
+      <path d="M476,302 H484 M480,298 V306" class="more-plus"/>
+      <text x="420" y="402" class="lbl" text-anchor="middle">Ingestion</text>
+      <text x="420" y="420" class="cap" text-anchor="middle">download · inventory</text>
+    </g>
+    <g class="stage" data-stage="bronze" tabindex="0" role="button" aria-label="Bronze: open the inner process">
+      <rect x="645" y="284" width="150" height="96" rx="4" class="tile stage-tile"/>
+      <rect x="645" y="284" width="150" height="5" fill="#a0643c"/>
+      <use href="#i-layers" x="696" y="306" width="48" height="48"/>
+      <circle cx="780" cy="302" r="8" class="more"/>
+      <path d="M776,302 H784 M780,298 V306" class="more-plus"/>
+      <text x="720" y="402" class="lbl" text-anchor="middle">Bronze</text>
+      <text x="720" y="420" class="cap" text-anchor="middle">raw → Parquet</text>
+    </g>
+    <g class="stage" data-stage="silver" tabindex="0" role="button" aria-label="Silver: open the inner process">
+      <rect x="945" y="284" width="150" height="96" rx="4" class="tile stage-tile"/>
+      <rect x="945" y="284" width="150" height="5" fill="#80868b"/>
+      <use href="#i-filter" x="996" y="306" width="48" height="48"/>
+      <circle cx="1080" cy="302" r="8" class="more"/>
+      <path d="M1076,302 H1084 M1080,298 V306" class="more-plus"/>
+      <text x="1020" y="402" class="lbl" text-anchor="middle">Silver</text>
+      <text x="1020" y="420" class="cap" text-anchor="middle">clean · harmonise</text>
+    </g>
+    <g class="stage" data-stage="gold" tabindex="0" role="button" aria-label="Gold: open the inner process">
+      <rect x="1245" y="284" width="150" height="96" rx="4" class="tile stage-tile"/>
+      <rect x="1245" y="284" width="150" height="5" fill="#b8902c"/>
+      <use href="#i-table" x="1296" y="306" width="48" height="48"/>
+      <circle cx="1380" cy="302" r="8" class="more"/>
+      <path d="M1376,302 H1384 M1380,298 V306" class="more-plus"/>
+      <text x="1320" y="402" class="lbl" text-anchor="middle">Gold</text>
+      <text x="1320" y="420" class="cap" text-anchor="middle">features · labels · gate</text>
+    </g>
+  </g>
+
+  <!-- orchestration launches stages (thin vertical) -->
+  <path d="M420,226 V282" class="wire-dash"/>
+  <path d="M720,226 V282" class="wire-dash"/>
+  <path d="M1020,226 V282" class="wire-dash"/>
+  <path d="M1320,226 V282" class="wire-dash"/>
+
+  <!-- source -> ingestion -->
+  <path d="M172,210 H240 V332 H343" class="wire flowing"/>
+  <!-- stage to stage -->
+  <path d="M495,332 H643" class="wire-acc flowing"/>
+  <path d="M795,332 H943" class="wire-acc flowing"/>
+  <path d="M1095,332 H1243" class="wire-acc flowing"/>
+
+  <!-- object store -->
+  <rect x="290" y="462" width="1210" height="150" class="frame-solid"/>
+  <g>
+    <use href="#i-bucket" x="396" y="498" width="48" height="48"/>
+    <text x="420" y="568" class="lbl" text-anchor="middle">landing/</text><text x="420" y="586" class="cap" text-anchor="middle">raw zips · CSVs</text>
+    <use href="#i-bucket" x="696" y="498" width="48" height="48"/>
+    <text x="720" y="568" class="lbl" text-anchor="middle">bronze/</text><text x="720" y="586" class="cap" text-anchor="middle">7 tables × month</text>
+    <use href="#i-bucket" x="996" y="498" width="48" height="48"/>
+    <text x="1020" y="568" class="lbl" text-anchor="middle">silver/</text><text x="1020" y="586" class="cap" text-anchor="middle">15 tables</text>
+    <use href="#i-bucket" x="1296" y="498" width="48" height="48"/>
+    <text x="1320" y="568" class="lbl" text-anchor="middle">gold/</text><text x="1320" y="586" class="cap" text-anchor="middle">579k rows × 107 cols</text>
+  </g>
+  <path d="M420,426 V494" class="wire flowing"/>
+  <path d="M720,426 V494" class="wire flowing"/>
+  <path d="M1020,426 V494" class="wire flowing"/>
+  <path d="M1320,426 V494" class="wire flowing"/>
+
+  <!-- metadata -->
+  <rect x="290" y="650" width="1210" height="100" class="frame-solid"/>
+  <text x="302" y="668" class="grp">METADATA</text>
+  <use href="#i-db" x="330" y="680" width="48" height="48"/>
+  <text x="392" y="700" class="lbl">PostgreSQL · precursor_meta</text>
+  <text x="392" y="718" class="cap">run history · file inventory · data quality</text>
+  <path d="M640,706 H1320" class="wire-dash"/>
+  <path d="M720,612 V706 M1020,612 V706 M1320,612 V706" class="wire-dash"/>
+  <path d="M420,612 V676" class="wire-dash"/>
+
+  <!-- downstream (planned) -->
+  <rect x="1570" y="96" width="190" height="220" class="frame-dash"/>
+  <text x="1582" y="114" class="grp">DOWNSTREAM · PLANNED</text>
+  <rect x="1623" y="150" width="84" height="84" rx="4" class="tile" stroke-dasharray="4 3"/>
+  <use href="#i-model" x="1641" y="168" width="48" height="48"/>
+  <text x="1665" y="258" class="lbl" text-anchor="middle">ML pipeline</text>
+  <text x="1665" y="276" class="cap" text-anchor="middle">train · score · monitor</text>
+  <path d="M1395,332 H1460 V192 H1621" class="wire-planned"/>
+
+  <!-- quarantine -->
+  <path d="M345,360 H330 V530 H392" class="wire-planned" stroke="#c5221f" style="stroke:#c5221f"/>
+  <text x="304" y="452" class="cap" fill="#c5221f" style="fill:#c5221f" transform="rotate(-90 304 452)">quarantine</text>
+
+  <!-- step badges -->
+  <g>
+    <circle cx="240" cy="270" r="11" class="badge"/><text x="240" y="274" class="badge-t" text-anchor="middle">1</text>
+    <circle cx="569" cy="332" r="11" class="badge"/><text x="569" y="336" class="badge-t" text-anchor="middle">2</text>
+    <circle cx="869" cy="332" r="11" class="badge"/><text x="869" y="336" class="badge-t" text-anchor="middle">3</text>
+    <circle cx="1169" cy="332" r="11" class="badge"/><text x="1169" y="336" class="badge-t" text-anchor="middle">4</text>
+    <circle cx="1460" cy="262" r="11" class="badge"/><text x="1460" y="266" class="badge-t" text-anchor="middle">5</text>
+    <circle cx="1000" cy="706" r="11" class="badge"/><text x="1000" y="710" class="badge-t" text-anchor="middle">6</text>
+  </g>
+
+  <!-- below the frame: CI/CD, quality, key -->
+  <rect x="40" y="810" width="560" height="140" class="frame"/>
+  <text x="52" y="828" class="grp">BUILD · VERSIONING · INFRASTRUCTURE</text>
+  <rect x="70" y="846" width="52" height="52" rx="4" class="tile"/><use href="#i-ci" x="80" y="856" width="32" height="32"/>
+  <text x="96" y="920" class="lbl" text-anchor="middle">CI</text><text x="96" y="937" class="cap" text-anchor="middle">GitHub Actions</text>
+  <rect x="250" y="846" width="52" height="52" rx="4" class="tile"/><use href="#i-branch" x="260" y="856" width="32" height="32"/>
+  <text x="276" y="920" class="lbl" text-anchor="middle">DVC</text><text x="276" y="937" class="cap" text-anchor="middle">data versions</text>
+  <rect x="430" y="846" width="52" height="52" rx="4" class="tile"/><use href="#i-iac" x="440" y="856" width="32" height="32"/>
+  <text x="456" y="920" class="lbl" text-anchor="middle">Terraform</text><text x="456" y="937" class="cap" text-anchor="middle">GCP resources</text>
+
+  <rect x="630" y="810" width="380" height="140" class="frame"/>
+  <text x="642" y="828" class="grp">DATA QUALITY</text>
+  <rect x="680" y="846" width="52" height="52" rx="4" class="tile"/><use href="#i-shield" x="690" y="856" width="32" height="32"/>
+  <text x="706" y="920" class="lbl" text-anchor="middle">Validation</text><text x="706" y="937" class="cap" text-anchor="middle">schema · drift</text>
+  <rect x="880" y="846" width="52" height="52" rx="4" class="tile"/><use href="#i-scale" x="890" y="856" width="32" height="32"/>
+  <text x="906" y="920" class="lbl" text-anchor="middle">Bias report</text><text x="906" y="937" class="cap" text-anchor="middle">data slicing</text>
+
+  <rect x="1040" y="810" width="720" height="140" class="frame"/>
+  <text x="1052" y="828" class="grp">FLOW</text>
+  <g>
+    <circle cx="1066" cy="856" r="9" class="badge"/><text x="1066" y="860" class="badge-t" text-anchor="middle">1</text>
+    <text x="1084" y="860" class="key-t">New CMS releases are downloaded and inventoried</text>
+    <circle cx="1066" cy="884" r="9" class="badge"/><text x="1066" y="888" class="badge-t" text-anchor="middle">2</text>
+    <text x="1084" y="888" class="key-t">Raw files are stored as lossless Parquet</text>
+    <circle cx="1066" cy="912" r="9" class="badge"/><text x="1066" y="916" class="badge-t" text-anchor="middle">3</text>
+    <text x="1084" y="916" class="key-t">Tables are cleaned and aligned across years</text>
+    <circle cx="1416" cy="856" r="9" class="badge"/><text x="1416" y="860" class="badge-t" text-anchor="middle">4</text>
+    <text x="1434" y="860" class="key-t">Point-in-time features and labels are built</text>
+    <circle cx="1416" cy="884" r="9" class="badge"/><text x="1416" y="888" class="badge-t" text-anchor="middle">5</text>
+    <text x="1434" y="888" class="key-t">Gold is published only if the gate passes</text>
+    <circle cx="1416" cy="912" r="9" class="badge"/><text x="1416" y="916" class="badge-t" text-anchor="middle">6</text>
+    <text x="1434" y="916" class="key-t">Every stage records its run in metadata</text>
+  </g>
+
+  <!-- legend line -->
+  <g transform="translate(40,990)">
+    <path d="M0,0 H34" class="wire-acc"/><text x="44" y="4" class="cap">data hand-off</text>
+    <path d="M160,0 H194" class="wire"/><text x="204" y="4" class="cap">read / write</text>
+    <path d="M310,0 H344" class="wire-dash"/><text x="354" y="4" class="cap">control · metadata</text>
+    <path d="M490,0 H524" class="wire-planned"/><text x="534" y="4" class="cap">planned</text>
+    <path d="M620,0 H654" class="wire-planned" style="stroke:#c5221f"/><text x="664" y="4" class="cap">failure path</text>
+    <rect x="790" y="-6" width="34" height="4" fill="#a0643c"/><rect x="830" y="-6" width="34" height="4" fill="#80868b"/><rect x="870" y="-6" width="34" height="4" fill="#b8902c"/>
+    <text x="914" y="4" class="cap">bronze · silver · gold layers</text>
+  </g>
+  <text x="302" y="480" class="grp" style="paint-order:stroke;stroke:#fafbfc;stroke-width:7px;stroke-linejoin:round">OBJECT STORE · PARQUET FILES (GOOGLE CLOUD PLATFORM BUCKETS)</text>
+</svg>
+        </div>
+        <figcaption>Data pipeline architecture. Numbered steps: 1 new CMS releases are downloaded and inventoried · 2 raw files are stored as lossless Parquet · 3 tables are cleaned and aligned across years · 4 point-in-time features and labels are built · 5 gold is published only if the gate passes · 6 every stage records its run in metadata. Dashed parts are planned. <b>Click a stage</b> (or a tab below) to open its inner process.</figcaption>
+      </figure>
+      <div class="stage-tabs arch-tabs" role="tablist" aria-label="Pipeline stage">
+        <button type="button" role="tab" id="tab-ingestion" data-stage="ingestion" aria-controls="stage-panel"><i style="background:#5f6368"></i>Ingestion</button>
+        <button type="button" role="tab" id="tab-bronze" data-stage="bronze" aria-controls="stage-panel"><i style="background:#a0643c"></i>Bronze</button>
+        <button type="button" role="tab" id="tab-silver" data-stage="silver" aria-controls="stage-panel"><i style="background:#80868b"></i>Silver</button>
+        <button type="button" role="tab" id="tab-gold" data-stage="gold" aria-controls="stage-panel"><i style="background:#b8902c"></i>Gold</button>
+      </div>
+      <div class="stage-panel" id="stage-panel" role="tabpanel" aria-live="polite"></div>
+
+
+      <h3>5.1. Ingestion and release check</h3>
+      <ul class="mods">
+        <li><code>check_release</code> (planned): will compare the CMS metastore with what we hold and decide READY, RESUME, CHANGED, PARTIAL or NO_CHANGE; only the first three will run the pipeline.</li>
+        <li><code>discover_download</code>: lists the archive and current release and downloads new zips with checksums; republished copies are kept side by side.</li>
+        <li><code>extract_inventory</code>: one task per zip; extracts the in-scope CSVs and records each file's table and vintage, read from <code>Processing Date</code>.</li>
+        <li><code>resolve_report</code>: picks one file per table and vintage, logs anomalies and writes Checkpoint 1; new error anomalies trigger an email alert.</li>
+      </ul>
+      <h3>5.2. Bronze</h3>
+      <ul class="mods">
+        <li><code>load_bronze</code>: every selected CSV as all-text Parquet per table and vintage, with lineage columns and a content hash; flags releases CMS refreshed without changes (<code>stale_refresh</code>, e.g. 2025-09).</li>
+      </ul>
+      <h3>5.3. Silver</h3>
+      <ul class="mods">
+        <li><b>Harmonise</b>: maps every raw CMS header across six years of renames to one canonical name (<code>column_map.yaml</code>, checked against all 427 selected files), keeps the needed columns and normalises types and values.</li>
+        <li><b>By-vintage tables</b>: provider, citations, surveys, penalties, MDS and Claims quality measures, citation look-up.</li>
+        <li><b>Event ledgers</b>: citations, penalties and surveys unioned across every release, the source of labels.</li>
+        <li><b>Facility universe and presence</b>: which homes exist in which month, used for the spine and for censoring closed homes.</li>
+        <li><b>Calibration</b> (backfill only): measures posting lag to set the maturity buffers, and proposes the quality-measure selection for review.</li>
+      </ul>
+      <h3>5.4. Gold</h3>
+      <ul class="mods">
+        <li><b>Spine</b>: one row per home and month t from 2023-01.</li>
+        <li><b>Feature families</b>: survey timing, citations, enforcement, facility and staffing, context, each computed only from release t (and t−6, t−12).</li>
+        <li><b>Labels and splits</b>: labels from the ledgers with maturity buffers and censoring; train / calib / purge / test / score windows per label.</li>
+        <li><b>Gate and publish</b>: structural, label-logic, leakage and coverage checks; gold builds in a staging folder and is promoted, with a sha256 pointer, only when every check passes.</li>
+      </ul>
+      <h3>5.5. Data validation</h3>
+      <ul class="mods">
+        <li><code>precursor-pipeline validate</code>: Pandera schema contracts per table (types, ranges, allowed values, CCN pattern, unique keys, label/status/split consistency) and month-over-month drift checks (row count, null-rate jumps, mean shifts). Results go to the <code>dq_results</code> table.</li>
+      </ul>
+      <h3>5.6. Bias detection and mitigation</h3>
+      <ul class="mods">
+        <li><code>precursor-pipeline bias-report</code>: slices gold by state, CMS region, ownership, bed band, chain status, in-hospital, CCRC, SFF status and star band (plus crossings), and tests each slice's label rate with home-level statistics and false-discovery control. It also checks inspector (state) effects, missingness, censoring and drift per slice, and proposes sample weights fit on training rows only.</li>
+      </ul>
+      <div class="note"><b>Finding.</b> State is the strongest slice and partly a measurement effect: Illinois homes see a G–L citation in 62.8% of labelled months against 25.3% elsewhere, and its inspectors cite more often and more severely. Ownership and size differ by less than the effect-size threshold. Full write-up: <code>docs/bias/findings.md</code>.</div>
+      <h3>5.7. Versioning, tests and CI</h3>
+      <ul class="mods">
+        <li><b>DVC</b>: a network-free toy pipeline (toy silver → the real gold node → a metrics summary) reproduces with <code>uv run dvc repro</code>; data is shared through a GCS remote.</li>
+        <li><b>Tests</b>: 920 offline tests, including a leakage suite, run in GitHub Actions on Python 3.11 and 3.12 with ruff, mypy and the DVC reproduction.</li>
+        <li><b>Metadata</b>: every run writes append-only rows (downloads, inventory, partitions, gold builds, checks) to Postgres.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Modeling -->
+    <section class="page" id="page-modeling" data-page="modeling" hidden>
+      <h1>Modeling</h1>
+      <p class="lede">The ML DAG <code>cms_nh_ml</code> starts from the published gold dataset and ends with every home scored, explained and monitored.</p>
+      <figure class="modeling-fig">
+        <img src="assets/ml_pipeline.svg" alt="ML pipeline: gold, prepare time windows, train and select, evaluate, seven promotion gates, score and monitor, with SHAP, Fairlearn and MLflow alongside">
+        <figcaption>ML pipeline, as run by the Airflow DAG <code>cms_nh_ml</code>.</figcaption>
+      </figure>
+      <div class="facts" role="list">
+        <div role="listitem"><b>0.470</b><span>PR-AUC, held-out month 2025-02 (95% CI 0.454–0.486)</span></div>
+        <div role="listitem"><b>1.8×</b><span>the 25.6% base rate</span></div>
+        <div role="listitem"><b>0.028</b><span>calibration error (ECE)</span></div>
+        <div role="listitem"><b>7 gates</b><span>decide the registry's @champion</span></div>
+      </div>
+    </section>
+
+    <!-- 5. Deployment -->
+    <section class="page" id="page-deployment" data-page="deployment" hidden>
+      <h1>Deployment <span class="pill wip">later</span></h1>
+      <div class="upcoming">
+        <p><b>Planned.</b> A monthly batch-scoring DAG triggered by the gold asset, scores served through the API to the underwriting dashboard, and four read-only Pydantic AI agents that explain a home's score from its evidence.</p>
+      </div>
+    </section>
+
+    <!-- 6. Monitoring -->
+    <section class="page" id="page-monitoring" data-page="monitoring" hidden>
+      <h1>Monitoring <span class="pill wip">later</span></h1>
+      <div class="upcoming">
+        <p><b>Planned.</b> A monitor DAG for feature and score drift each release, label-based performance tracking once windows mature, per-slice metrics, and pipeline alerts on failed runs and data-quality anomalies, with a status snapshot for the dashboard.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Precursor Intelligence · IE7275 MLOps project</span>
+    <span>Data: CMS Provider Data Catalog, nursing homes</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var pages = ["videos", "introduction", "scoping", "data", "modeling", "deployment", "monitoring"];
+  function show() {
+    var id = (location.hash || "#videos").slice(1);
+    if (pages.indexOf(id) < 0) id = "videos";
+    pages.forEach(function (p) {
+      var el = document.getElementById("page-" + p);
+      if (el) el.hidden = p !== id;
+    });
+    document.querySelectorAll("nav.outline a").forEach(function (a) {
+      if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("hashchange", function () { show(); window.scrollTo(0, 0); });
+  show();
+})();
+</script>
+
+
+<script>
+(function () {
+  var STAGES = {
+    ingestion: {
+      name: "Ingestion", color: "#5f6368", node: "ingestion",
+      purpose: "Finds new CMS releases, downloads them safely and records exactly which file holds each table and month.",
+      steps: [
+        ["Take the run lock", "<code>acquire_lock</code>: one pipeline run at a time"],
+        ["Discover", "Archive, current release and metastore API: every zip CMS advertises"],
+        ["Download", "Checksums and size checks; republished zips kept side by side"],
+        ["Quarantine", "Files that fail validation go to <code>quarantine/</code>, never to landing"],
+        ["Extract", "One task per zip; in-scope CSVs only"],
+        ["Inventory", "Table, rows, header hash; the month comes from <code>Processing Date</code> inside the file"],
+        ["Resolve + report", "One file per table and month; anomalies logged; Checkpoint 1 report and alerts"]
+      ],
+      io: [
+        ["Reads", "CMS archive, current release, metastore API (7 dataset IDs)"],
+        ["Writes", "<code>landing/cms_nh/zips/</code>, <code>landing/cms_nh/extracted/</code>, <code>quarantine/</code>"],
+        ["Metadata", "catalog · source_datasets · download_log · extracted_files · inventory · anomalies"],
+        ["Hands off", "Asset <code>cms_nh_landing</code> → bronze"]
+      ]
+    },
+    bronze: {
+      name: "Bronze", color: "#a0643c", node: "bronze",
+      purpose: "Turns every selected CSV into a lossless Parquet copy, keyed by table and month, so later layers never touch raw files.",
+      steps: [
+        ["Wait for a clean inventory", "Refuses to start while any file is still <code>pending</code> (exit 2)"],
+        ["Read the selected file", "One CSV per table × month, as chosen in ingestion"],
+        ["Write all-text Parquet", "Every column kept as text: nothing is lost or re-typed yet"],
+        ["Add lineage", "Source zip, file path and checksums on every row"],
+        ["Content hash", "An unchanged file is skipped on the next run"],
+        ["Flag the release", "<code>stale_refresh</code> (republished, no change) and <code>revised_after_publication</code>"]
+      ],
+      io: [
+        ["Reads", "<code>inventory</code> rows with status selected; landing CSVs"],
+        ["Writes", "<code>bronze/&lt;table&gt;/vintage=YYYY-MM/part-0.parquet</code> for 7 tables"],
+        ["Metadata", "bronze_files · vintage_flags"],
+        ["Hands off", "Asset <code>cms_nh_bronze</code> → silver"]
+      ]
+    },
+    silver: {
+      name: "Silver", color: "#80868b", node: "silver",
+      purpose: "Makes six years of CMS files speak one language: one name and one type per column, plus event ledgers that survive across releases.",
+      steps: [
+        ["Map columns", "Every raw header → one canonical name, by vintage range (checked on all 427 files)"],
+        ["Keep and type", "Keep-lists per table; types, enums and Y/N values normalised"],
+        ["Tables by month", "Provider, citations, surveys, penalties, MDS and Claims quality measures, citation look-up"],
+        ["Event ledgers", "Citations, penalties and surveys unioned over every release: the source of labels"],
+        ["Facility universe", "Which homes exist in which month; used for the spine and for closures"],
+        ["Calibrate (backfill)", "Posting lag sets the maturity buffers (8 / 12 months); quality-measure proposal"]
+      ],
+      io: [
+        ["Reads", "bronze tables; <code>column_map.yaml</code>, <code>keep_columns.yaml</code>, <code>value_maps.yaml</code>"],
+        ["Writes", "15 silver tables, <code>gold/dim_facility_latest</code>, Checkpoint 2–4 reports"],
+        ["Metadata", "silver_partitions (skip key: content hash + zip + config hash)"],
+        ["Hands off", "Asset <code>cms_nh_silver</code> → gold"]
+      ]
+    },
+    gold: {
+      name: "Gold", color: "#b8902c", node: "gold",
+      purpose: "Builds the point-in-time training table and publishes it only when every check passes.",
+      steps: [
+        ["Pick V", "The latest published month; a build in <code>_staging/</code> first"],
+        ["Spine", "One row per home and month t, from 2023-01"],
+        ["Features", "5 families from month t only (plus t−6, t−12): 9 + 26 + 7 + 47 + 6"],
+        ["Labels", "<code>y_g12</code>, <code>y_g6</code>, <code>y_pen12</code> from the ledgers; immature and censored kept apart"],
+        ["Splits", "train · calib · purge · test · score per label"],
+        ["Gate", "Structure, label logic, leakage and coverage checks; any failure → exit 2, nothing published"],
+        ["Promote", "<code>_staging</code> → <code>gold/</code>; <code>_current.json</code> and manifest with sha256s"]
+      ],
+      io: [
+        ["Reads", "silver tables and ledgers; <code>labels.yaml</code>, <code>splits.yaml</code>, <code>feature_registry.yaml</code>"],
+        ["Writes", "<code>gold/facility_month_dataset</code>: 578,975 rows × 107 columns, 15,274 homes"],
+        ["Metadata", "run_log; manifest <code>gold/dataset_manifest.json</code>"],
+        ["Hands off", "Asset <code>cms_nh_gold</code> → ML pipeline (planned)"]
+      ]
+    }
+  };
+
+  var panel = document.getElementById("stage-panel");
+  if (!panel) return;
+  var tiles = document.querySelectorAll(".arch-svg .stage");
+  var tabs = document.querySelectorAll(".stage-tabs.arch-tabs button");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timer = null, current = null;
+
+  function render(key) {
+    var s = STAGES[key];
+    if (!s) return;
+    current = key;
+    var html = '<h4><i style="background:' + s.color + '"></i>' + s.name + ' · inner process</h4>';
+    html += "<p>" + s.purpose + "</p>";
+    html += '<ol class="substeps">';
+    s.steps.forEach(function (st) { html += "<li><b>" + st[0] + "</b><span>" + st[1] + "</span></li>"; });
+    html += "</ol><dl class=\"stage-io\">";
+    s.io.forEach(function (row) { html += "<div><dt>" + row[0] + "</dt><dd>" + row[1] + "</dd></div>"; });
+    html += "</dl>";
+    panel.innerHTML = html;
+    panel.setAttribute("aria-labelledby", "tab-" + key);
+    tiles.forEach(function (t) { t.classList.toggle("active", t.getAttribute("data-stage") === key); });
+    tabs.forEach(function (b) {
+      var on = b.getAttribute("data-stage") === key;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    animate();
+  }
+
+  function animate() {
+    if (timer) { clearInterval(timer); timer = null; }
+    var items = panel.querySelectorAll(".substeps li");
+    if (!items.length) return;
+    var i = 0;
+    items[0].classList.add("now");
+    if (reduce) return;
+    timer = setInterval(function () {
+      items[i].classList.remove("now");
+      i = (i + 1) % items.length;
+      items[i].classList.add("now");
+    }, 1400);
+  }
+
+  function open(key, focusPanel) {
+    render(key);
+    if (focusPanel) panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  }
+
+  tiles.forEach(function (t) {
+    t.addEventListener("click", function () { open(t.getAttribute("data-stage"), true); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(t.getAttribute("data-stage"), true); }
+    });
+  });
+  tabs.forEach(function (b, idx) {
+    b.addEventListener("click", function () { open(b.getAttribute("data-stage"), false); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var n = (idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[n].focus(); open(tabs[n].getAttribute("data-stage"), false);
+    });
+  });
+  render("bronze");
+})();
+</script>
+
+<script>
+(function () {
+  var T = {
+    check_release: { group: "planned", planned: true,
+      does: "Compares the CMS metastore with what we hold and decides whether today's run proceeds.",
+      rows: [["Command", "<code>check-release --run-id R</code>"], ["Decides", "READY, RESUME, CHANGED → run · PARTIAL, NO_CHANGE → skip the rest"],
+             ["Reads", "CMS metastore (7 dataset IDs), the archive catalog, our inventory"], ["Status", "Planned: a TODO slot in the DAG today"]] },
+    acquire_lock: { group: "ingestion",
+      does: "Takes the data_pipeline run lock, so only one pipeline run works on the data at a time.",
+      rows: [["Command", "<code>precursor-ingest lock acquire --run-id R</code>"], ["Metadata", "run_lock (0 or 1 row)"],
+             ["Retries", "Exit 1 while another run holds the lock, retried; a lock older than 12 h is stale"], ["Pairs with", "<code>release_lock</code>, its teardown"]] },
+    discover_download: { group: "ingestion",
+      does: "Lists the CMS archive and current release, then downloads every new zip with checksum and size checks.",
+      rows: [["Command", "<code>precursor-ingest step1 --steps discover,download --run-id R</code>"], ["Reads", "CMS archive, current release, metastore API"],
+             ["Writes", "<code>landing/cms_nh/zips/</code>; failures to <code>quarantine/</code>"], ["Metadata", "catalog · source_datasets · download_log"]] },
+    pending_entries: { group: "ingestion",
+      does: "Lists the zips that still need extracting, so the next task can fan out one copy per zip.",
+      rows: [["Command", "<code>precursor-ingest entries --pending --run-id R</code>"], ["Output", "Last stdout line: a JSON list of entry ids → XCom"],
+             ["Feeds", "The dynamic mapping of <code>extract_inventory</code>"], ["Quiet day", "An empty list: 0 mapped tasks"]] },
+    extract_inventory: { group: "ingestion", mapped: true,
+      does: "Mapped task, one copy per pending zip: extracts the in-scope CSVs and records each file's table and month.",
+      rows: [["Command", "<code>precursor-ingest step1 --steps extract,inventory --entry-ids &lt;id&gt; --run-id R</code>"], ["Parallelism", "Up to 3 copies at once (<code>max_active_tis_per_dagrun=3</code>)"],
+             ["Writes", "<code>landing/cms_nh/extracted/</code>"], ["Metadata", "extracted_files · inventory (month from <code>Processing Date</code>)"]] },
+    resolve_report: { group: "ingestion",
+      does: "Picks one file per table and month, logs anomalies and writes the Checkpoint 1 report.",
+      rows: [["Command", "<code>precursor-ingest step1 --steps resolve,report --run-id R</code>"], ["Trigger rule", "<code>none_failed</code>: runs even when no zip was mapped"],
+             ["Metadata", "inventory status · anomalies"], ["Hands off", "Asset <code>cms_nh_landing</code> → bronze"]] },
+    check_anomalies: { group: "ingestion",
+      does: "Checks whether this run logged new error-level anomalies.",
+      rows: [["Reads", "anomalies for this run"], ["Then", "<code>alert_anomalies</code> only when there are new errors"],
+             ["Does not", "Fail the run: anomalies are reported, the data still flows"]] },
+    alert_anomalies: { group: "ingestion",
+      does: "Emails the team a summary of the run's new error anomalies.",
+      rows: [["Sends to", "<code>PI_ALERT_EMAIL_TO</code>; nothing is sent when it is unset"], ["Other alerts", "One per failed run (DAG on_failure_callback), one when release_lock fails"],
+             ["Leaf", "One of the DAG's two leaves (with <code>validate_gold</code>)"]] },
+    load_bronze: { group: "bronze",
+      does: "Loads every selected CSV as lossless, all-text Parquet per table and month.",
+      rows: [["Command", "<code>precursor-pipeline bronze --run-id R</code>"], ["Refuses", "To start while any inventory row is pending (exit 2, no retry)"],
+             ["Writes", "<code>bronze/&lt;table&gt;/vintage=YYYY-MM/</code>"], ["Metadata", "bronze_files · vintage_flags"], ["Hands off", "Asset <code>cms_nh_bronze</code> → silver"]] },
+    build_silver: { group: "silver",
+      does: "Harmonises, types and cleans every table, and builds the event ledgers and facility universe.",
+      rows: [["Command", "<code>precursor-pipeline silver --run-id R [--calibrate]</code>"], ["Calibrate", "In backfill: posting lag → buffers, QM proposal (Checkpoints 3–4)"],
+             ["Writes", "15 silver tables, <code>gold/dim_facility_latest</code>"], ["Metadata", "silver_partitions"], ["Then", "<code>validate_silver</code>"]] },
+    validate_silver: { group: "silver",
+      does: "Checks silver against its schema contracts and the previous month before gold may read it, so bad silver never reaches gold.",
+      rows: [["Command", "<code>precursor-pipeline validate --layer silver [--all-months]</code>"], ["Months", "Monthly run: the latest month · backfill: every month"],
+             ["Checks", "Pandera contracts (columns, types, nulls, ranges, allowed values, keys) and drift (row count, null rate, mean)"],
+             ["On failure", "A schema violation is exit 2: no retry, the run fails, the failure email goes out; drift is a warning"],
+             ["Metadata", "dq_results (one row per anomaly)"], ["Hands off", "Asset <code>cms_nh_silver</code> → gold"]] },
+    build_gold: { group: "gold",
+      does: "Builds spine, features, labels, splits and the training table in staging, runs the gate, and promotes only on a pass.",
+      rows: [["Command", "<code>precursor-pipeline gold --run-id R</code>"], ["Gate", "Any failed check → exit 2, nothing published"],
+             ["Writes", "<code>gold/</code>: 578,975 rows × 107 columns; <code>_current.json</code>, manifest"], ["Timeout", "<code>execution_timeout = GOLD_TIMEOUT</code>"],
+             ["Then", "<code>validate_gold</code>"]] },
+    validate_gold: { group: "gold",
+      does: "Checks every published gold month against its schema; only a valid gold emits the asset that starts the ML phase.",
+      rows: [["Command", "<code>precursor-pipeline validate --layer gold</code>"], ["Checks", "Gold contracts, and label rules: y null iff immature or censored, split = score iff immature"],
+             ["On failure", "Exit 2: the run fails and <code>cms_nh_gold</code> is held back (gold is already promoted; validating staging first is the follow-up)"],
+             ["Hands off", "Asset <code>cms_nh_gold</code>: published and valid"], ["Leaf", "One of the DAG's two leaves (<code>tests/dags</code>)"]] },
+    release_lock: { group: "teardown",
+      does: "Releases the run lock at the end of every run that took it, also after a failure.",
+      rows: [["Command", "<code>precursor-ingest lock release --run-id R</code>"], ["Runs as", "Airflow teardown of acquire_lock (<code>ALL_DONE_SETUP_SUCCESS</code>)"],
+             ["Retries", "2, 30 s apart; owner-checked and idempotent"], ["Why a teardown", "An always-green final task would make failed runs look successful"]] },
+    ml_dags: { group: "downstream", planned: true,
+      does: "The ML phase: train_evaluate, batch_score and monitor, scheduled on the cms_nh_gold asset.",
+      rows: [["Starts on", "Asset <code>cms_nh_gold</code> (emitted only when gold publishes and validates)"], ["Status", "Planned"]] }
+  };
+  var ORDER = ["acquire_lock", "discover_download", "pending_entries", "extract_inventory", "resolve_report", "check_anomalies",
+               "load_bronze", "build_silver", "validate_silver", "build_gold", "validate_gold", "release_lock"];
+
+  var panel = document.getElementById("dag-panel");
+  var bar = document.querySelector(".dag-tabs");
+  if (!panel || !bar) return;
+  var tiles = {};
+  document.querySelectorAll(".dag-svg .task").forEach(function (t) { tiles[t.getAttribute("data-task")] = t; });
+  var keys = Object.keys(T);
+  keys.forEach(function (k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.id = "dagtab-" + k; b.setAttribute("data-task", k);
+    b.setAttribute("aria-controls", "dag-panel");
+    b.innerHTML = (k === "ml_dags" ? "ML DAGs" : "<code>" + k + "</code>") + (T[k].planned ? " <small>planned</small>" : "");
+    bar.appendChild(b);
+  });
+  var tabs = bar.querySelectorAll("button");
+
+  function render(k) {
+    var t = T[k]; if (!t) return;
+    var name = k === "ml_dags" ? "ML DAGs" : k;
+    var html = "<h4><code>" + name + "</code> <span class=\"pill" + (t.planned ? " wip" : "") + "\">" + (t.planned ? "planned" : t.group) + "</span>" +
+               (t.mapped ? " <span class=\"pill wip\">mapped ×N</span>" : "") + "</h4><p>" + t.does + "</p><dl class=\"stage-io\">";
+    t.rows.forEach(function (r) { html += "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; });
+    panel.innerHTML = html + "</dl>";
+    panel.setAttribute("aria-labelledby", "dagtab-" + k);
+    Object.keys(tiles).forEach(function (x) { tiles[x].classList.toggle("active", x === k); });
+    tabs.forEach(function (b) { var on = b.getAttribute("data-task") === k; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+  }
+  Object.keys(tiles).forEach(function (k) {
+    var t = tiles[k];
+    t.addEventListener("click", function () { render(k); panel.scrollIntoView({ block: "nearest" }); });
+    t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); render(k); } });
+  });
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { render(b.getAttribute("data-task")); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length; tabs[n].focus(); render(tabs[n].getAttribute("data-task"));
+    });
+  });
+  render("build_gold");
+
+  // a simulated run: each task goes running → success in DAG order, then the run starts over
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { ORDER.forEach(function (k) { if (tiles[k]) tiles[k].classList.add("dg-ok"); }); return; }
+  var step = 0;
+  function tick() {
+    if (step === 0) ORDER.forEach(function (k) { tiles[k] && tiles[k].classList.remove("dg-ok", "dg-run"); });
+    if (step > 0 && tiles[ORDER[step - 1]]) { tiles[ORDER[step - 1]].classList.remove("dg-run"); tiles[ORDER[step - 1]].classList.add("dg-ok"); }
+    if (step < ORDER.length) { tiles[ORDER[step]] && tiles[ORDER[step]].classList.add("dg-run"); step++; setTimeout(tick, 1100); }
+    else { step = 0; setTimeout(tick, 2600); }
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
