@@ -382,8 +382,58 @@ section.page.c-enter { animation: c-up .5s cubic-bezier(.2,.7,.2,1) both; }
   .c-reveal { opacity: 1; transform: none; }
 }
 </style>
+<style id="pi-intro-css">
+/* the opening, ported from the app (frontend/src/features/landing/Intro.tsx): the mark draws in line by line, coral last */
+#pi-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; cursor: pointer; background: #08142a; color: #fff;
+  transition: opacity .6s ease, transform .7s cubic-bezier(.7,0,.3,1); }
+#pi-intro::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgb(20 184 166 / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(20 184 166 / .05) 1px, transparent 1px); background-size: 32px 32px; }
+#pi-intro[data-closing] { opacity: 0; transform: translateY(-30px); pointer-events: none; }
+#pi-intro .in { position: relative; display: grid; justify-items: center; gap: 22px; }
+#pi-intro svg { width: 150px; height: 85px; overflow: visible; }
+#pi-intro rect { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: pi-grow .55s cubic-bezier(.2,.8,.2,1) forwards; }
+#pi-intro rect.v { transform-origin: center top; transform: scaleY(0); animation-name: pi-grow-y; }
+#pi-intro .fu { opacity: 0; animation: pi-fade-up .6s ease forwards; margin: 0; }
+#pi-intro .name { font-family: "Public Sans", "Segoe UI", system-ui, sans-serif; font-size: 2.125rem; letter-spacing: -0.025em; }
+#pi-intro .name b { font-weight: 800; }
+#pi-intro .tag { font: 400 .75rem "Roboto Mono", ui-monospace, Consolas, monospace; letter-spacing: .25em; text-transform: uppercase; color: rgb(255 255 255 / .65); }
+#pi-intro .skip { position: absolute; bottom: 24px; font: .75rem "Public Sans", system-ui, sans-serif; color: rgb(255 255 255 / .65); }
+@keyframes pi-grow { to { transform: scaleX(1); } }
+@keyframes pi-grow-y { to { transform: scaleY(1); } }
+@keyframes pi-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html.pi-opening, html.pi-opening body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { #pi-intro { display: none; } html.pi-opening, html.pi-opening body { overflow: auto; } }
+</style>
 </head>
 <body>
+<div id="pi-intro" role="dialog" aria-label="Precursor Intelligence">
+  <div class="in">
+    <svg viewBox="0 0 71 40" aria-hidden="true">
+      <rect class="v" x="0" y="0" width="4.4" height="40" fill="#fff" style="animation-delay:.1s"/>
+      <rect x="10.8" y="0.6" width="60.2" height="2.4" fill="#fff" style="animation-delay:.3s"/>
+      <rect x="35.5" y="11.8" width="35.5" height="2.4" fill="#fff" style="animation-delay:.42s"/>
+      <rect x="10.8" y="23" width="60.2" height="2.4" fill="#fff" style="animation-delay:.54s"/>
+      <rect x="10.8" y="34.2" width="60.2" height="2.4" fill="#fff" style="animation-delay:.66s"/>
+      <rect x="10.8" y="11.8" width="20.6" height="2.4" fill="#ff6b4a" style="animation-delay:.85s"/>
+    </svg>
+    <p class="fu name" style="animation-delay:1.05s"><b>Precursor</b> Intelligence</p>
+    <p class="fu tag" style="animation-delay:1.35s">Nursing-home risk, monthly</p>
+  </div>
+  <span class="skip">Click to skip</span>
+</div>
+<script>
+(function () {
+  var el = document.getElementById("pi-intro"), root = document.documentElement, done = false;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.remove(); return; }
+  root.classList.add("pi-opening");
+  function close() {
+    if (done) return; done = true; el.setAttribute("data-closing", "");
+    root.classList.remove("pi-opening"); removeEventListener("keydown", close);
+    setTimeout(function () { el.remove(); dispatchEvent(new Event("pi-intro-done")); }, 700);
+  }
+  setTimeout(close, 2500); el.addEventListener("click", close); addEventListener("keydown", close);
+})();
+</script>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="#home"><svg viewBox="0 0 134 76" width="46" height="26" fill="#fff" aria-hidden="true"><rect width="9" height="76"/><rect x="21" y="1" width="113" height="5"/><rect x="21" y="21" width="37" height="5" fill="#ff6b4a"/><rect x="66" y="21" width="68" height="5"/><rect x="21" y="42" width="113" height="5"/><rect x="21" y="63" width="113" height="5"/></svg><span><b>Precursor</b> Intelligence<small>IE7275 MLOps · Northeastern University · Fall 2026</small></span></a>
@@ -4127,7 +4177,7 @@ section.page.c-enter { animation: c-up .5s cubic-bezier(.2,.7,.2,1) both; }
     var sec = document.getElementById("page-" + id);
     if (sec && !reduce) { sec.classList.remove("c-enter"); void sec.offsetWidth; sec.classList.add("c-enter"); }
     document.querySelectorAll("header.site nav.top a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
-    if (id === "home" || !location.hash) countUp();
+    if (id === "home" || !location.hash) { if (document.getElementById("pi-intro")) addEventListener("pi-intro-done", countUp, { once: true }); else countUp(); }
   }
   window.addEventListener("hashchange", onShow); onShow();
 
