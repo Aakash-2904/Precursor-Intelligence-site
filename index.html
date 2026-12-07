@@ -3643,6 +3643,8 @@ footer .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; gap: 8px 24p
     var id = (location.hash || "#home").slice(1);
     if (pages.indexOf(id) < 0) id = "home";
     document.body.classList.toggle("is-home", id === "home");
+    // pause any video that is not on the tab being shown
+    document.querySelectorAll("video").forEach(function (v) { if (!v.closest("#page-" + id)) v.pause(); });
     pages.forEach(function (p) {
       var el = document.getElementById("page-" + p);
       if (el) el.hidden = p !== id;
