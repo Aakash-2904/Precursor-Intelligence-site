@@ -30,7 +30,7 @@ body {
   line-height: 1.6; margin: 0;
 }
 .wrap {
-  max-width: 1120px; margin: 0 auto;
+  max-width: 1240px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 0;
 }
@@ -98,7 +98,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .arch-svg .stage .cap { font-size: 13.5px; }
 @media (min-width: 900px) {
   /* the architecture figure and its panel use the full page width, under the outline */
-  main .diagram.arch, main .stage-tabs, main .stage-panel { margin-left: -268px; }
+  /* diagrams stay inside the content column so they never cover the outline */
   .arch-svg { min-width: 0; }
 }
 .arch-svg .stage .stage-tile { transition: fill .15s, stroke .15s; }
