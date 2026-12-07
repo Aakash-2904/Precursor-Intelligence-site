@@ -45,7 +45,7 @@ header.site nav.top a:hover { color: #fff; }
 header.site nav.top a.btn-ghost { color: #fff; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 8px; padding: 8px 16px; }
 .brand small { display: block; font-weight: 400; color: var(--rail-text); font-size: var(--step--1); letter-spacing: 0; }
 .meta { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
-.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-block: 36px 64px; }
+.layout { display: grid; grid-template-columns: 244px minmax(0, 1fr); gap: 40px; padding-block: 36px 64px; }
 nav.outline { align-self: start; }
 nav.outline h2 { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 10px; }
 nav.outline ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: o; }
@@ -403,6 +403,23 @@ section.page.c-enter { animation: c-up .5s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes pi-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 html.pi-opening, html.pi-opening body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { #pi-intro { display: none; } html.pi-opening, html.pi-opening body { overflow: auto; } }
+</style>
+<style id="pi-site-css">
+/* floating link to the live app */
+#pi-site { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 12px; text-decoration: none;
+  padding: 10px 18px 10px 12px; border-radius: 999px; color: #fff; font: 700 .95rem/1.15 "Public Sans", system-ui, sans-serif;
+  background: linear-gradient(135deg, rgb(8 20 42 / .96), rgb(13 35 71 / .96)); backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px rgb(45 212 191 / .45), 0 18px 40px -14px rgb(8 20 42 / .8), 0 0 40px -12px rgb(20 184 166 / .7);
+  transition: transform .25s, box-shadow .25s; animation: pi-site-in .6s 3.1s cubic-bezier(.2,.8,.2,1) both; }
+#pi-site:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgb(45 212 191 / .8), 0 22px 44px -14px rgb(8 20 42 / .85), 0 0 50px -8px rgb(20 184 166 / .9); }
+#pi-site .ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #0f766e, #14b8a6); flex: none; }
+#pi-site small { display: flex; align-items: center; gap: 6px; font: 500 .66rem "Roboto Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #8ff0e2; margin-bottom: 2px; }
+#pi-site small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: c-pulse 2s infinite; }
+#pi-site .arr { transition: transform .25s; color: #8ff0e2; }
+#pi-site:hover .arr { transform: translate(3px, -3px); }
+@keyframes pi-site-in { from { opacity: 0; transform: translateY(20px) scale(.95); } }
+@media (max-width: 600px) { #pi-site { right: 14px; bottom: 14px; padding: 8px 14px 8px 8px; font-size: .88rem; } }
+@media (prefers-reduced-motion: reduce) { #pi-site { animation: none; } }
 </style>
 </head>
 <body>
@@ -4187,5 +4204,10 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   addEventListener("scroll", prog, { passive: true }); addEventListener("resize", prog); prog();
 })();
 </script>
+<a id="pi-site" href="https://precursor-api-852874974077.us-central1.run.app/" target="_blank" rel="noopener" aria-label="Our website: open the live Precursor Intelligence app in a new tab">
+  <span class="ic"><svg viewBox="0 0 134 76" width="20" height="12" fill="#fff" aria-hidden="true"><rect width="9" height="76"/><rect x="21" y="1" width="113" height="5"/><rect x="21" y="21" width="37" height="5" fill="#ff6b4a"/><rect x="66" y="21" width="68" height="5"/><rect x="21" y="42" width="113" height="5"/><rect x="21" y="63" width="113" height="5"/></svg></span>
+  <span><small>Live</small>Our website</span>
+  <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+</a>
 </body>
 </html>
