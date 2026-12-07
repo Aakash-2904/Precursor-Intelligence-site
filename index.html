@@ -181,7 +181,7 @@ ul.mods { padding-left: 1.1rem; display: grid; gap: 6px; }
 ul.mods code { white-space: nowrap; }
 .note { border-left: 3px solid var(--harm); background: var(--harm-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; max-width: 68ch; }
 .videos { display: grid; gap: 32px; }
-.videos figure { margin: 0; }
+.videos figure, figure.videos { margin: 0; }
 .videos video, .modeling-fig img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; background: #000; display: block; }
 .modeling-fig img { background: var(--surface); }
 .videos figcaption, .modeling-fig figcaption { color: var(--muted); font-size: var(--step--1); margin-top: 8px; }
@@ -217,7 +217,8 @@ footer .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; gap: 8px 24p
   <nav class="outline" aria-label="Project outline">
     <h2>Outline</h2>
     <ol>
-      <li><a href="#videos">Videos <span class="status done">new</span></a></li>
+      <li><a href="#product-video">Product video <span class="status done">1:00</span></a></li>
+      <li><a href="#walkthrough">MLOps walkthrough <span class="status done">5:00</span></a></li>
       <li><a href="#introduction">Introduction <span class="status done">done</span></a></li>
       <li><a href="#scoping">Scoping <span class="status done">done</span></a></li>
       <li><a href="#data">Data <span class="status done">done</span></a></li>
@@ -228,22 +229,24 @@ footer .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; gap: 8px 24p
   </nav>
 
   <main>
-    <!-- 0. Videos -->
-    <section class="page" id="page-videos" data-page="videos" hidden>
-      <h1>Videos</h1>
-      <p class="lede">A one-minute product film, and a three-minute walkthrough of how the whole system is built.</p>
-      <div class="videos">
-        <figure>
-          <h2>Product video (1:00)</h2>
-          <video controls preload="metadata" playsinline poster="assets/videos/product.jpg" src="assets/videos/product.mp4"></video>
-          <figcaption>What an underwriter sees: the risk book, a facility's score and its drivers, and a brief whose every claim resolves to a CMS record.</figcaption>
-        </figure>
-        <figure>
-          <h2>MLOps walkthrough (2:55)</h2>
-          <video controls preload="metadata" playsinline poster="assets/videos/walkthrough.jpg" src="assets/videos/walkthrough.mp4"></video>
-          <figcaption>Seven chapters: problem, data pipeline, Airflow orchestration, ML pipeline, agents, serving and CI/CD, and the app.</figcaption>
-        </figure>
-      </div>
+    <!-- 0a. Product video -->
+    <section class="page" id="page-product-video" data-page="product-video" hidden>
+      <h1>Product video</h1>
+      <p class="lede">One minute: what an underwriter sees in Precursor Intelligence.</p>
+      <figure class="videos">
+        <video controls preload="metadata" playsinline poster="assets/videos/product.jpg" src="assets/videos/product.mp4"></video>
+        <figcaption>The risk book, a facility's score and its drivers, and a brief whose every claim resolves to a CMS record.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 0b. MLOps walkthrough -->
+    <section class="page" id="page-walkthrough" data-page="walkthrough" hidden>
+      <h1>MLOps walkthrough</h1>
+      <p class="lede">Five minutes: how the whole system is built, from CMS open data to the deployed app.</p>
+      <figure class="videos">
+        <video controls preload="metadata" playsinline poster="assets/videos/walkthrough.jpg" src="assets/videos/walkthrough.mp4"></video>
+        <figcaption>Seven chapters: problem, data pipeline, Airflow orchestration, ML pipeline, agents, serving and CI/CD, and the app, including a tour of the state risk map (Illinois, Texas, Pennsylvania).</figcaption>
+      </figure>
     </section>
 
     <!-- 1. Introduction -->
@@ -1050,10 +1053,10 @@ footer .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; gap: 8px 24p
 
 <script>
 (function () {
-  var pages = ["videos", "introduction", "scoping", "data", "modeling", "deployment", "monitoring"];
+  var pages = ["product-video", "walkthrough", "introduction", "scoping", "data", "modeling", "deployment", "monitoring"];
   function show() {
-    var id = (location.hash || "#videos").slice(1);
-    if (pages.indexOf(id) < 0) id = "videos";
+    var id = (location.hash || "#product-video").slice(1);
+    if (pages.indexOf(id) < 0) id = "product-video";
     pages.forEach(function (p) {
       var el = document.getElementById("page-" + p);
       if (el) el.hidden = p !== id;

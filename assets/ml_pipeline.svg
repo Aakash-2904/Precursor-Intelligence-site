@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t-title t-desc">
+  <title id="t-title">Precursor Intelligence ML pipeline: Airflow DAG cms_nh_ml</title>
+  <desc id="t-desc">decide, prepare, then one of four paths (RETUNE, RETRAIN, PROMOTE, SCORE); score, publish, monitor, notify; MLflow tracking and registry with champion and challenger aliases; champion v1 results.</desc>
+  <defs>
+    <style>
+      .ttl { font-size: 20px; font-weight: 600; fill: #202124; }
+      .sub { font-size: 13px; fill: #5f6368; }
+      .lbl { font-size: 14.5px; font-weight: 600; fill: #202124; }
+      .tid { font-size: 14px; font-weight: 600; fill: #202124; font-family: Consolas, 'Cascadia Mono', Menlo, monospace; }
+      .cap { font-size: 12.5px; fill: #5f6368; }
+      .capk { font-size: 12.5px; fill: #3c4043; font-weight: 600; }
+      .grp { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #5f6368; }
+      .lane { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; fill: #5f6368; }
+      .frame { fill: none; stroke: #9aa0a6; stroke-width: 1; }
+      .frame-solid { fill: #fafbfc; stroke: #c4c9cf; stroke-width: 1; }
+      .frame-dash { fill: none; stroke: #9aa0a6; stroke-width: 1; stroke-dasharray: 5 4; }
+      .tile { fill: #ffffff; stroke: #c4c9cf; stroke-width: 1; }
+      .ic { fill: none; stroke: #3c4043; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .wire { fill: none; stroke: #5f6368; stroke-width: 1.5; marker-end: url(#ah); }
+      .wire-acc { fill: none; stroke: #1a73e8; stroke-width: 1.8; marker-end: url(#aha); }
+      .wire-dash { fill: none; stroke: #9aa0a6; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .wire-opt { fill: none; stroke: #5f6368; stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#ah); }
+      .gchip { fill: #e6f4ea; stroke: #188038; stroke-width: 1; }
+      .gchip-t { font-size: 10.5px; font-weight: 700; fill: #188038; }
+      .key-n { font-size: 12px; font-weight: 700; fill: #202124; }
+      .key-t { font-size: 12.5px; fill: #3c4043; }
+      .big { font-size: 30px; font-weight: 600; fill: #202124; }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#5f6368" stroke-width="1.6"/></marker>
+    <marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1a73e8" stroke-width="1.8"/></marker>
+
+    <symbol id="i-table" viewBox="0 0 48 48"><path class="ic" d="M7 9 H41 V39 H7 Z M7 18 H41 M7 27 H41 M19 18 V39 M30 18 V39"/></symbol>
+    <symbol id="i-model" viewBox="0 0 48 48"><circle class="ic" cx="10" cy="14" r="3.5"/><circle class="ic" cx="10" cy="34" r="3.5"/><circle class="ic" cx="24" cy="10" r="3.5"/><circle class="ic" cx="24" cy="24" r="3.5"/><circle class="ic" cx="24" cy="38" r="3.5"/><circle class="ic" cx="38" cy="24" r="3.5"/><path class="ic" d="M13 15 L21 11 M13 16 L21 23 M13 32 L21 25 M13 33 L21 37 M27 11 L35 22 M27 24 H34.5 M27 37 L35 26"/></symbol>
+    <symbol id="i-db" viewBox="0 0 48 48"><ellipse class="ic" cx="24" cy="11" rx="14" ry="5"/><path class="ic" d="M10 11 V37 C10 40 16 42 24 42 C32 42 38 40 38 37 V11 M10 24 C10 27 16 29 24 29 C32 29 38 27 38 24"/></symbol>
+    <symbol id="i-bucket" viewBox="0 0 48 48"><path class="ic" d="M8 12 H40 L36 40 H12 Z M8 12 C8 9 40 9 40 12"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 48 48"><path class="ic" d="M14 32 V22 C14 15 18 11 24 11 C30 11 34 15 34 22 V32 L37 35 H11 Z M21 39 C22 41 26 41 27 39 M24 7 V11"/></symbol>
+    <symbol id="i-warehouse" viewBox="0 0 48 48"><path class="ic" d="M6 20 L24 8 L42 20 V40 H6 Z M14 40 V28 H34 V40 M14 34 H34"/></symbol>
+    <symbol id="i-dag" viewBox="0 0 48 48"><circle class="ic" cx="10" cy="24" r="4"/><circle class="ic" cx="26" cy="12" r="4"/><circle class="ic" cx="26" cy="36" r="4"/><circle class="ic" cx="40" cy="24" r="4"/><path class="ic" d="M13.5 22 L22.5 14 M13.5 26 L22.5 34 M29.5 14 L36.5 22 M29.5 34 L36.5 26"/></symbol>
+  </defs>
+  <rect width="1200" height="800" fill="#ffffff"/>
+  <text x="24" y="38" class="ttl">Precursor Intelligence — ML Pipeline (Airflow DAG cms_nh_ml)</text>
+  <text x="1176" y="38" class="sub" text-anchor="end">monthly batch scoring · started by each new gold</text>
+  <line x1="24" y1="54" x2="1176" y2="54" stroke="#dadce0"/>
+  <rect x="20" y="150" width="128" height="190" class="frame"/>
+  <text x="32" y="168" class="grp">INPUT</text>
+  <rect x="50" y="184" width="68" height="68" rx="4" class="tile"/>
+  <use href="#i-table" x="62" y="196" width="44" height="44"/>
+  <text x="84" y="276" class="lbl" text-anchor="middle">Gold</text>
+  <text x="84" y="294" class="cap" text-anchor="middle">asset</text>
+  <text x="84" y="310" class="cap" text-anchor="middle">cms_nh_gold</text>
+  <text x="84" y="326" class="cap" text-anchor="middle">validated, published</text>
+  <rect x="164" y="66" width="1020" height="498" class="frame"/>
+  <rect x="164" y="66" width="560" height="22" fill="#f1f3f4" stroke="#9aa0a6"/>
+  <text x="176" y="82" class="grp">AIRFLOW DAG · CMS_NH_ML · ONE  precursor-pipeline ml  CONTAINER PER TASK</text>
+  <rect x="180" y="186" width="150" height="100" rx="4" class="tile"/>
+  <rect x="180" y="186" width="150" height="4" fill="#5f6368"/>
+  <text x="255.0" y="210" class="tid" text-anchor="middle">decide</text>
+  <text x="255.0" y="228" class="cap" text-anchor="middle">SKIP · RETRAIN · RETUNE</text>
+  <text x="255.0" y="244" class="cap" text-anchor="middle">SCORE · PROMOTE</text>
+  <text x="255.0" y="260" class="cap" text-anchor="middle">REFUSE = run fails</text>
+  <rect x="348" y="172" width="178" height="128" rx="4" class="tile"/>
+  <rect x="348" y="172" width="178" height="4" fill="#5f6368"/>
+  <text x="437.0" y="196" class="tid" text-anchor="middle">prepare</text>
+  <text x="437.0" y="214" class="cap" text-anchor="middle">pin gold (sha256 check)</text>
+  <text x="437.0" y="230" class="cap" text-anchor="middle">time windows: 20-mo gap</text>
+  <text x="437.0" y="246" class="cap" text-anchor="middle">(12 horizon + 8 posting)</text>
+  <text x="437.0" y="262" class="cap" text-anchor="middle">5 facility-grouped folds</text>
+  <path d="M560,218 L578,236 L560,254 L542,236 Z" class="tile"/>
+  <text x="570" y="274" class="tid">path</text>
+  <path d="M148,236 H178" class="wire"/>
+  <path d="M330,236 H346" class="wire"/>
+  <path d="M526,236 H540" class="wire"/>
+  <text x="618" y="102" class="lane">RETUNE</text>
+  <text x="618" y="192" class="lane">RETRAIN</text>
+  <text x="618" y="330" class="lane">PROMOTE</text>
+  <text x="568" y="401" class="lane">SCORE</text>
+  <rect x="618" y="108" width="124" height="66" rx="4" class="tile"/>
+  <rect x="618" y="108" width="124" height="4" fill="#7e57c2"/>
+  <text x="680.0" y="132" class="tid" text-anchor="middle">tune</text>
+  <text x="680.0" y="150" class="cap" text-anchor="middle">Optuna proposal</text>
+  <rect x="754" y="108" width="124" height="66" rx="4" class="tile"/>
+  <rect x="754" y="108" width="124" height="4" fill="#7e57c2"/>
+  <text x="816.0" y="132" class="tid" text-anchor="middle">tuned_train</text>
+  <text x="816.0" y="150" class="cap" text-anchor="middle">fit the proposal</text>
+  <rect x="890" y="108" width="124" height="66" rx="4" class="tile"/>
+  <rect x="890" y="108" width="124" height="4" fill="#7e57c2"/>
+  <text x="952.0" y="132" class="tid" text-anchor="middle">tuned_evaluate</text>
+  <text x="952.0" y="150" class="cap" text-anchor="middle">same metrics</text>
+  <rect x="1026" y="108" width="124" height="66" rx="4" class="tile"/>
+  <rect x="1026" y="108" width="124" height="4" fill="#7e57c2"/>
+  <text x="1088.0" y="132" class="tid" text-anchor="middle">tuned_gate</text>
+  <text x="1088.0" y="150" class="cap" text-anchor="middle">challenger only</text>
+  <path d="M742,141 H752" class="wire"/>
+  <path d="M878,141 H888" class="wire"/>
+  <path d="M1014,141 H1024" class="wire"/>
+  <rect x="618" y="198" width="176" height="110" rx="4" class="tile"/>
+  <rect x="618" y="198" width="176" height="4" fill="#1a73e8"/>
+  <text x="706.0" y="222" class="tid" text-anchor="middle">train</text>
+  <text x="706.0" y="240" class="cap" text-anchor="middle">LightGBM · LR · ensemble</text>
+  <text x="706.0" y="256" class="cap" text-anchor="middle">Platt-calibrated</text>
+  <text x="706.0" y="272" class="cap" text-anchor="middle">out of fold</text>
+  <text x="706.0" y="288" class="cap" text-anchor="middle">select, then refit</text>
+  <rect x="810" y="198" width="196" height="110" rx="4" class="tile"/>
+  <rect x="810" y="198" width="196" height="4" fill="#1a73e8"/>
+  <text x="908.0" y="222" class="tid" text-anchor="middle">evaluate</text>
+  <text x="908.0" y="240" class="cap" text-anchor="middle">held-out month: PR-AUC,</text>
+  <text x="908.0" y="256" class="cap" text-anchor="middle">Brier, ECE, precision@k</text>
+  <text x="908.0" y="272" class="cap" text-anchor="middle">bootstrap CIs · baselines</text>
+  <text x="908.0" y="288" class="cap" text-anchor="middle">Fairlearn bias slices</text>
+  <rect x="1022" y="198" width="124" height="110" rx="4" class="tile"/>
+  <rect x="1022" y="198" width="124" height="4" fill="#188038"/>
+  <text x="1084.0" y="222" class="tid" text-anchor="middle">gate</text>
+  <rect x="1031" y="232" width="24" height="17" rx="3" class="gchip"/>
+  <text x="1043" y="244.5" class="gchip-t" text-anchor="middle">G1</text>
+  <rect x="1058" y="232" width="24" height="17" rx="3" class="gchip"/>
+  <text x="1070" y="244.5" class="gchip-t" text-anchor="middle">G2</text>
+  <rect x="1085" y="232" width="24" height="17" rx="3" class="gchip"/>
+  <text x="1097" y="244.5" class="gchip-t" text-anchor="middle">G3</text>
+  <rect x="1112" y="232" width="24" height="17" rx="3" class="gchip"/>
+  <text x="1124" y="244.5" class="gchip-t" text-anchor="middle">G4</text>
+  <rect x="1031" y="254" width="24" height="17" rx="3" class="gchip"/>
+  <text x="1043" y="266.5" class="gchip-t" text-anchor="middle">G5</text>
+  <rect x="1058" y="254" width="24" height="17" rx="3" class="gchip"/>
+  <text x="1070" y="266.5" class="gchip-t" text-anchor="middle">G6</text>
+  <rect x="1085" y="254" width="24" height="17" rx="3" class="gchip"/>
+  <text x="1097" y="266.5" class="gchip-t" text-anchor="middle">G7</text>
+  <text x="1084" y="292" class="cap" text-anchor="middle">register · aliases</text>
+  <path d="M794,253 H808" class="wire-acc"/>
+  <path d="M1006,253 H1020" class="wire-acc"/>
+  <rect x="618" y="336" width="176" height="58" rx="4" class="tile"/>
+  <rect x="618" y="336" width="176" height="4" fill="#b8902c"/>
+  <text x="706.0" y="360" class="tid" text-anchor="middle">promote</text>
+  <text x="706.0" y="378" class="cap" text-anchor="middle">manual move / rollback</text>
+  <path d="M560,218 V141 H616" class="wire"/>
+  <path d="M578,236 H616" class="wire-acc"/>
+  <path d="M560,254 V365 H616" class="wire"/>
+  <rect x="180" y="432" width="196" height="112" rx="4" class="tile"/>
+  <rect x="180" y="432" width="196" height="4" fill="#1a73e8"/>
+  <text x="278.0" y="456" class="tid" text-anchor="middle">score</text>
+  <text x="278.0" y="474" class="cap" text-anchor="middle">@champion version</text>
+  <text x="278.0" y="490" class="cap" text-anchor="middle">exact SHAP: top 5 raise,</text>
+  <text x="278.0" y="506" class="cap" text-anchor="middle">top 3 lower per home</text>
+  <text x="278.0" y="522" class="cap" text-anchor="middle">chain roll-up</text>
+  <path d="M410,472 L426,488 L410,504 L394,488 Z" class="tile"/>
+  <text x="410" y="458" class="cap" text-anchor="middle">scored?</text>
+  <rect x="444" y="432" width="150" height="112" rx="4" class="tile"/>
+  <rect x="444" y="432" width="150" height="4" fill="#5f6368"/>
+  <text x="519.0" y="456" class="tid" text-anchor="middle">publish</text>
+  <text x="519.0" y="474" class="cap" text-anchor="middle">verify manifest</text>
+  <text x="519.0" y="490" class="cap" text-anchor="middle">load to BigQuery</text>
+  <text x="519.0" y="506" class="cap" text-anchor="middle">ml_runs row</text>
+  <rect x="618" y="432" width="168" height="112" rx="4" class="tile"/>
+  <rect x="618" y="432" width="168" height="4" fill="#5f6368"/>
+  <text x="702.0" y="456" class="tid" text-anchor="middle">monitor</text>
+  <text x="702.0" y="474" class="cap" text-anchor="middle">feature + score PSI</text>
+  <text x="702.0" y="490" class="cap" text-anchor="middle">train/score skew</text>
+  <text x="702.0" y="506" class="cap" text-anchor="middle">stale champion</text>
+  <text x="702.0" y="522" class="cap" text-anchor="middle">re-tune request</text>
+  <rect x="812" y="430" width="184" height="52" rx="4" class="tile"/>
+  <rect x="812" y="430" width="184" height="4" fill="#7e57c2"/>
+  <text x="904.0" y="454" class="tid" text-anchor="middle">retune_run</text>
+  <text x="904" y="472" class="cap" text-anchor="middle">follow-up auto run if asked</text>
+  <rect x="812" y="494" width="184" height="52" rx="4" class="tile"/>
+  <rect x="812" y="494" width="184" height="4" fill="#5f6368"/>
+  <text x="904.0" y="518" class="tid" text-anchor="middle">scores_ready</text>
+  <text x="904" y="536" class="cap" text-anchor="middle">emits asset cms_nh_scores</text>
+  <rect x="1020" y="430" width="150" height="58" rx="4" class="tile"/>
+  <rect x="1020" y="430" width="150" height="4" fill="#c5221f"/>
+  <text x="1095.0" y="454" class="tid" text-anchor="middle">notify</text>
+  <text x="1095.0" y="472" class="cap" text-anchor="middle">run-summary email</text>
+  <rect x="1020" y="502" width="150" height="44" rx="4" class="tile" stroke-dasharray="4 3"/>
+  <rect x="1020" y="502" width="150" height="4" fill="#9aa0a6"/>
+  <text x="1095.0" y="526" class="tid" text-anchor="middle">mirror_metadata</text>
+  <path d="M560,365 V412" class="wire-dash"/>
+  <path d="M1084,308 V412 H278 V430" class="wire-acc"/>
+  <path d="M706,394 V412" class="wire-dash"/>
+  <path d="M560,412 H560" class="wire-dash"/>
+  <path d="M376,488 H392" class="wire"/>
+  <path d="M426,488 H442" class="wire"/>
+  <path d="M594,488 H616" class="wire"/>
+  <path d="M278,544 V552 H702 V546" class="wire"/>
+  <path d="M786,456 H810" class="wire"/>
+  <path d="M786,520 H810" class="wire"/>
+  <path d="M996,456 H1018" class="wire"/>
+  <path d="M996,520 H1006 V472 H1018" class="wire"/>
+  <path d="M1095,488 V500" class="wire-dash"/>
+  <path d="M1150,141 H1176 V446 H1172" class="wire-opt"/>
+  <text x="1170" y="190" class="cap" text-anchor="end">re-tune summary</text>
+  <text x="188" y="316" class="cap">SKIP: straight to notify</text>
+  <rect x="20" y="584" width="380" height="196" class="frame-solid"/>
+  <text x="32" y="602" class="grp">TRACKING · MLFLOW</text>
+  <rect x="36" y="618" width="56" height="56" rx="4" class="tile"/>
+  <use href="#i-model" x="46" y="628" width="36" height="36"/>
+  <text x="106" y="636" class="lbl">Experiment precursor_y_g12</text>
+  <text x="106" y="654" class="cap">one MLflow run per task, grouped by run id</text>
+  <text x="106" y="696" class="lbl">Registry precursor_y_g12</text>
+  <text x="106" y="714" class="cap">@champion: what score loads, moved</text>
+  <text x="106" y="730" class="cap">only by gate or promote</text>
+  <text x="106" y="746" class="cap">@challenger: newest held version</text>
+  <text x="106" y="762" class="cap">versions: refit packages train logged</text>
+  <rect x="412" y="584" width="380" height="196" class="frame-solid"/>
+  <text x="424" y="602" class="grp">STORES · ALERTS</text>
+  <use href="#i-bucket" x="426" y="614" width="36" height="36"/>
+  <text x="472" y="628" class="lbl">Object store</text>
+  <text x="472" y="645" class="cap">ml/runs/&lt;run id&gt;/ · scores/v=YYYY-MM/</text>
+  <text x="472" y="660" class="cap">status/latest.json</text>
+  <use href="#i-db" x="426" y="672" width="36" height="36"/>
+  <text x="472" y="686" class="lbl">PostgreSQL · ml_runs</text>
+  <text x="472" y="703" class="cap">mirror_metadata copies it to BigQuery</text>
+  <use href="#i-bell" x="426" y="724" width="36" height="36"/>
+  <text x="472" y="740" class="lbl">Email</text>
+  <text x="472" y="757" class="cap">every run's summary · failures alert</text>
+  <rect x="804" y="584" width="376" height="196" class="frame-solid"/>
+  <text x="816" y="602" class="grp">CHAMPION V1 · LIGHTGBM</text>
+  <text x="816" y="626" class="cap">held-out month 2025-02 · 14,643 homes</text>
+  <text x="816" y="664" class="big">0.470</text>
+  <text x="910" y="654" class="capk">PR-AUC</text>
+  <text x="910" y="670" class="cap">95% CI 0.454–0.486</text>
+  <text x="816" y="700" class="cap">Champion</text>
+  <rect x="920" y="688" width="200" height="14" fill="#f1f3f4"/>
+  <rect x="920" y="688" width="188" height="14" fill="#1a73e8"/>
+  <text x="1126" y="700" class="cap">0.470</text>
+  <text x="816" y="722" class="cap">Best baseline</text>
+  <rect x="920" y="710" width="200" height="14" fill="#f1f3f4"/>
+  <rect x="920" y="710" width="158" height="14" fill="#9aa0a6"/>
+  <text x="1126" y="722" class="cap">0.395</text>
+  <text x="816" y="744" class="cap">Base rate</text>
+  <rect x="920" y="732" width="200" height="14" fill="#f1f3f4"/>
+  <rect x="920" y="732" width="102" height="14" fill="#dadce0"/>
+  <text x="1126" y="744" class="cap">0.256</text>
+  <text x="816" y="766" class="cap">ECE 0.028 · Brier 0.171 · 1.8× the base rate</text>
+  <path d="M300,564 V584" class="wire-dash"/>
+  <path d="M600,564 V584" class="wire-dash"/>
+</svg>
