@@ -526,7 +526,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
       <h1>Product video</h1>
       <p class="lede">One minute: what an underwriter sees in Precursor Intelligence.</p>
       <figure class="videos">
-        <video controls preload="metadata" playsinline poster="assets/videos/product.jpg" src="assets/videos/product.mp4"></video>
+        <video id="product-video" controls preload="metadata" playsinline poster="assets/videos/product.jpg" src="assets/videos/product.mp4"></video>
         <figcaption>The risk book, a facility's score and its drivers, and a brief whose every claim resolves to a CMS record.</figcaption>
       </figure>
     </section>
@@ -4209,5 +4209,20 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   <span><small>Live</small>Our website</span>
   <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
 </a>
+<script>
+// Product video: loop while it is full screen, stop looping when full screen ends.
+(function () {
+  var v = document.getElementById("product-video");
+  if (!v) return;
+  function sync() {
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    v.loop = !!fs && (fs === v || fs.contains(v));
+  }
+  document.addEventListener("fullscreenchange", sync);
+  document.addEventListener("webkitfullscreenchange", sync);
+  v.addEventListener("webkitbeginfullscreen", function () { v.loop = true; });  // iOS Safari
+  v.addEventListener("webkitendfullscreen", function () { v.loop = false; });
+})();
+</script>
 </body>
 </html>
