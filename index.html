@@ -579,6 +579,18 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   .overall-arch-svg .ov-hand-line { stroke: #1a73e8; stroke-width: 1.4; stroke-dasharray: 4 3; }
   .overall-arch-svg .ov-head { fill: #5f6368; }
   .overall-arch-svg .ov-asset { fill: #1a73e8; }
+  .overall-arch-svg .more { fill: #ffffff; stroke: #9aa0a6; stroke-width: 1; }
+  .overall-arch-svg .more-plus { stroke: #5f6368; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+  .overall-arch-svg .ov-stage { cursor: pointer; outline: none; }
+  .overall-arch-svg .ov-stage .ov-stage-tile { transition: fill .15s, stroke .15s; }
+  .overall-arch-svg .ov-stage:hover .ov-stage-tile { stroke: #1a73e8; }
+  .overall-arch-svg .ov-stage:focus-visible .ov-stage-tile { stroke: #1a73e8; stroke-width: 3; }
+  .overall-arch-svg .ov-stage.active .ov-stage-tile { stroke: #1a73e8; stroke-width: 2.5; fill: #eef4fe; }
+  .overall-arch-svg .ov-stage.active .more { fill: #1a73e8; stroke: #1a73e8; }
+  .overall-arch-svg .ov-stage.active .more-plus { stroke: #ffffff; }
+  .overall-arch-svg .ov-flow { stroke-dasharray: 9 6; animation: pi-flow 0.9s linear infinite; }
+  .overall-arch-svg .ov-packet { fill: #ff6b4a; stroke: #ffffff; stroke-width: 1.5; }
+  @media (prefers-reduced-motion: reduce) { .overall-arch-svg .ov-flow { animation: none; stroke-dasharray: none; } .overall-arch-svg .ov-packet { display: none; } }
   .overall-arch-svg .ov-asset-t { font-size: 11.5px; font-weight: 700; fill: #ffffff; font-family: ui-monospace, monospace; }
 </style>
         <div class="arch-scroll">
@@ -588,13 +600,15 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <defs><marker id="ov-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ov-head"/></marker><marker id="ov-head-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a73e8"/></marker></defs>
 <text x="40" y="44" class="lbl ov-h">Precursor Intelligence · overall architecture</text>
 <text x="1760" y="44" class="sub" text-anchor="end">CMS open data → calibrated risk score + cited brief, every month · champion v3 · 14,681 homes scored (2026-11)</text>
-<rect x="30" y="70" width="240" height="600" rx="12" class="ov-frame"/>
+<g class="ov-stage" data-ov="trigger" tabindex="0" role="button" aria-label="Trigger: open the inner process">
+<rect x="30" y="70" width="240" height="600" rx="12" class="ov-frame ov-stage-tile"/>
 <text x="44" y="92" class="grp">1 · TRIGGER</text>
+<circle cx="254" cy="87" r="8" class="more"/><path d="M250,87 H258 M254,83 V91" class="more-plus"/>
 <rect x="50" y="105" width="200" height="70" rx="8" class="ov-box ov-src"/>
 <text x="150.0" y="125" class="lbl" text-anchor="middle">CMS Provider Data Catalog</text>
 <text x="150.0" y="143" class="cap" text-anchor="middle">monthly nursing-home release</text>
 <text x="150.0" y="158" class="cap" text-anchor="middle">7 core tables since 2021-01</text>
-<line x1="150" y1="175" x2="150" y2="215" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="150" y1="175" x2="150" y2="215" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="50" y="215" width="200" height="85" rx="8" class="ov-box"/>
 <text x="150.0" y="235" class="lbl" text-anchor="middle">cms_nh_release_check</text>
 <text x="150.0" y="253" class="cap" text-anchor="middle">DAG · @hourly (the only poll)</text>
@@ -605,55 +619,61 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <text x="150.0" y="358" class="cap" text-anchor="middle">NO_CHANGE → stop</text>
 <text x="150.0" y="373" class="cap" text-anchor="middle">PARTIAL → wait an hour</text>
 <text x="150.0" y="388" class="cap" text-anchor="middle">BUSY / BLOCKED → alert</text>
-<rect x="300" y="70" width="330" height="600" rx="12" class="ov-frame"/>
+</g>
+<g class="ov-stage" data-ov="data" tabindex="0" role="button" aria-label="Data pipeline: open the inner process">
+<rect x="300" y="70" width="330" height="600" rx="12" class="ov-frame ov-stage-tile"/>
 <text x="314" y="92" class="grp">2 · DATA PIPELINE · DAG cms_nh_pipeline</text>
+<circle cx="614" cy="87" r="8" class="more"/><path d="M610,87 H618 M614,83 V91" class="more-plus"/>
 <rect x="320" y="105" width="290" height="60" rx="8" class="ov-box"/>
 <text x="465.0" y="125" class="lbl" text-anchor="middle">Ingest</text>
 <text x="465.0" y="143" class="cap" text-anchor="middle">download zips · sha256 · quarantine bad</text>
-<line x1="465" y1="165" x2="465" y2="180" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="465" y1="165" x2="465" y2="180" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="320" y="180" width="290" height="60" rx="8" class="ov-box"/>
 <text x="465.0" y="200" class="lbl" text-anchor="middle">Bronze</text>
 <text x="465.0" y="218" class="cap" text-anchor="middle">every file as lossless Parquet · lineage</text>
-<line x1="465" y1="240" x2="465" y2="255" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="465" y1="240" x2="465" y2="255" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="320" y="255" width="290" height="75" rx="8" class="ov-box"/>
 <text x="465.0" y="275" class="lbl" text-anchor="middle">Silver</text>
 <text x="465.0" y="293" class="cap" text-anchor="middle">one name per column, every vintage</text>
 <text x="465.0" y="308" class="cap" text-anchor="middle">event ledgers: citations, surveys, penalties</text>
-<line x1="465" y1="330" x2="465" y2="330" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="465" y1="330" x2="465" y2="330" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="320" y="330" width="290" height="60" rx="8" class="ov-box"/>
 <text x="465.0" y="350" class="lbl" text-anchor="middle">Validate</text>
 <text x="465.0" y="368" class="cap" text-anchor="middle">Pandera contracts · drift checks</text>
-<line x1="465" y1="390" x2="465" y2="405" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="465" y1="390" x2="465" y2="405" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="320" y="405" width="290" height="75" rx="8" class="ov-box"/>
 <text x="465.0" y="425" class="lbl" text-anchor="middle">Gold</text>
 <text x="465.0" y="443" class="cap" text-anchor="middle">one row per home × month</text>
 <text x="465.0" y="458" class="cap" text-anchor="middle">features · y_g12 label · splits (point in time)</text>
-<line x1="465" y1="480" x2="465" y2="500" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="465" y1="480" x2="465" y2="500" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="320" y="500" width="290" height="75" rx="8" class="ov-box ov-gate"/>
 <text x="465.0" y="520" class="lbl" text-anchor="middle">Gold quality gate</text>
 <text x="465.0" y="538" class="cap" text-anchor="middle">structure · labels · leakage · coverage</text>
 <text x="465.0" y="553" class="cap" text-anchor="middle">pass → publish; DVC snapshot</text>
-<rect x="660" y="70" width="520" height="600" rx="12" class="ov-frame"/>
+</g>
+<g class="ov-stage" data-ov="ml" tabindex="0" role="button" aria-label="ML pipeline: open the inner process">
+<rect x="660" y="70" width="520" height="600" rx="12" class="ov-frame ov-stage-tile"/>
 <text x="674" y="92" class="grp">3 · ML PIPELINE · DAG cms_nh_ml</text>
+<circle cx="1164" cy="87" r="8" class="more"/><path d="M1160,87 H1168 M1164,83 V91" class="more-plus"/>
 <rect x="680" y="100" width="235" height="55" rx="8" class="ov-box"/>
 <text x="797.5" y="120" class="lbl" text-anchor="middle">Decide</text>
 <text x="797.5" y="138" class="cap" text-anchor="middle">RETRAIN · SCORE · SKIP · REFUSE</text>
-<line x1="797" y1="155" x2="797" y2="170" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="797" y1="155" x2="797" y2="170" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="680" y="170" width="235" height="70" rx="8" class="ov-box"/>
 <text x="797.5" y="190" class="lbl" text-anchor="middle">Prepare</text>
 <text x="797.5" y="208" class="cap" text-anchor="middle">pin gold (sha256) · 119 features</text>
 <text x="797.5" y="223" class="cap" text-anchor="middle">11-mo windows · 20-mo gap · 5 folds</text>
-<line x1="797" y1="240" x2="797" y2="255" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="797" y1="240" x2="797" y2="255" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="680" y="255" width="235" height="70" rx="8" class="ov-box"/>
 <text x="797.5" y="275" class="lbl" text-anchor="middle">Train</text>
 <text x="797.5" y="293" class="cap" text-anchor="middle">LightGBM · logistic regression · ensemble</text>
 <text x="797.5" y="308" class="cap" text-anchor="middle">Platt calibration · OOF bias check · select</text>
-<line x1="797" y1="325" x2="797" y2="340" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="797" y1="325" x2="797" y2="340" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="680" y="340" width="235" height="70" rx="8" class="ov-box"/>
 <text x="797.5" y="360" class="lbl" text-anchor="middle">Evaluate</text>
 <text x="797.5" y="378" class="cap" text-anchor="middle">held-out 2025-02 + 2025-03</text>
 <text x="797.5" y="393" class="cap" text-anchor="middle">PR-AUC 0.470 · ECE 0.028</text>
-<line x1="797" y1="410" x2="797" y2="425" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="797" y1="410" x2="797" y2="425" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="680" y="425" width="235" height="70" rx="8" class="ov-box ov-gate"/>
 <text x="797.5" y="445" class="lbl" text-anchor="middle">Gate G1–G7</text>
 <text x="797.5" y="463" class="cap" text-anchor="middle">data · leakage · beats rule · calibration</text>
@@ -661,24 +681,24 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <rect x="930" y="100" width="230" height="60" rx="8" class="ov-box ov-reg"/>
 <text x="1045.0" y="120" class="lbl" text-anchor="middle">MLflow registry</text>
 <text x="1045.0" y="138" class="cap" text-anchor="middle">@champion v3 · @challenger</text>
-<line x1="1045" y1="160" x2="1045" y2="180" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="1045" y1="160" x2="1045" y2="180" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="930" y="180" width="230" height="70" rx="8" class="ov-box"/>
 <text x="1045.0" y="200" class="lbl" text-anchor="middle">Score</text>
 <text x="1045.0" y="218" class="cap" text-anchor="middle">every home · exact SHAP reasons</text>
 <text x="1045.0" y="233" class="cap" text-anchor="middle">chain roll-ups</text>
-<line x1="1045" y1="250" x2="1045" y2="265" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="1045" y1="250" x2="1045" y2="265" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="930" y="265" width="230" height="55" rx="8" class="ov-box"/>
 <text x="1045.0" y="285" class="lbl" text-anchor="middle">Publish</text>
 <text x="1045.0" y="303" class="cap" text-anchor="middle">verify manifest · BigQuery</text>
-<line x1="1045" y1="320" x2="1045" y2="335" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="1045" y1="320" x2="1045" y2="335" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="930" y="335" width="230" height="60" rx="8" class="ov-box"/>
 <text x="1045.0" y="355" class="lbl" text-anchor="middle">Monitor</text>
 <text x="1045.0" y="373" class="cap" text-anchor="middle">feature PSI · score drift · performance</text>
-<line x1="1045" y1="395" x2="1045" y2="410" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="1045" y1="395" x2="1045" y2="410" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="930" y="410" width="230" height="55" rx="8" class="ov-box"/>
 <text x="1045.0" y="430" class="lbl" text-anchor="middle">Notify</text>
 <text x="1045.0" y="448" class="cap" text-anchor="middle">email every run's summary</text>
-<path d="M915,460 H922 V130 H930" class="ov-arrow" fill="none" marker-end="url(#ov-head)"/>
+<path d="M915,460 H922 V130 H930" class="ov-arrow ov-flow" fill="none" marker-end="url(#ov-head)"/>
 <rect x="680" y="515" width="480" height="55" rx="8" class="ov-box ov-muted"/>
 <text x="920.0" y="535" class="lbl" text-anchor="middle">Side paths</text>
 <text x="920.0" y="553" class="cap" text-anchor="middle">re-tune (Optuna, challenger only) · manual promote / rollback</text>
@@ -686,61 +706,74 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <text x="920.0" y="605" class="lbl" text-anchor="middle">Champion v3 · LightGBM · promoted 2026-12-03</text>
 <text x="920.0" y="623" class="cap" text-anchor="middle">PR-AUC 0.470 (0.454–0.486) vs best baseline 0.390 · lift 1.85×</text>
 <text x="920.0" y="638" class="cap" text-anchor="middle">top 10% cited 56% vs 25% base rate</text>
-<rect x="1210" y="70" width="270" height="600" rx="12" class="ov-frame"/>
+</g>
+<g class="ov-stage" data-ov="agents" tabindex="0" role="button" aria-label="AI agents: open the inner process">
+<rect x="1210" y="70" width="270" height="600" rx="12" class="ov-frame ov-stage-tile"/>
 <text x="1224" y="92" class="grp">4 · AI AGENTS · DAG cms_nh_agents</text>
+<circle cx="1464" cy="87" r="8" class="more"/><path d="M1460,87 H1468 M1464,83 V91" class="more-plus"/>
 <rect x="1225" y="105" width="240" height="60" rx="8" class="ov-box"/>
 <text x="1345.0" y="125" class="lbl" text-anchor="middle">Build evidence + corpus</text>
 <text x="1345.0" y="143" class="cap" text-anchor="middle">the month's records, evidence IDs</text>
-<line x1="1345" y1="165" x2="1345" y2="185" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="1345" y1="165" x2="1345" y2="185" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="1225" y="185" width="240" height="60" rx="8" class="ov-box"/>
 <text x="1345.0" y="205" class="lbl" text-anchor="middle">Pre-build briefs</text>
 <text x="1345.0" y="223" class="cap" text-anchor="middle">cached for the dashboard</text>
-<line x1="1345" y1="245" x2="1345" y2="265" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="1345" y1="245" x2="1345" y2="265" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="1225" y="265" width="240" height="140" rx="8" class="ov-box"/>
 <text x="1345.0" y="285" class="lbl" text-anchor="middle">Four read-only agents · Vertex AI</text>
 <text x="1345.0" y="303" class="cap" text-anchor="middle">1 Facility Investigation</text>
 <text x="1345.0" y="318" class="cap" text-anchor="middle">2 Regulatory Evidence Retriever</text>
 <text x="1345.0" y="333" class="cap" text-anchor="middle">3 Model Ops Analyst</text>
 <text x="1345.0" y="348" class="cap" text-anchor="middle">4 Portfolio Briefing</text>
-<line x1="1345" y1="405" x2="1345" y2="425" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="1345" y1="405" x2="1345" y2="425" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="1225" y="425" width="240" height="90" rx="8" class="ov-box ov-gate"/>
 <text x="1345.0" y="445" class="lbl" text-anchor="middle">Five validators</text>
 <text x="1345.0" y="463" class="cap" text-anchor="middle">evidence IDs · numbers · driver direction</text>
 <text x="1345.0" y="478" class="cap" text-anchor="middle">quote fidelity · structure</text>
 <text x="1345.0" y="493" class="cap" text-anchor="middle">fail → retry once → labelled template</text>
-<rect x="1510" y="70" width="260" height="600" rx="12" class="ov-frame"/>
+</g>
+<g class="ov-stage" data-ov="serving" tabindex="0" role="button" aria-label="Serving: open the inner process">
+<rect x="1510" y="70" width="260" height="600" rx="12" class="ov-frame ov-stage-tile"/>
 <text x="1524" y="92" class="grp">5 · SERVING</text>
+<circle cx="1754" cy="87" r="8" class="more"/><path d="M1750,87 H1758 M1754,83 V91" class="more-plus"/>
 <rect x="1525" y="105" width="230" height="90" rx="8" class="ov-box"/>
 <text x="1640.0" y="125" class="lbl" text-anchor="middle">FastAPI · Cloud Run</text>
 <text x="1640.0" y="143" class="cap" text-anchor="middle">Google sign-in</text>
 <text x="1640.0" y="158" class="cap" text-anchor="middle">1–6 instances</text>
 <text x="1640.0" y="173" class="cap" text-anchor="middle">300 runs + $10 spend stop a day</text>
-<line x1="1640" y1="195" x2="1640" y2="225" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="1640" y1="195" x2="1640" y2="225" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="1525" y="225" width="230" height="75" rx="8" class="ov-box"/>
 <text x="1640.0" y="245" class="lbl" text-anchor="middle">React dashboard</text>
 <text x="1640.0" y="263" class="cap" text-anchor="middle">book · facility score + drivers</text>
 <text x="1640.0" y="278" class="cap" text-anchor="middle">cited briefs · Model health</text>
-<line x1="1640" y1="300" x2="1640" y2="330" class="ov-arrow" marker-end="url(#ov-head)"/>
+<line x1="1640" y1="300" x2="1640" y2="330" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="1525" y="330" width="230" height="95" rx="8" class="ov-box ov-src"/>
 <text x="1640.0" y="350" class="lbl" text-anchor="middle">Users</text>
 <text x="1640.0" y="368" class="cap" text-anchor="middle">underwriters: quote / renew</text>
 <text x="1640.0" y="383" class="cap" text-anchor="middle">risk engineers: which homes to visit</text>
 <text x="1640.0" y="398" class="cap" text-anchor="middle">platform team: trust this month?</text>
-<path d="M250,258 H285 V135 H320" class="ov-hand" fill="none" marker-end="url(#ov-head-b)"/>
+</g>
+<path d="M250,258 H285 V135 H320" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
 <path d="M285,258 V678" class="ov-hand-line" fill="none"/>
+<circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M250,258 H285 V135 H320"/></circle>
 <rect x="223.2" y="678" width="123.60000000000001" height="22" rx="11" class="ov-asset"/>
 <text x="285" y="694" class="ov-asset-t" text-anchor="middle">cms_nh_release</text>
-<path d="M610,537 H645 V128 H680" class="ov-hand" fill="none" marker-end="url(#ov-head-b)"/>
+<path d="M610,537 H645 V128 H680" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
 <path d="M645,537 V678" class="ov-hand-line" fill="none"/>
+<circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M610,537 H645 V128 H680"/></circle>
 <rect x="594.3" y="678" width="101.4" height="22" rx="11" class="ov-asset"/>
 <text x="645" y="694" class="ov-asset-t" text-anchor="middle">cms_nh_gold</text>
-<path d="M1160,292 H1195 V135 H1225" class="ov-hand" fill="none" marker-end="url(#ov-head-b)"/>
+<path d="M1160,292 H1195 V135 H1225" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
 <path d="M1195,292 V678" class="ov-hand-line" fill="none"/>
+<circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1160,292 H1195 V135 H1225"/></circle>
 <rect x="1136.9" y="678" width="116.2" height="22" rx="11" class="ov-asset"/>
 <text x="1195" y="694" class="ov-asset-t" text-anchor="middle">cms_nh_scores</text>
-<path d="M1465,215 H1495 V150 H1525" class="ov-hand" fill="none" marker-end="url(#ov-head-b)"/>
-<rect x="30" y="715" width="1740" height="115" rx="12" class="ov-frame"/>
+<path d="M1465,215 H1495 V150 H1525" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
+<circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1465,215 H1495 V150 H1525"/></circle>
+<g class="ov-stage" data-ov="stores" tabindex="0" role="button" aria-label="Stores and artifacts: open the inner process">
+<rect x="30" y="715" width="1740" height="115" rx="12" class="ov-frame ov-stage-tile"/>
 <text x="44" y="737" class="grp">STORES · ARTIFACTS</text>
+<circle cx="1754" cy="732" r="8" class="more"/><path d="M1750,732 H1758 M1754,728 V736" class="more-plus"/>
 <rect x="45" y="745" width="272" height="70" rx="8" class="ov-box ov-store"/>
 <text x="181.0" y="765" class="lbl" text-anchor="middle">GCS object store</text>
 <text x="181.0" y="783" class="cap" text-anchor="middle">bronze · silver · gold · scores (Parquet)</text>
@@ -759,8 +792,11 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <rect x="1480" y="745" width="272" height="70" rx="8" class="ov-box ov-store"/>
 <text x="1616.0" y="765" class="lbl" text-anchor="middle">status/latest.json</text>
 <text x="1616.0" y="783" class="cap" text-anchor="middle">drift signals read by agents + app</text>
-<rect x="30" y="850" width="1740" height="120" rx="12" class="ov-frame"/>
+</g>
+<g class="ov-stage" data-ov="platform" tabindex="0" role="button" aria-label="Platform: open the inner process">
+<rect x="30" y="850" width="1740" height="120" rx="12" class="ov-frame ov-stage-tile"/>
 <text x="44" y="872" class="grp">PLATFORM · SAME CODE ON A LAPTOP AND ON GCP</text>
+<circle cx="1754" cy="867" r="8" class="more"/><path d="M1750,867 H1758 M1754,863 V871" class="more-plus"/>
 <rect x="45" y="880" width="330" height="70" rx="8" class="ov-box ov-plat"/>
 <text x="210.0" y="900" class="lbl" text-anchor="middle">Airflow 3</text>
 <text x="210.0" y="918" class="cap" text-anchor="middle">Docker Compose on a GCP VM · one image per task</text>
@@ -776,10 +812,129 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <rect x="1425" y="880" width="330" height="70" rx="8" class="ov-box ov-plat"/>
 <text x="1590.0" y="900" class="lbl" text-anchor="middle">Reproducibility</text>
 <text x="1590.0" y="918" class="cap" text-anchor="middle">pinned gold + recipe hash → same model</text>
+</g>
 </svg>
         </div>
-        <figcaption>The whole system on one page. Only the hourly release check polls; every other stage is started by the one before it through an Airflow asset (blue): <code>cms_nh_release</code> starts the data pipeline, verified gold (<code>cms_nh_gold</code>) starts the ML pipeline, and published scores (<code>cms_nh_scores</code>) start the agents. The stores and the platform underneath are shared by every stage.</figcaption>
+        <figcaption>The whole system on one page. Click any part (or a tab below) to open its inner process. Only the hourly release check polls; every other stage is started by the one before it through an Airflow asset (blue): <code>cms_nh_release</code> starts the data pipeline, verified gold (<code>cms_nh_gold</code>) starts the ML pipeline, and published scores (<code>cms_nh_scores</code>) start the agents. The stores and the platform underneath are shared by every stage.</figcaption>
       </figure>
+      <div class="stage-tabs ov-tabs" role="tablist" aria-label="Architecture part">
+        <button type="button" role="tab" id="ov-tab-trigger" data-ov="trigger" aria-controls="ov-stage-panel"><i style="background:#1a73e8"></i>Trigger</button>
+        <button type="button" role="tab" id="ov-tab-data" data-ov="data" aria-controls="ov-stage-panel"><i style="background:#b8902c"></i>Data pipeline</button>
+        <button type="button" role="tab" id="ov-tab-ml" data-ov="ml" aria-controls="ov-stage-panel"><i style="background:#8430ce"></i>ML pipeline</button>
+        <button type="button" role="tab" id="ov-tab-agents" data-ov="agents" aria-controls="ov-stage-panel"><i style="background:#188038"></i>AI agents</button>
+        <button type="button" role="tab" id="ov-tab-serving" data-ov="serving" aria-controls="ov-stage-panel"><i style="background:#ff6b4a"></i>Serving</button>
+        <button type="button" role="tab" id="ov-tab-stores" data-ov="stores" aria-controls="ov-stage-panel"><i style="background:#5f6368"></i>Stores</button>
+        <button type="button" role="tab" id="ov-tab-platform" data-ov="platform" aria-controls="ov-stage-panel"><i style="background:#3c4043"></i>Platform</button>
+      </div>
+      <div class="stage-panel" id="ov-stage-panel" role="tabpanel" aria-live="polite"></div>
+<script>
+(function () {
+  var OV = {
+    trigger: { name: "Trigger", color: "#1a73e8",
+      purpose: "The only part of the system that polls. Once an hour it asks whether CMS has published a new release, and starts the data pipeline only when one is ready.",
+      steps: [["Hourly check", "<code>cms_nh_release_check</code>, <code>@hourly</code>, one run at a time, no catch-up, 20-minute timeout"],
+              ["Read the catalog", "The CMS metastore and archive catalog, read-only; nothing is downloaded here"],
+              ["Decide", "READY, RESUME or CHANGED go on; PARTIAL, BUSY, BLOCKED and NO_CHANGE stop"],
+              ["Emit the asset", "<code>cms_nh_release</code>, carrying the decision, so each pipeline run traces back to its check"],
+              ["Alert", "A release that stays partial, or a check that fails twice (CMS unreachable), sends one email"]],
+      io: [["Reads", "CMS catalog; the pipeline's state"], ["Writes", "A decision row in <code>vintage_registry</code>"], ["Starts", "<code>cms_nh_pipeline</code>"], ["Command", "<code>precursor-pipeline check-release</code>"]] },
+    data: { name: "Data pipeline", color: "#b8902c",
+      purpose: "Turns a monthly CMS release into one point-in-time row per home per month, and publishes it only after it passes a quality gate.",
+      steps: [["Ingest", "Download the monthly zips, check sha256, quarantine bad downloads"],
+              ["Bronze", "Every file kept as lossless Parquet, with lineage and hashes"],
+              ["Silver", "One name per column across every vintage; event ledgers for citations, surveys and penalties"],
+              ["Validate", "Pandera contracts and drift checks"],
+              ["Gold", "One row per home × month: features, the <code>y_g12</code> label and splits, point in time"],
+              ["Quality gate", "Structure, label logic, leakage and coverage; only a pass is published"],
+              ["Publish", "Emits <code>cms_nh_gold</code>; gold snapshots versioned in DVC"]],
+      io: [["Started by", "<code>cms_nh_release</code>, or by hand"], ["Writes", "bronze, silver and gold on GCS"], ["Starts", "<code>cms_nh_ml</code>"], ["Detail", '<a href="#data">Data page</a>']] },
+    ml: { name: "ML pipeline", color: "#8430ce",
+      purpose: "Decides what the month needs, trains and checks a new version, lets seven gates decide whether it becomes the champion, then scores every home.",
+      steps: [["Decide", "RETRAIN on new matured labels or a new recipe; SCORE on a new month; SKIP or REFUSE otherwise"],
+              ["Prepare", "Pin gold by sha256; 119 features; 11-month windows, a 20-month gap, 5 facility folds"],
+              ["Train", "LightGBM, logistic regression and their ensemble; Platt calibration; pick by out-of-fold PR-AUC"],
+              ["Evaluate", "Held-out 2025-02 + 2025-03: PR-AUC 0.470, ECE 0.028"],
+              ["Gate", "G1–G7; all pass → <code>@champion</code>, else <code>@challenger</code>"],
+              ["Score", "Every home, with exact SHAP reasons and chain roll-ups: 14,681 for 2026-11"],
+              ["Publish", "Verify the manifest, load BigQuery, emit <code>cms_nh_scores</code>"],
+              ["Monitor + notify", "Feature PSI, score drift, performance; email every run"]],
+      io: [["Started by", "<code>cms_nh_gold</code>"], ["Champion", "v3 LightGBM, promoted automatically 2026-12-03"], ["Starts", "<code>cms_nh_agents</code>"], ["Detail", '<a href="#modeling">Modeling page</a>']] },
+    agents: { name: "AI agents", color: "#188038",
+      purpose: "Turns each month's scores into briefs where every claim cites a CMS record. The agents only read; they never change data.",
+      steps: [["Build evidence", "The month's records, each with an evidence ID"],
+              ["Build the corpus", "Regulation passages for the evidence retriever"],
+              ["Pre-build briefs", "Cached, so the dashboard opens instantly"],
+              ["Four agents", "Facility Investigation, Regulatory Evidence Retriever, Model Ops Analyst, Portfolio Briefing (Vertex AI)"],
+              ["Five validators", "Evidence IDs, numbers, driver direction, quote fidelity, structure"],
+              ["Retry or fall back", "One retry; if it still fails, a labelled template built from the records"]],
+      io: [["Started by", "<code>cms_nh_scores</code>"], ["Reads", "Scores, reasons, evidence, the status file"], ["Never", "Writes to the data or the model"], ["Detail", '<a href="#agents">AI agents page</a>']] },
+    serving: { name: "Serving", color: "#ff6b4a",
+      purpose: "The app underwriters use: a FastAPI back end on Cloud Run and a React dashboard, behind Google sign-in.",
+      steps: [["Sign in", "Google sign-in; access by request"],
+              ["FastAPI on Cloud Run", "1 to 6 instances, one always up"],
+              ["Daily cap", "300 runs and a $10 spend stop a day, shared by every instance; then 429"],
+              ["React dashboard", "The book, a facility's score and drivers, cited briefs, Model health"],
+              ["Users", "Underwriters, risk engineers and the platform team"]],
+      io: [["Reads", "Published scores and briefs"], ["Shows", "Data month, model version and caveat on every view"], ["Detail", '<a href="#deployment">Deployment page</a>']] },
+    stores: { name: "Stores and artifacts", color: "#5f6368",
+      purpose: "Every layer is files on one object store, plus the tables and registries that record what each run did.",
+      steps: [["GCS", "Bronze, silver, gold and scores as Parquet"],
+              ["BigQuery", "Published scores; a mirror of <code>ml_runs</code>"],
+              ["MLflow", "One run per task; the model registry with <code>@champion</code> and <code>@challenger</code>"],
+              ["PostgreSQL", "<code>ml_runs</code>: every decision, gate, promotion and rollback"],
+              ["DVC", "Gold snapshots, e.g. V2026-11"],
+              ["status/latest.json", "This month's drift signals, read by the agents and the app"]],
+      io: [["Local", "The same layout on a laptop's disk"], ["Cloud", "GCS and BigQuery on GCP"]] },
+    platform: { name: "Platform", color: "#3c4043",
+      purpose: "The same code runs on a laptop and on GCP; everything is reproducible and checked on every change.",
+      steps: [["Airflow 3", "Docker Compose on a GCP VM; one image per task"],
+              ["Terraform", "All infrastructure; workload identity, no stored keys"],
+              ["CI", "Tests and a toy ML smoke run on every pull request"],
+              ["CD", "Images built from clean commits and deployed"],
+              ["Cloud Monitoring", "Alerts by email: spend, drift, failures"],
+              ["Reproducibility", "Pinned gold + recipe hash: a rerun gives the same model"]],
+      io: [["Detail", '<a href="#deployment">Deployment</a> and <a href="#monitoring">Monitoring</a> pages']] }
+  };
+  var panel = document.getElementById("ov-stage-panel");
+  if (!panel) return;
+  var tiles = document.querySelectorAll(".overall-arch-svg .ov-stage");
+  var tabs = document.querySelectorAll(".stage-tabs.ov-tabs button");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timer = null;
+  function render(key) {
+    var s = OV[key]; if (!s) return;
+    var html = '<h4><i style="background:' + s.color + '"></i>' + s.name + ' · inner process</h4><p>' + s.purpose + '</p><ol class="substeps">';
+    s.steps.forEach(function (st) { html += "<li><b>" + st[0] + "</b><span>" + st[1] + "</span></li>"; });
+    html += '</ol><dl class="stage-io">';
+    s.io.forEach(function (row) { html += "<div><dt>" + row[0] + "</dt><dd>" + row[1] + "</dd></div>"; });
+    panel.innerHTML = html + "</dl>";
+    panel.setAttribute("aria-labelledby", "ov-tab-" + key);
+    tiles.forEach(function (t) { t.classList.toggle("active", t.getAttribute("data-ov") === key); });
+    tabs.forEach(function (b) { var on = b.getAttribute("data-ov") === key; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+    if (timer) { clearInterval(timer); timer = null; }
+    var items = panel.querySelectorAll(".substeps li"), i = 0;
+    if (!items.length) return;
+    items[0].classList.add("now");
+    if (reduce) return;
+    timer = setInterval(function () { items[i].classList.remove("now"); i = (i + 1) % items.length; items[i].classList.add("now"); }, 1400);
+  }
+  function open(key, scroll) { render(key); if (scroll) panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }); }
+  tiles.forEach(function (t) {
+    t.addEventListener("click", function () { open(t.getAttribute("data-ov"), true); });
+    t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(t.getAttribute("data-ov"), true); } });
+  });
+  tabs.forEach(function (b, idx) {
+    b.addEventListener("click", function () { open(b.getAttribute("data-ov"), false); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var n = (idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[n].focus(); open(tabs[n].getAttribute("data-ov"), false);
+    });
+  });
+  render("ml");
+})();
+</script>
+
       <h2 id="arch1">One month, end to end</h2>
       <ol>
         <li><b>Trigger.</b> <code>cms_nh_release_check</code> reads the CMS catalog every hour. When a new release is ready it emits <code>cms_nh_release</code>. It is the only part that polls.</li>
