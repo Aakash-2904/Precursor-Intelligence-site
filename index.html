@@ -548,7 +548,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
       <p>Insurers price and underwrite nursing-home liability cover once a year, but the risk moves between renewals. Federal inspectors already record the warning signs: citation history, how overdue a home's next inspection is, staffing levels and turnover, fines and quality measures. CMS publishes all of it monthly as open data.</p>
       <p>Precursor Intelligence turns those monthly releases into one score per home per month. Facility scores roll up to the operator (chain) account, and each score comes with the evidence behind it.</p>
       <div class="facts" role="list">
-        <div role="listitem"><b>~15,300</b><span>CMS-certified homes scored</span></div>
+        <div role="listitem"><b>14,681</b><span>CMS-certified homes scored, Nov 2026</span></div>
         <div role="listitem"><b>Monthly</b><span>new score per home</span></div>
         <div role="listitem"><b>12 months</b><span>prediction horizon (6 as a secondary)</span></div>
         <div role="listitem"><b>Airflow 3 · GCP</b><span>orchestration and cloud</span></div>
@@ -1363,7 +1363,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   <rect width="1800" height="1200" fill="#ffffff"/>
   <!-- header -->
   <text x="40" y="40" class="ttl">Precursor Intelligence — ML Pipeline Architecture</text>
-  <text x="1760" y="40" class="sub" text-anchor="end">Airflow DAG cms_nh_ml · champion v1 (LightGBM) · scores 2026-10</text>
+  <text x="1760" y="40" class="sub" text-anchor="end">Airflow DAG cms_nh_ml · champion v3 (LightGBM) · scores 2026-11</text>
   <line x1="40" y1="58" x2="1760" y2="58" stroke="#dadce0"/>
   <!-- input: gold -->
   <rect x="40" y="96" width="180" height="300" class="frame"/>
@@ -1564,7 +1564,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   </g>
   <!-- below the frame: champion, gates, flow -->
   <rect x="40" y="990" width="560" height="140" class="frame"/>
-  <text x="52" y="1008" class="grp">CHAMPION V1 · LIGHTGBM · HELD-OUT MONTH 2025-02</text>
+  <text x="52" y="1008" class="grp">CHAMPION V3 · LIGHTGBM · HELD-OUT 2025-02 + 2025-03</text>
   <text x="60" y="1062" class="big">0.470</text>
   <text x="160" y="1048" class="capk">PR-AUC</text>
   <text x="160" y="1064" class="cap">95% CI 0.454–0.486</text>
@@ -1574,13 +1574,13 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   <text x="548" y="1039" class="cap">0.470</text>
   <text x="310" y="1063" class="cap">Best baseline</text>
   <rect x="400" y="1052" width="140" height="14" fill="#f1f3f4"/>
-  <rect x="400" y="1052" width="111" height="14" fill="#9aa0a6"/>
-  <text x="548" y="1063" class="cap">0.395</text>
+  <rect x="400" y="1052" width="109" height="14" fill="#9aa0a6"/>
+  <text x="548" y="1063" class="cap">0.390</text>
   <text x="310" y="1087" class="cap">Base rate</text>
   <rect x="400" y="1076" width="140" height="14" fill="#f1f3f4"/>
-  <rect x="400" y="1076" width="72" height="14" fill="#dadce0"/>
-  <text x="548" y="1087" class="cap">0.256</text>
-  <text x="60" y="1112" class="cap">ECE 0.028 · Brier 0.171 · ROC-AUC 0.706 · 1.8× the base rate · 14,643 homes</text>
+  <rect x="400" y="1076" width="71" height="14" fill="#dadce0"/>
+  <text x="548" y="1087" class="cap">0.254</text>
+  <text x="60" y="1112" class="cap">Best baseline: 24-month severity · ECE 0.028 · Brier 0.170 · 1.85× base rate</text>
   <rect x="630" y="990" width="380" height="140" class="frame"/>
   <text x="642" y="1008" class="grp">PROMOTION GATES · ALL MUST PASS</text>
   <rect x="650" y="1022" width="26" height="17" rx="3" class="gchip"/>
@@ -1699,8 +1699,8 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
         ["Features", "131 in the feature registry, 12 excluded in <code>ml.yaml</code>: 119 used"],
         ["The 20-month gap", "12-month horizon + 8-month posting buffer, the same lag as production"],
         ["eval_train", "2022-05 to 2023-04: 11 months, 163,066 rows"],
-        ["test", "Held-out month 2025-02: 14,643 homes, 3,750 events"],
-        ["refit_train · score", "2024-02 to 2025-02 (161,460 rows) · 2026-10 (14,686 homes)"],
+        ["test", "Held-out months 2025-02 + 2025-03: 29,283 home-months, 7,451 events (base rate 25.4%)"],
+        ["refit_train · score", "The newest 11 months with known outcomes, up to 2025-03 · 2026-11 (14,681 homes)"],
         ["Folds", "5 facility-grouped folds by a stable hash of the CCN"]
       ],
       io: [
@@ -1718,7 +1718,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
         ["Out of fold", "5 facility-grouped folds: a home is never on both sides of a split"],
         ["Platt calibration", "Fitted on the newest 3 months of out-of-fold predictions"],
         ["OOF bias check", "No gated group with O−E clearly beyond ±0.05"],
-        ["Select", "Highest OOF PR-AUC; within 0.002 the simpler one wins. Champion v1: LightGBM, OOF PR-AUC 0.511"],
+        ["Select", "Highest OOF PR-AUC; within 0.002 the simpler one wins. LightGBM has won every run so far (OOF PR-AUC 0.511 at v1)"],
         ["Refit", "The chosen recipe on <code>refit_train</code>: the model that scores"]
       ],
       io: [
@@ -1734,7 +1734,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
       steps: [
         ["Metrics", "PR-AUC, ROC-AUC, Brier, ECE, precision@k; precision, recall and F1 at the OOF max-F1 threshold"],
         ["Bootstrap CIs", "95% facility bootstrap, 1,000 replicates"],
-        ["Baselines", "Prior-G+ rule 0.311 · 24-month severity 0.395 · star rating 0.330"],
+        ["Baselines", "24-month severity points 0.390 · star rating 0.329 · prior-G+ rule 0.308"],
         ["Bias slices", "Fairlearn <code>MetricFrame</code>: O−E, PR-AUC and error rates per state, ownership, bed band, chain and more"],
         ["Mitigation trade-off", "Ownership reweighting refitted fold by fold and compared on OOF (kept off)"],
         ["SHAP and charts", "<code>shap_mean_abs.csv</code>; PR, ROC, reliability, lift and bias plots"]
@@ -1742,7 +1742,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
       io: [
         ["Reads", "The eval fits, the <code>test</code> frame (2025-02)"],
         ["Writes", "<code>evaluation.json</code>, <code>slices.csv</code>, <code>report/*.png</code>"],
-        ["Result", "Champion v1: PR-AUC 0.470 (0.454–0.486), Brier 0.171, ECE 0.028"],
+        ["Result", "Champion v3: PR-AUC 0.470 (0.454–0.486), Brier 0.170, ECE 0.028"],
         ["Runs in", "<code>heavy</code> pool, 60 min timeout, no retry"]
       ]
     },
@@ -1757,7 +1757,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
         ["G5 Not worse", "Than the champion: PR-AUC −0.01 and Brier +0.005 at most"],
         ["G6 Refit sanity", "OOF lift ≥ 0.85 × the eval fit's; Spearman ≥ 0.9 on the score month"],
         ["G7 Bias", "No slice worse than the champion's; no group's O−E CI outside ±0.05"],
-        ["Register", "All pass → <code>@champion</code>, else <code>@challenger</code>. The first version is never promoted automatically"]
+        ["Register", "All pass → <code>@champion</code>, else <code>@challenger</code>. The first version is never promoted automatically; v3 was, on 2026-12-03"]
       ],
       io: [
         ["Reads", "<code>evaluation.json</code>, the champion's results, <code>ml.yaml: gates</code>"],
@@ -1807,7 +1807,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
       steps: [
         ["Load the champion", "The explicit version in <code>champion.json</code>, sha256-checked against <code>train.json</code>"],
         ["Integrity", "<code>@champion</code> must match the latest promote or rollback in <code>ml_runs</code> (exit 2)"],
-        ["Score", "Every home at t = V: 14,686 homes for 2026-10"],
+        ["Score", "Every home at t = V: 14,681 homes for 2026-11"],
         ["Explain", "Exact SHAP: top 5 risk-raising and top 3 risk-lowering reasons per home"],
         ["Chain roll-up", "<code>chain_scores</code>, plus score drift vs the previous month"],
         ["scored?", "<code>scored</code> short-circuit: no champion yet → <code>publish</code> is skipped"]
@@ -1865,7 +1865,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
       ],
       io: [
         ["Trigger rule", "<code>none_failed</code>: after decide, monitor, tuned_gate, retune_run, scores_ready"],
-        ["Sends", "e.g. <code>[cms_nh_ml] RETRAIN 2026-10</code>"],
+        ["Sends", "e.g. <code>[cms_nh_ml] RETRAIN 2026-11</code>"],
         ["Mirror", "Never decides the run's state; a failed mirror emails on its own"],
         ["Ends", "The run"]
       ]
@@ -1937,11 +1937,64 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 })();
 </script>
       <div class="facts" role="list">
-        <div role="listitem"><b>0.470</b><span>PR-AUC, held-out month 2025-02 (95% CI 0.454–0.486)</span></div>
-        <div role="listitem"><b>1.8×</b><span>the 25.6% base rate</span></div>
+        <div role="listitem"><b>0.470</b><span>PR-AUC, held-out 2025-02 + 2025-03 (95% CI 0.454–0.486)</span></div>
+        <div role="listitem"><b>1.85×</b><span>the 25.4% base rate</span></div>
         <div role="listitem"><b>0.028</b><span>calibration error (ECE)</span></div>
         <div role="listitem"><b>7 gates</b><span>decide the registry's @champion</span></div>
       </div>
+
+      <h2 id="m1">1. Models we compared</h2>
+      <div class="table"><table>
+        <thead><tr><th>Model</th><th>Type</th><th>Test PR-AUC</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td><b>LightGBM (production v3)</b></td><td>gradient-boosted trees</td><td class="num">0.470 (95% CI 0.454–0.486)</td><td><b>Champion</b></td></tr>
+          <tr><td>Logistic regression (C = 0.3)</td><td>linear</td><td class="num">—</td><td>Candidate every run; lower out-of-fold PR-AUC (0.504 vs LightGBM's 0.511 at v1)</td></tr>
+          <tr><td>LightGBM + LR ensemble</td><td>average of log-odds</td><td class="num">—</td><td>Ties LightGBM out of fold (0.511 at v1); within 0.002, the simpler model wins</td></tr>
+          <tr><td>CatBoost / other boosting</td><td>gradient-boosted trees</td><td class="num">0.479–0.490*</td><td>Not adopted</td></tr>
+          <tr><td>FT-Transformer, TabNet, MLP, DeepFM, DCN-v2</td><td>deep learning</td><td class="num">0.436–0.464*</td><td>Rejected: below logistic regression</td></tr>
+        </tbody>
+      </table></div>
+      <p>* Measured in the November experiments on different test windows, so not directly comparable with production.</p>
+      <p>Selection is automatic each run: the highest out-of-fold PR-AUC wins, a simpler model wins ties within 0.002, and test months are never used to choose.</p>
+
+      <h2 id="m2">2. Production v3 results and benchmarks</h2>
+      <p>Held-out months 2025-02 + 2025-03: 29,283 home-months, base rate 25.4%. Run of 2026-12-03, promoted automatically.</p>
+      <div class="table"><table>
+        <thead><tr><th>Metric</th><th>Production v3</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>PR-AUC</td><td class="num">0.470 (0.454–0.486)</td><td>Quality of the top of the list; random = 0.254</td></tr>
+          <tr><td>Lift</td><td class="num">1.85×</td><td>PR-AUC against random</td></tr>
+          <tr><td>ROC-AUC</td><td class="num">0.706 (0.697–0.715)</td><td>Overall ranking</td></tr>
+          <tr><td>Precision@5% / @10%</td><td class="num">0.652 / 0.564</td><td>Of the riskiest 5%, 65% were cited</td></tr>
+          <tr><td>Brier / Brier skill</td><td class="num">0.170 / 0.105</td><td>Probability accuracy</td></tr>
+          <tr><td>ECE / calibration slope</td><td class="num">0.028 / 0.841</td><td>"30%" means about 30%</td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="m2-bench">Benchmarks (PR-AUC)</h3>
+      <div class="table"><table>
+        <thead><tr><th>Approach</th><th>PR-AUC</th></tr></thead>
+        <tbody>
+          <tr><td><b>Our model</b></td><td class="num"><b>0.470</b></td></tr>
+          <tr><td>24-month severity points</td><td class="num">0.390</td></tr>
+          <tr><td>CMS overall star rating</td><td class="num">0.329</td></tr>
+          <tr><td>"Prior harm citation" rule</td><td class="num">0.308</td></tr>
+          <tr><td>Random (base rate)</td><td class="num">0.254</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="m3">3. Promotion gates: v3's results</h2>
+      <div class="table"><table>
+        <thead><tr><th>Gate</th><th>Checks</th><th>v3</th></tr></thead>
+        <tbody>
+          <tr><td>G1 Data</td><td>Input checks passed; gold verified</td><td>Pass</td></tr>
+          <tr><td>G2 Sanity</td><td>No leakage flag; shuffled-label ROC-AUC 0.44–0.56</td><td>Pass: 0.485 (mean of 10)</td></tr>
+          <tr><td>G3 Beats the rule</td><td>PR-AUC above the prior-G+ rule, paired CI above 0</td><td>Pass: +0.163</td></tr>
+          <tr><td>G4 Calibration</td><td>ECE ≤ 0.05, slope 0.7–1.3</td><td>Pass: ECE 0.028, slope 0.841</td></tr>
+          <tr><td>G5 Not worse</td><td>Than the champion (v2): PR-AUC −0.01 and Brier +0.005 at most</td><td>Pass: not worse than v2</td></tr>
+          <tr><td>G6 Refit sanity</td><td>Lift ratio ≥ 0.85, Spearman ≥ 0.9</td><td>Pass: lift ratio 0.946, Spearman 0.918</td></tr>
+          <tr><td>G7 Bias</td><td>No group miscalibrated; none clearly worse than the champion</td><td>Pass: 76 bias tests, 0 failed</td></tr>
+        </tbody>
+      </table></div>
     </section>
 
     <!-- 4b. AI agents -->
@@ -1955,7 +2008,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   <div role="listitem"><b>5 + 1</b><span>validators plus a wording check, on every answer</span></div>
   <div role="listitem"><b>1 retry</b><span>then the deterministic template (<code>fallback=true</code>)</span></div>
   <div role="listitem"><b>~$0.04</b><span>most one run can cost, at the per-run limits</span></div>
-  <div role="listitem"><b>100 runs</b><span>a day, and a $2.00 daily spend stop</span></div>
+  <div role="listitem"><b>300 runs</b><span>a day, and a $10.00 daily spend stop</span></div>
 </div>
 
 <h2 id="agt1">1. The four agents</h2>
@@ -2273,7 +2326,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   <thead><tr><th>Limit</th><th>Value</th></tr></thead>
   <tbody>
     <tr><td>Per run</td><td>6 requests, 200,000 input tokens, 16,000 output tokens, 20 tool calls; about $0.04 at most</td></tr>
-    <tr><td>Per day, shared by every instance</td><td>100 runs and a $2.00 spend stop; a cache hit or a fallback doesn't count as a run</td></tr>
+    <tr><td>Per day, shared by every instance</td><td>300 runs and a $10.00 spend stop; a cache hit or a fallback doesn't count as a run</td></tr>
     <tr><td>Timeouts</td><td>10 s a tool, 90 s an Agent 2 sub-run, 100 s a whole run</td></tr>
     <tr><td>Answer cache</td><td>GCS, keyed on agent, prompt version, model, input, evidence manifest and wording rules; only validated answers</td></tr>
   </tbody>
@@ -2470,7 +2523,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
         ["agent_run", "Totals plus outcome, cache hit, fallback, requests, validator failures"],
         ["Cost", "From the price table: $0.15 in, $0.60 out per million tokens (gpt-oss-120b)"],
         ["Traces", "Spans per run, model call and tool call: Cloud Trace in production, MLflow in evals"],
-        ["Caps", "100 runs a day and a $2.00 daily spend stop, shared by every instance"]
+        ["Caps", "300 runs a day and a $10.00 daily spend stop, shared by every instance"]
       ],
       io: [
         ["Per run", "6 requests · 200,000 input / 16,000 output tokens · 20 tool calls"],
@@ -2946,7 +2999,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   <li><b>The allowlist</b> (<code>api-email-allowlist</code>) reaches the app as an environment variable when an instance starts, so the app never calls Secret Manager. To add a user: add a new version, then deploy the running sha again.</li>
   <li><b>The OAuth client ID is not a secret.</b> It is the repository variable <code>GOOGLE_OAUTH_CLIENT_ID</code>, which CD bakes into the React build as <code>VITE_GOOGLE_CLIENT_ID</code>. Terraform passes the same value to the service as <code>PI_API_OAUTH_CLIENT_ID</code>.</li>
   <li><b>Sessions.</b> The app trades a Google ID token once at <code>POST /api/v1/session</code> for a 12-hour <code>__Host-pi_session</code> cookie (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>). The allowlist is checked on every request, and only a token whose email is verified matches.</li>
-  <li><b>Open paths:</b> <code>/api/v1/health</code>, <code>/api/v1/public/summary</code> (aggregates only), <code>/api/v1/access-requests</code> and signing in. Every other endpoint needs a signed-in user, and the LLM endpoints also enforce a shared daily cap (100 runs and a $2.00 spend stop).</li>
+  <li><b>Open paths:</b> <code>/api/v1/health</code>, <code>/api/v1/public/summary</code> (aggregates only), <code>/api/v1/access-requests</code> and signing in. Every other endpoint needs a signed-in user, and the LLM endpoints also enforce a shared daily cap (300 runs and a $10.00 spend stop).</li>
 </ul>
 
 <!-- ===================== (2) NEW CSS ===================== -->
@@ -2997,7 +3050,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
         ["Allowlist", "Checked on every request; only verified emails match"],
         ["Data endpoints", "<code>/status</code>, <code>/facilities</code>, <code>/overview</code>, <code>/ops</code>: evidence reads, no LLM"],
         ["LLM endpoints", "<code>/facilities/{ccn}/brief</code>, <code>/portfolio/brief</code>, <code>/ops/report</code>, <code>/evidence/search</code>"],
-        ["Daily cap", "Shared counter: 100 runs and a $2.00 spend stop a day, then 429"]
+        ["Daily cap", "Shared counter: 300 runs and a $10.00 spend stop a day, then 429"]
       ],
       io: [
         ["Image", "<code>api:&lt;sha&gt;</code> from <code>docker/backend.Dockerfile</code>: Node 24 build stage, Python 3.12, user 10001"],
@@ -3224,7 +3277,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
         <div role="listitem"><b>0.1</b><span>score PSI that flags score drift</span></div>
         <div role="listitem"><b>15%</b><span>drop in PR-AUC lift that flags performance</span></div>
         <div role="listitem"><b>5%</b><span>agent fallback rate that alerts</span></div>
-        <div role="listitem"><b>$2.00</b><span>agents' daily spend stop</span></div>
+        <div role="listitem"><b>$10.00</b><span>agents' daily spend stop</span></div>
       </div>
 
       <h2 id="mon1">1. What is monitored</h2>
@@ -3241,7 +3294,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
           <tr><td>Model</td><td>Performance trend (test-month PR-AUC lift)</td><td><code>monitor</code></td><td>&gt; 15% under the median of earlier months</td><td>Re-tune request</td></tr>
           <tr><td>Model</td><td>Stale champion</td><td><code>monitor</code></td><td>Labels &gt; 3 months behind</td><td>Alert only</td></tr>
           <tr><td>Agents</td><td>Fallback rate</td><td>Cloud Monitoring</td><td>&gt; 5% of the last hour's runs (at least 20)</td><td>Email alert</td></tr>
-          <tr><td>Agents</td><td>Estimated model spend</td><td>Cloud Monitoring, then the spend stop</td><td>75% of $2.00 a day; stop at $2.00</td><td>Email alert; then 429 until midnight UTC</td></tr>
+          <tr><td>Agents</td><td>Estimated model spend</td><td>Cloud Monitoring, then the spend stop</td><td>75% of $10.00 a day; stop at $10.00</td><td>Email alert; then 429 until midnight UTC</td></tr>
           <tr><td>Agents</td><td>Runs with no answer · users capped</td><td>Cloud Monitoring</td><td>Any in the last hour</td><td>Email alert</td></tr>
           <tr><td>Agents (offline)</td><td>Golden-set quality before a prompt change</td><td><code>llm-eval.yml</code></td><td>Fallback rate ≤ 0.05, citation validity 1.0, …</td><td>The prompt version can't go up</td></tr>
         </tbody>
@@ -3435,7 +3488,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <rect x="1130" y="657" width="10" height="10" rx="2" fill="#b07a12"/>
 <text x="1150" y="667" class="mon-act">Fallback rate over 5% of the last hour's model runs (at least 20 runs)</text>
 <rect x="1130" y="681" width="10" height="10" rx="2" fill="#b07a12"/>
-<text x="1150" y="691" class="mon-act">Spend over 75% of the $2.00 daily stop ($1.50, rolling 24 h)</text>
+<text x="1150" y="691" class="mon-act">Spend over 75% of the $10.00 daily stop ($7.50, rolling 24 h)</text>
 <rect x="1130" y="705" width="10" height="10" rx="2" fill="#c2361f"/>
 <text x="1150" y="715" class="mon-act">Any run with no answer (outcome error) · any user capped (429)</text>
 <rect x="1130" y="729" width="10" height="10" rx="2" fill="#0f766e"/>
@@ -3482,7 +3535,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <rect x="1360" y="826" width="390" height="5" fill="#6b5ba8"/>
 <use href="#mon-i-coin" x="1374" y="854.0" width="36" height="36"/>
 <text x="1422" y="860.0" class="mon-lbl">Cost control</text>
-<text x="1422" y="880.0" class="mon-cap">100 runs a day · $2.00 spend stop</text>
+<text x="1422" y="880.0" class="mon-cap">300 runs a day · $10.00 spend stop</text>
 <text x="1422" y="897.0" class="mon-cap">then 429 until midnight UTC</text>
 <g transform="translate(40,962)">
 <path d="M0,0 H34" class="mon-wire"/><text x="44" y="4" class="mon-cap">signal flow</text>
@@ -3558,13 +3611,13 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
         <thead><tr><th>Alert policy (<code>observability.tf</code>)</th><th>Condition</th><th>Severity</th></tr></thead>
         <tbody>
           <tr><td>Fallback rate</td><td>Fallback runs / runs that reached the model, last hour, &gt; 5%, with at least 20 such runs</td><td>Warning</td></tr>
-          <tr><td>Daily spend</td><td>Estimated cost over the last 24 h &gt; 75% of the $2.00 daily budget ($1.50)</td><td>Warning</td></tr>
+          <tr><td>Daily spend</td><td>Estimated cost over the last 24 h &gt; 75% of the $10.00 daily budget ($7.50)</td><td>Warning</td></tr>
           <tr><td>Runs with no answer</td><td>Any run with outcome <code>error</code> in the last hour</td><td>Error</td></tr>
           <tr><td>Users capped</td><td>Any run refused by the daily cap (429) in the last hour</td><td>Warning</td></tr>
           <tr><td>Access request</td><td>A request from the sign-in screen in the last 5 minutes</td><td>Warning</td></tr>
         </tbody>
       </table></div>
-      <p>Behind the alerts is a hard stop (<code>cost_control</code>): 100 runs a day and a $2.00 spend stop, shared across instances, after which users get 429 until midnight UTC. Before a prompt version goes up, <code>.github/workflows/llm-eval.yml</code> runs that agent's golden set on the real model under a spend cap ($1 by default, $3 at most). It must meet the targets in <code>configs/agents_eval.yaml</code>: citation validity 1.0, numeric consistency 0.98, driver direction 0.95, quote fidelity 1.0, abstention 1.0, fallback rate at most 0.05.</p>
+      <p>Behind the alerts is a hard stop (<code>cost_control</code>): 300 runs a day and a $10.00 spend stop, shared across instances, after which users get 429 until midnight UTC. Before a prompt version goes up, <code>.github/workflows/llm-eval.yml</code> runs that agent's golden set on the real model under a spend cap ($1 by default, $3 at most). It must meet the targets in <code>configs/agents_eval.yaml</code>: citation validity 1.0, numeric consistency 0.98, driver direction 0.95, quote fidelity 1.0, abstention 1.0, fallback rate at most 0.05.</p>
 
       <h2 id="mon7">7. Alerting</h2>
       <p>Pipeline alerts are emails sent by <code>precursorintelligence/alerts.py</code> over TLS to <code>PI_ALERT_EMAIL_TO</code>. With no recipient set, nothing is sent, so tests and laptop runs stay quiet. Sending never fails a task. The agents' alerts go through Cloud Monitoring to the team's five email channels.</p>
@@ -3738,14 +3791,14 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
       purpose: "Cloud Monitoring alert policies, managed in Terraform, watch the log metrics and notify the team's five email channels.",
       steps: [
         ["Fallback rate", "More than 5% of the last hour's runs that reached the model, once there are at least 20 (warning)"],
-        ["Daily spend", "Estimated spend over the last 24 h above 75% of the $2.00 daily stop, i.e. $1.50 (warning)"],
+        ["Daily spend", "Estimated spend over the last 24 h above 75% of the $10.00 daily stop, i.e. $7.50 (warning)"],
         ["Runs with no answer", "Any run with outcome error in the last hour (error)"],
         ["Users capped", "Any run refused with a 429 by the daily cap in the last hour (warning)"],
         ["Access requests", "A request from the sign-in screen in the last 5 minutes"],
         ["Dashboard", "\"Agents\": calls, failed calls, runs by outcome, fallback rate, cost per day and by agent"]
       ],
       io: [
-        ["Hard stop", "<code>cost_control</code>: 100 runs a day and a $2.00 spend stop, then 429 until midnight UTC"],
+        ["Hard stop", "<code>cost_control</code>: 300 runs a day and a $10.00 spend stop, then 429 until midnight UTC"],
         ["Kept in step", "A test checks that the Terraform budget equals <code>daily_spend_stop_usd</code>"],
         ["Channels", "<code>alert_notification_channels</code>, the same ones the Vertex budget uses"]
       ]
