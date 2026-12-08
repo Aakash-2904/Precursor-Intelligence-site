@@ -536,7 +536,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
       <h1>MLOps walkthrough</h1>
       <p class="lede">Five minutes: how the whole system is built, from CMS open data to the deployed app.</p>
       <figure class="videos">
-        <video controls preload="metadata" playsinline poster="assets/videos/walkthrough.jpg" src="assets/videos/walkthrough.mp4"></video>
+        <video id="walkthrough-player" controls preload="metadata" playsinline poster="assets/videos/walkthrough.jpg" src="assets/videos/walkthrough.mp4"></video>
         <figcaption>Seven chapters: problem, data pipeline, Airflow orchestration, ML pipeline, agents, serving and CI/CD, and the app, including a tour of the state risk map (Illinois, Texas, Pennsylvania).</figcaption>
       </figure>
     </section>
@@ -4210,9 +4210,9 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
 </a>
 <script>
-// Product video: loop while it is full screen, stop looping when full screen ends.
-(function () {
-  var v = document.getElementById("product-player");
+// Product and walkthrough videos: each loops while it is full screen, stop looping when full screen ends.
+["product-player", "walkthrough-player"].forEach(function (id) {
+  var v = document.getElementById(id);
   if (!v) return;
   function sync() {
     var fs = document.fullscreenElement || document.webkitFullscreenElement;
@@ -4222,7 +4222,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   document.addEventListener("webkitfullscreenchange", sync);
   v.addEventListener("webkitbeginfullscreen", function () { v.loop = true; });  // iOS Safari
   v.addEventListener("webkitendfullscreen", function () { v.loop = false; });
-})();
+});
 </script>
 </body>
 </html>
