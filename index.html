@@ -624,32 +624,32 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <rect x="300" y="70" width="330" height="600" rx="12" class="ov-frame ov-stage-tile"/>
 <text x="314" y="92" class="grp">2 · DATA PIPELINE · DAG cms_nh_pipeline</text>
 <circle cx="614" cy="87" r="8" class="more"/><path d="M610,87 H618 M614,83 V91" class="more-plus"/>
-<rect x="320" y="105" width="290" height="60" rx="8" class="ov-box"/>
-<text x="465.0" y="125" class="lbl" text-anchor="middle">Ingest</text>
-<text x="465.0" y="143" class="cap" text-anchor="middle">download zips · sha256 · quarantine bad</text>
-<line x1="465" y1="165" x2="465" y2="180" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="320" y="100" width="290" height="60" rx="8" class="ov-box"/>
+<text x="465.0" y="120" class="lbl" text-anchor="middle">Ingest</text>
+<text x="465.0" y="138" class="cap" text-anchor="middle">download zips · sha256 · quarantine bad</text>
+<line x1="465" y1="160" x2="465" y2="180" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="320" y="180" width="290" height="60" rx="8" class="ov-box"/>
 <text x="465.0" y="200" class="lbl" text-anchor="middle">Bronze</text>
 <text x="465.0" y="218" class="cap" text-anchor="middle">every file as lossless Parquet · lineage</text>
-<line x1="465" y1="240" x2="465" y2="255" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="320" y="255" width="290" height="75" rx="8" class="ov-box"/>
-<text x="465.0" y="275" class="lbl" text-anchor="middle">Silver</text>
-<text x="465.0" y="293" class="cap" text-anchor="middle">one name per column, every vintage</text>
-<text x="465.0" y="308" class="cap" text-anchor="middle">event ledgers: citations, surveys, penalties</text>
-<line x1="465" y1="330" x2="465" y2="330" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="320" y="330" width="290" height="60" rx="8" class="ov-box"/>
-<text x="465.0" y="350" class="lbl" text-anchor="middle">Validate</text>
-<text x="465.0" y="368" class="cap" text-anchor="middle">Pandera contracts · drift checks</text>
-<line x1="465" y1="390" x2="465" y2="405" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="320" y="405" width="290" height="75" rx="8" class="ov-box"/>
-<text x="465.0" y="425" class="lbl" text-anchor="middle">Gold</text>
-<text x="465.0" y="443" class="cap" text-anchor="middle">one row per home × month</text>
-<text x="465.0" y="458" class="cap" text-anchor="middle">features · y_g12 label · splits (point in time)</text>
-<line x1="465" y1="480" x2="465" y2="500" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="320" y="500" width="290" height="75" rx="8" class="ov-box ov-gate"/>
-<text x="465.0" y="520" class="lbl" text-anchor="middle">Gold quality gate</text>
-<text x="465.0" y="538" class="cap" text-anchor="middle">structure · labels · leakage · coverage</text>
-<text x="465.0" y="553" class="cap" text-anchor="middle">pass → publish; DVC snapshot</text>
+<line x1="465" y1="240" x2="465" y2="260" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="320" y="260" width="290" height="75" rx="8" class="ov-box"/>
+<text x="465.0" y="280" class="lbl" text-anchor="middle">Silver</text>
+<text x="465.0" y="298" class="cap" text-anchor="middle">one name per column, every vintage</text>
+<text x="465.0" y="313" class="cap" text-anchor="middle">event ledgers: citations, surveys, penalties</text>
+<line x1="465" y1="335" x2="465" y2="355" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="320" y="355" width="290" height="60" rx="8" class="ov-box"/>
+<text x="465.0" y="375" class="lbl" text-anchor="middle">Validate</text>
+<text x="465.0" y="393" class="cap" text-anchor="middle">Pandera contracts · drift checks</text>
+<line x1="465" y1="415" x2="465" y2="435" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="320" y="435" width="290" height="75" rx="8" class="ov-box"/>
+<text x="465.0" y="455" class="lbl" text-anchor="middle">Gold</text>
+<text x="465.0" y="473" class="cap" text-anchor="middle">one row per home × month</text>
+<text x="465.0" y="488" class="cap" text-anchor="middle">features · y_g12 label · splits (point in time)</text>
+<line x1="465" y1="510" x2="465" y2="530" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="320" y="530" width="290" height="75" rx="8" class="ov-box ov-gate"/>
+<text x="465.0" y="550" class="lbl" text-anchor="middle">Gold quality gate</text>
+<text x="465.0" y="568" class="cap" text-anchor="middle">structure · labels · leakage · coverage</text>
+<text x="465.0" y="583" class="cap" text-anchor="middle">pass → publish; DVC snapshot</text>
 </g>
 <g class="ov-stage" data-ov="ml" tabindex="0" role="button" aria-label="ML pipeline: open the inner process">
 <rect x="660" y="70" width="520" height="600" rx="12" class="ov-frame ov-stage-tile"/>
@@ -758,9 +758,9 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M250,258 H285 V135 H320"/></circle>
 <rect x="223.2" y="678" width="123.60000000000001" height="22" rx="11" class="ov-asset"/>
 <text x="285" y="694" class="ov-asset-t" text-anchor="middle">cms_nh_release</text>
-<path d="M610,537 H645 V128 H680" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
-<path d="M645,537 V678" class="ov-hand-line" fill="none"/>
-<circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M610,537 H645 V128 H680"/></circle>
+<path d="M610,567 H645 V128 H680" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
+<path d="M645,567 V678" class="ov-hand-line" fill="none"/>
+<circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M610,567 H645 V128 H680"/></circle>
 <rect x="594.3" y="678" width="101.4" height="22" rx="11" class="ov-asset"/>
 <text x="645" y="694" class="ov-asset-t" text-anchor="middle">cms_nh_gold</text>
 <path d="M1160,292 H1195 V135 H1225" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
@@ -934,6 +934,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   render("ml");
 })();
 </script>
+
 
       <h2 id="arch1">One month, end to end</h2>
       <ol>
