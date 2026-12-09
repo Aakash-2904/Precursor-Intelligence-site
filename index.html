@@ -614,11 +614,13 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <text x="150.0" y="253" class="cap" text-anchor="middle">DAG · @hourly (the only poll)</text>
 <text x="150.0" y="268" class="cap" text-anchor="middle">reads the catalog, read-only</text>
 <text x="150.0" y="283" class="cap" text-anchor="middle">READY / PARTIAL / NO_CHANGE</text>
-<rect x="50" y="320" width="200" height="80" rx="8" class="ov-box ov-muted"/>
+<rect x="50" y="320" width="200" height="110" rx="8" class="ov-box ov-muted"/>
 <text x="150.0" y="340" class="lbl" text-anchor="middle">Most hours</text>
-<text x="150.0" y="358" class="cap" text-anchor="middle">NO_CHANGE → stop</text>
-<text x="150.0" y="373" class="cap" text-anchor="middle">PARTIAL → wait an hour</text>
-<text x="150.0" y="388" class="cap" text-anchor="middle">BUSY / BLOCKED → alert</text>
+<text x="150.0" y="358" class="cap" text-anchor="middle">NO_CHANGE / BUSY / BLOCKED</text>
+<text x="150.0" y="373" class="cap" text-anchor="middle">→ stop quietly</text>
+<text x="150.0" y="388" class="cap" text-anchor="middle">PARTIAL → wait;</text>
+<text x="150.0" y="403" class="cap" text-anchor="middle">alert after 3 days</text>
+<text x="150.0" y="418" class="cap" text-anchor="middle">alert: 3 go-aheads, no run</text>
 </g>
 <g class="ov-stage" data-ov="data" tabindex="0" role="button" aria-label="Data pipeline: open the inner process">
 <rect x="300" y="70" width="330" height="600" rx="12" class="ov-frame ov-stage-tile"/>
@@ -649,35 +651,36 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <rect x="320" y="530" width="290" height="75" rx="8" class="ov-box ov-gate"/>
 <text x="465.0" y="550" class="lbl" text-anchor="middle">Gold quality gate</text>
 <text x="465.0" y="568" class="cap" text-anchor="middle">structure · labels · leakage · coverage</text>
-<text x="465.0" y="583" class="cap" text-anchor="middle">pass → publish; DVC snapshot</text>
+<text x="465.0" y="583" class="cap" text-anchor="middle">pass → publish</text>
 </g>
 <g class="ov-stage" data-ov="ml" tabindex="0" role="button" aria-label="ML pipeline: open the inner process">
 <rect x="660" y="70" width="520" height="600" rx="12" class="ov-frame ov-stage-tile"/>
 <text x="674" y="92" class="grp">3 · ML PIPELINE · DAG cms_nh_ml</text>
 <circle cx="1164" cy="87" r="8" class="more"/><path d="M1160,87 H1168 M1164,83 V91" class="more-plus"/>
-<rect x="680" y="100" width="235" height="55" rx="8" class="ov-box"/>
+<rect x="680" y="100" width="235" height="70" rx="8" class="ov-box"/>
 <text x="797.5" y="120" class="lbl" text-anchor="middle">Decide</text>
 <text x="797.5" y="138" class="cap" text-anchor="middle">RETRAIN · SCORE · SKIP · REFUSE</text>
-<line x1="797" y1="155" x2="797" y2="170" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="680" y="170" width="235" height="70" rx="8" class="ov-box"/>
-<text x="797.5" y="190" class="lbl" text-anchor="middle">Prepare</text>
-<text x="797.5" y="208" class="cap" text-anchor="middle">pin gold (sha256) · 119 features</text>
-<text x="797.5" y="223" class="cap" text-anchor="middle">11-mo windows · 20-mo gap · 5 folds</text>
-<line x1="797" y1="240" x2="797" y2="255" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="680" y="255" width="235" height="70" rx="8" class="ov-box"/>
-<text x="797.5" y="275" class="lbl" text-anchor="middle">Train</text>
-<text x="797.5" y="293" class="cap" text-anchor="middle">LightGBM · logistic regression · ensemble</text>
-<text x="797.5" y="308" class="cap" text-anchor="middle">Platt calibration · OOF bias check · select</text>
-<line x1="797" y1="325" x2="797" y2="340" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="680" y="340" width="235" height="70" rx="8" class="ov-box"/>
-<text x="797.5" y="360" class="lbl" text-anchor="middle">Evaluate</text>
-<text x="797.5" y="378" class="cap" text-anchor="middle">held-out 2025-02 + 2025-03</text>
-<text x="797.5" y="393" class="cap" text-anchor="middle">PR-AUC 0.470 · ECE 0.028</text>
-<line x1="797" y1="410" x2="797" y2="425" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="680" y="425" width="235" height="70" rx="8" class="ov-box ov-gate"/>
-<text x="797.5" y="445" class="lbl" text-anchor="middle">Gate G1–G7</text>
-<text x="797.5" y="463" class="cap" text-anchor="middle">data · leakage · beats rule · calibration</text>
-<text x="797.5" y="478" class="cap" text-anchor="middle">not worse · refit · bias</text>
+<text x="797.5" y="153" class="cap" text-anchor="middle">(+ RETUNE, PROMOTE)</text>
+<line x1="797" y1="170" x2="797" y2="182" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="680" y="182" width="235" height="70" rx="8" class="ov-box"/>
+<text x="797.5" y="202" class="lbl" text-anchor="middle">Prepare</text>
+<text x="797.5" y="220" class="cap" text-anchor="middle">pin gold (sha256) · 119 features</text>
+<text x="797.5" y="235" class="cap" text-anchor="middle">11-mo windows · 20-mo gap · 5 folds</text>
+<line x1="797" y1="252" x2="797" y2="264" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="680" y="264" width="235" height="70" rx="8" class="ov-box"/>
+<text x="797.5" y="284" class="lbl" text-anchor="middle">Train</text>
+<text x="797.5" y="302" class="cap" text-anchor="middle">LightGBM · logistic regression · ensemble</text>
+<text x="797.5" y="317" class="cap" text-anchor="middle">Platt calibration · OOF bias check · select</text>
+<line x1="797" y1="334" x2="797" y2="346" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="680" y="346" width="235" height="70" rx="8" class="ov-box"/>
+<text x="797.5" y="366" class="lbl" text-anchor="middle">Evaluate</text>
+<text x="797.5" y="384" class="cap" text-anchor="middle">held-out 2025-02 + 2025-03</text>
+<text x="797.5" y="399" class="cap" text-anchor="middle">PR-AUC 0.470 · ECE 0.028</text>
+<line x1="797" y1="416" x2="797" y2="428" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="680" y="428" width="235" height="70" rx="8" class="ov-box ov-gate"/>
+<text x="797.5" y="448" class="lbl" text-anchor="middle">Gate G1–G7</text>
+<text x="797.5" y="466" class="cap" text-anchor="middle">data · leakage · beats rule · calibration</text>
+<text x="797.5" y="481" class="cap" text-anchor="middle">not worse · refit · bias</text>
 <rect x="930" y="100" width="230" height="60" rx="8" class="ov-box ov-reg"/>
 <text x="1045.0" y="120" class="lbl" text-anchor="middle">MLflow registry</text>
 <text x="1045.0" y="138" class="cap" text-anchor="middle">@champion v3 · @challenger</text>
@@ -693,7 +696,8 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <line x1="1045" y1="320" x2="1045" y2="335" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="930" y="335" width="230" height="60" rx="8" class="ov-box"/>
 <text x="1045.0" y="355" class="lbl" text-anchor="middle">Monitor</text>
-<text x="1045.0" y="373" class="cap" text-anchor="middle">feature PSI · score drift · performance</text>
+<text x="1045.0" y="373" class="cap" text-anchor="middle">feature PSI · score drift</text>
+<text x="1045.0" y="388" class="cap" text-anchor="middle">writes status/latest.json</text>
 <line x1="1045" y1="395" x2="1045" y2="410" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
 <rect x="930" y="410" width="230" height="55" rx="8" class="ov-box"/>
 <text x="1045.0" y="430" class="lbl" text-anchor="middle">Notify</text>
@@ -707,51 +711,56 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <text x="920.0" y="623" class="cap" text-anchor="middle">PR-AUC 0.470 (0.454–0.486) vs best baseline 0.390 · lift 1.85×</text>
 <text x="920.0" y="638" class="cap" text-anchor="middle">top 10% cited 56% vs 25% base rate</text>
 </g>
-<g class="ov-stage" data-ov="agents" tabindex="0" role="button" aria-label="AI agents: open the inner process">
+<g class="ov-stage" data-ov="agents" tabindex="0" role="button" aria-label="Agents DAG: open the inner process">
 <rect x="1210" y="70" width="270" height="600" rx="12" class="ov-frame ov-stage-tile"/>
-<text x="1224" y="92" class="grp">4 · AI AGENTS · DAG cms_nh_agents</text>
+<text x="1224" y="92" class="grp">4 · AGENTS DAG · cms_nh_agents</text>
 <circle cx="1464" cy="87" r="8" class="more"/><path d="M1460,87 H1468 M1464,83 V91" class="more-plus"/>
 <rect x="1225" y="105" width="240" height="60" rx="8" class="ov-box"/>
 <text x="1345.0" y="125" class="lbl" text-anchor="middle">Build evidence + corpus</text>
-<text x="1345.0" y="143" class="cap" text-anchor="middle">the month's records, evidence IDs</text>
-<line x1="1345" y1="165" x2="1345" y2="185" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="1225" y="185" width="240" height="60" rx="8" class="ov-box"/>
-<text x="1345.0" y="205" class="lbl" text-anchor="middle">Pre-build briefs</text>
-<text x="1345.0" y="223" class="cap" text-anchor="middle">cached for the dashboard</text>
-<line x1="1345" y1="245" x2="1345" y2="265" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="1225" y="265" width="240" height="140" rx="8" class="ov-box"/>
-<text x="1345.0" y="285" class="lbl" text-anchor="middle">Four read-only agents · Vertex AI</text>
-<text x="1345.0" y="303" class="cap" text-anchor="middle">1 Facility Investigation</text>
-<text x="1345.0" y="318" class="cap" text-anchor="middle">2 Regulatory Evidence Retriever</text>
-<text x="1345.0" y="333" class="cap" text-anchor="middle">3 Model Ops Analyst</text>
-<text x="1345.0" y="348" class="cap" text-anchor="middle">4 Portfolio Briefing</text>
-<line x1="1345" y1="405" x2="1345" y2="425" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="1225" y="425" width="240" height="90" rx="8" class="ov-box ov-gate"/>
-<text x="1345.0" y="445" class="lbl" text-anchor="middle">Five validators</text>
-<text x="1345.0" y="463" class="cap" text-anchor="middle">evidence IDs · numbers · driver direction</text>
-<text x="1345.0" y="478" class="cap" text-anchor="middle">quote fidelity · structure</text>
-<text x="1345.0" y="493" class="cap" text-anchor="middle">fail → retry once → labelled template</text>
+<text x="1345.0" y="143" class="cap" text-anchor="middle">the month’s records, evidence IDs</text>
+<line x1="1345" y1="165" x2="1345" y2="190" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="1225" y="190" width="240" height="75" rx="8" class="ov-box"/>
+<text x="1345.0" y="210" class="lbl" text-anchor="middle">Pre-build briefs (Agent 1)</text>
+<text x="1345.0" y="228" class="cap" text-anchor="middle">50 riskiest homes + the demo book</text>
+<text x="1345.0" y="243" class="cap" text-anchor="middle">cached on GCS</text>
+<rect x="1225" y="300" width="240" height="100" rx="8" class="ov-box ov-muted"/>
+<text x="1345.0" y="320" class="lbl" text-anchor="middle">This DAG only prepares inputs</text>
+<text x="1345.0" y="338" class="cap" text-anchor="middle">the four agents run live</text>
+<text x="1345.0" y="353" class="cap" text-anchor="middle">in the API (Serving →)</text>
+<text x="1345.0" y="368" class="cap" text-anchor="middle">and answer users on request</text>
 </g>
 <g class="ov-stage" data-ov="serving" tabindex="0" role="button" aria-label="Serving: open the inner process">
 <rect x="1510" y="70" width="260" height="600" rx="12" class="ov-frame ov-stage-tile"/>
-<text x="1524" y="92" class="grp">5 · SERVING</text>
+<text x="1524" y="92" class="grp">5 · SERVING · LIVE</text>
 <circle cx="1754" cy="87" r="8" class="more"/><path d="M1750,87 H1758 M1754,83 V91" class="more-plus"/>
-<rect x="1525" y="105" width="230" height="90" rx="8" class="ov-box"/>
-<text x="1640.0" y="125" class="lbl" text-anchor="middle">FastAPI · Cloud Run</text>
-<text x="1640.0" y="143" class="cap" text-anchor="middle">Google sign-in</text>
-<text x="1640.0" y="158" class="cap" text-anchor="middle">1–6 instances</text>
-<text x="1640.0" y="173" class="cap" text-anchor="middle">300 runs + $10 spend stop a day</text>
-<line x1="1640" y1="195" x2="1640" y2="225" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="1525" y="225" width="230" height="75" rx="8" class="ov-box"/>
-<text x="1640.0" y="245" class="lbl" text-anchor="middle">React dashboard</text>
-<text x="1640.0" y="263" class="cap" text-anchor="middle">book · facility score + drivers</text>
-<text x="1640.0" y="278" class="cap" text-anchor="middle">cited briefs · Model health</text>
-<line x1="1640" y1="300" x2="1640" y2="330" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
-<rect x="1525" y="330" width="230" height="95" rx="8" class="ov-box ov-src"/>
-<text x="1640.0" y="350" class="lbl" text-anchor="middle">Users</text>
-<text x="1640.0" y="368" class="cap" text-anchor="middle">underwriters: quote / renew</text>
-<text x="1640.0" y="383" class="cap" text-anchor="middle">risk engineers: which homes to visit</text>
-<text x="1640.0" y="398" class="cap" text-anchor="middle">platform team: trust this month?</text>
+<rect x="1525" y="100" width="230" height="85" rx="8" class="ov-box"/>
+<text x="1640.0" y="120" class="lbl" text-anchor="middle">FastAPI · Cloud Run</text>
+<text x="1640.0" y="138" class="cap" text-anchor="middle">Google sign-in · 1–6 instances</text>
+<text x="1640.0" y="153" class="cap" text-anchor="middle">300 runs + $10 spend stop a day</text>
+<line x1="1640" y1="185" x2="1640" y2="203" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="1525" y="203" width="230" height="98" rx="8" class="ov-box"/>
+<text x="1640.0" y="223" class="lbl" text-anchor="middle">Four read-only agents · Vertex AI</text>
+<text x="1640.0" y="241" class="cap" text-anchor="middle">1 Facility Investigation</text>
+<text x="1640.0" y="256" class="cap" text-anchor="middle">2 Regulatory Evidence Retriever</text>
+<text x="1640.0" y="271" class="cap" text-anchor="middle">3 Model Ops Analyst</text>
+<text x="1640.0" y="286" class="cap" text-anchor="middle">4 Portfolio Briefing</text>
+<line x1="1640" y1="301" x2="1640" y2="319" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="1525" y="319" width="230" height="92" rx="8" class="ov-box ov-gate"/>
+<text x="1640.0" y="339" class="lbl" text-anchor="middle">Validators</text>
+<text x="1640.0" y="357" class="cap" text-anchor="middle">evidence IDs · numbers · direction</text>
+<text x="1640.0" y="372" class="cap" text-anchor="middle">quotes · wording · structure</text>
+<text x="1640.0" y="387" class="cap" text-anchor="middle">fail → retry once → template</text>
+<line x1="1640" y1="411" x2="1640" y2="429" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="1525" y="429" width="230" height="75" rx="8" class="ov-box"/>
+<text x="1640.0" y="449" class="lbl" text-anchor="middle">React dashboard</text>
+<text x="1640.0" y="467" class="cap" text-anchor="middle">book · facility score + drivers</text>
+<text x="1640.0" y="482" class="cap" text-anchor="middle">cited briefs · Model health</text>
+<line x1="1640" y1="504" x2="1640" y2="522" class="ov-arrow ov-flow" marker-end="url(#ov-head)"/>
+<rect x="1525" y="522" width="230" height="95" rx="8" class="ov-box ov-src"/>
+<text x="1640.0" y="542" class="lbl" text-anchor="middle">Users</text>
+<text x="1640.0" y="560" class="cap" text-anchor="middle">underwriters: quote / renew</text>
+<text x="1640.0" y="575" class="cap" text-anchor="middle">risk engineers: which homes to visit</text>
+<text x="1640.0" y="590" class="cap" text-anchor="middle">platform team: trust this month?</text>
 </g>
 <path d="M250,258 H285 V135 H320" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
 <path d="M285,258 V678" class="ov-hand-line" fill="none"/>
@@ -763,32 +772,36 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 <circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M610,567 H645 V128 H680"/></circle>
 <rect x="594.3" y="678" width="101.4" height="22" rx="11" class="ov-asset"/>
 <text x="645" y="694" class="ov-asset-t" text-anchor="middle">cms_nh_gold</text>
-<path d="M1160,292 H1195 V135 H1225" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
-<path d="M1195,292 V678" class="ov-hand-line" fill="none"/>
-<circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1160,292 H1195 V135 H1225"/></circle>
+<path d="M1160,365 H1195 V135 H1225" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
+<path d="M1195,365 V678" class="ov-hand-line" fill="none"/>
+<circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1160,365 H1195 V135 H1225"/></circle>
 <rect x="1136.9" y="678" width="116.2" height="22" rx="11" class="ov-asset"/>
 <text x="1195" y="694" class="ov-asset-t" text-anchor="middle">cms_nh_scores</text>
-<path d="M1465,215 H1495 V150 H1525" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
-<circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1465,215 H1495 V150 H1525"/></circle>
+<path d="M1465,227 H1495 V252 H1525" class="ov-hand ov-flow" fill="none" marker-end="url(#ov-head-b)"/>
+<circle r="5" class="ov-packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M1465,227 H1495 V252 H1525"/></circle>
 <g class="ov-stage" data-ov="stores" tabindex="0" role="button" aria-label="Stores and artifacts: open the inner process">
 <rect x="30" y="715" width="1740" height="115" rx="12" class="ov-frame ov-stage-tile"/>
 <text x="44" y="737" class="grp">STORES · ARTIFACTS</text>
 <circle cx="1754" cy="732" r="8" class="more"/><path d="M1750,732 H1758 M1754,728 V736" class="more-plus"/>
 <rect x="45" y="745" width="272" height="70" rx="8" class="ov-box ov-store"/>
 <text x="181.0" y="765" class="lbl" text-anchor="middle">GCS object store</text>
-<text x="181.0" y="783" class="cap" text-anchor="middle">bronze · silver · gold · scores (Parquet)</text>
+<text x="181.0" y="783" class="cap" text-anchor="middle">bronze · silver · gold · scores</text>
+<text x="181.0" y="798" class="cap" text-anchor="middle">agents’ answer cache · accounts</text>
 <rect x="332" y="745" width="272" height="70" rx="8" class="ov-box ov-store"/>
 <text x="468.0" y="765" class="lbl" text-anchor="middle">BigQuery</text>
 <text x="468.0" y="783" class="cap" text-anchor="middle">published scores · ml_runs mirror</text>
+<text x="468.0" y="798" class="cap" text-anchor="middle">agents’ llm_calls</text>
 <rect x="619" y="745" width="272" height="70" rx="8" class="ov-box ov-store"/>
 <text x="755.0" y="765" class="lbl" text-anchor="middle">MLflow</text>
 <text x="755.0" y="783" class="cap" text-anchor="middle">one run per task · model registry</text>
 <rect x="906" y="745" width="272" height="70" rx="8" class="ov-box ov-store"/>
-<text x="1042.0" y="765" class="lbl" text-anchor="middle">PostgreSQL · ml_runs</text>
-<text x="1042.0" y="783" class="cap" text-anchor="middle">decisions · gates · audit trail</text>
+<text x="1042.0" y="765" class="lbl" text-anchor="middle">PostgreSQL</text>
+<text x="1042.0" y="783" class="cap" text-anchor="middle">ml_runs · dq_results</text>
+<text x="1042.0" y="798" class="cap" text-anchor="middle">vintage_registry</text>
 <rect x="1193" y="745" width="272" height="70" rx="8" class="ov-box ov-store"/>
 <text x="1329.0" y="765" class="lbl" text-anchor="middle">DVC</text>
-<text x="1329.0" y="783" class="cap" text-anchor="middle">gold snapshots, e.g. V2026-11</text>
+<text x="1329.0" y="783" class="cap" text-anchor="middle">gold snapshots (manual)</text>
+<text x="1329.0" y="798" class="cap" text-anchor="middle">e.g. V2026-11</text>
 <rect x="1480" y="745" width="272" height="70" rx="8" class="ov-box ov-store"/>
 <text x="1616.0" y="765" class="lbl" text-anchor="middle">status/latest.json</text>
 <text x="1616.0" y="783" class="cap" text-anchor="middle">drift signals read by agents + app</text>
@@ -815,13 +828,13 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
 </g>
 </svg>
         </div>
-        <figcaption>The whole system on one page. Click any part (or a tab below) to open its inner process. Only the hourly release check polls; every other stage is started by the one before it through an Airflow asset (blue): <code>cms_nh_release</code> starts the data pipeline, verified gold (<code>cms_nh_gold</code>) starts the ML pipeline, and published scores (<code>cms_nh_scores</code>) start the agents. The stores and the platform underneath are shared by every stage.</figcaption>
+        <figcaption>The whole system on one page. Click any part (or a tab below) to open its inner process. Only the hourly release check polls; every other stage is started by the one before it through an Airflow asset (blue): <code>cms_nh_release</code> starts the data pipeline, verified gold (<code>cms_nh_gold</code>) starts the ML pipeline, and published scores (<code>cms_nh_scores</code>, emitted after Monitor) start the agents DAG, which prepares evidence and Agent 1’s briefs. The four agents themselves run live in the FastAPI app. The stores and the platform underneath are shared by every stage.</figcaption>
       </figure>
       <div class="stage-tabs ov-tabs" role="tablist" aria-label="Architecture part">
         <button type="button" role="tab" id="ov-tab-trigger" data-ov="trigger" aria-controls="ov-stage-panel"><i style="background:#1a73e8"></i>Trigger</button>
         <button type="button" role="tab" id="ov-tab-data" data-ov="data" aria-controls="ov-stage-panel"><i style="background:#b8902c"></i>Data pipeline</button>
         <button type="button" role="tab" id="ov-tab-ml" data-ov="ml" aria-controls="ov-stage-panel"><i style="background:#8430ce"></i>ML pipeline</button>
-        <button type="button" role="tab" id="ov-tab-agents" data-ov="agents" aria-controls="ov-stage-panel"><i style="background:#188038"></i>AI agents</button>
+        <button type="button" role="tab" id="ov-tab-agents" data-ov="agents" aria-controls="ov-stage-panel"><i style="background:#188038"></i>Agents DAG</button>
         <button type="button" role="tab" id="ov-tab-serving" data-ov="serving" aria-controls="ov-stage-panel"><i style="background:#ff6b4a"></i>Serving</button>
         <button type="button" role="tab" id="ov-tab-stores" data-ov="stores" aria-controls="ov-stage-panel"><i style="background:#5f6368"></i>Stores</button>
         <button type="button" role="tab" id="ov-tab-platform" data-ov="platform" aria-controls="ov-stage-panel"><i style="background:#3c4043"></i>Platform</button>
@@ -836,7 +849,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
               ["Read the catalog", "The CMS metastore and archive catalog, read-only; nothing is downloaded here"],
               ["Decide", "READY, RESUME or CHANGED go on; PARTIAL, BUSY, BLOCKED and NO_CHANGE stop"],
               ["Emit the asset", "<code>cms_nh_release</code>, carrying the decision, so each pipeline run traces back to its check"],
-              ["Alert", "A release that stays partial, or a check that fails twice (CMS unreachable), sends one email"]],
+              ["Alert", "Only two things alert: a PARTIAL release that has lasted 3 days, or 3 go-aheads in a row that started no run. BUSY and BLOCKED stop quietly. A check that still fails after two retries also emails"]],
       io: [["Reads", "CMS catalog; the pipeline's state"], ["Writes", "A decision row in <code>vintage_registry</code>"], ["Starts", "<code>cms_nh_pipeline</code>"], ["Command", "<code>precursor-pipeline check-release</code>"]] },
     data: { name: "Data pipeline", color: "#b8902c",
       purpose: "Turns a monthly CMS release into one point-in-time row per home per month, and publishes it only after it passes a quality gate.",
@@ -846,43 +859,42 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
               ["Validate", "Pandera contracts and drift checks"],
               ["Gold", "One row per home × month: features, the <code>y_g12</code> label and splits, point in time"],
               ["Quality gate", "Structure, label logic, leakage and coverage; only a pass is published"],
-              ["Publish", "Emits <code>cms_nh_gold</code>; gold snapshots versioned in DVC"]],
+              ["Publish", "A pass emits <code>cms_nh_gold</code>. DVC snapshots are a separate manual step (snapshot-gold + dvc add), e.g. V2026-11"]],
       io: [["Started by", "<code>cms_nh_release</code>, or by hand"], ["Writes", "bronze, silver and gold on GCS"], ["Starts", "<code>cms_nh_ml</code>"], ["Detail", '<a href="#data">Data page</a>']] },
     ml: { name: "ML pipeline", color: "#8430ce",
       purpose: "Decides what the month needs, trains and checks a new version, lets seven gates decide whether it becomes the champion, then scores every home.",
-      steps: [["Decide", "RETRAIN on new matured labels or a new recipe; SCORE on a new month; SKIP or REFUSE otherwise"],
+      steps: [["Decide", "RETRAIN on new matured labels or a new recipe; SCORE on a new month; SKIP or REFUSE otherwise; RETUNE and PROMOTE when requested"],
               ["Prepare", "Pin gold by sha256; 119 features; 11-month windows, a 20-month gap, 5 facility folds"],
               ["Train", "LightGBM, logistic regression and their ensemble; Platt calibration; pick by out-of-fold PR-AUC"],
               ["Evaluate", "Held-out 2025-02 + 2025-03: PR-AUC 0.470, ECE 0.028"],
               ["Gate", "G1–G7; all pass → <code>@champion</code>, else <code>@challenger</code>"],
               ["Score", "Every home, with exact SHAP reasons and chain roll-ups: 14,681 for 2026-11"],
-              ["Publish", "Verify the manifest, load BigQuery, emit <code>cms_nh_scores</code>"],
-              ["Monitor + notify", "Feature PSI, score drift, performance; email every run"]],
+              ["Publish", "Verify the manifest, load BigQuery"],
+              ["Monitor + notify", "Feature PSI, score drift, performance; write <code>status/latest.json</code>, then emit <code>cms_nh_scores</code>; email every run"]],
       io: [["Started by", "<code>cms_nh_gold</code>"], ["Champion", "v3 LightGBM, promoted automatically 2026-12-03"], ["Starts", "<code>cms_nh_agents</code>"], ["Detail", '<a href="#modeling">Modeling page</a>']] },
-    agents: { name: "AI agents", color: "#188038",
-      purpose: "Turns each month's scores into briefs where every claim cites a CMS record. The agents only read; they never change data.",
-      steps: [["Build evidence", "The month's records, each with an evidence ID"],
+    agents: { name: "Agents DAG", color: "#188038",
+      purpose: "Once a month, prepares what the agents need. The four agents themselves do not run here: they run live in the FastAPI app and answer users on request.",
+      steps: [["Build evidence", "The month’s records, each with an evidence ID"],
               ["Build the corpus", "Regulation passages for the evidence retriever"],
-              ["Pre-build briefs", "Cached, so the dashboard opens instantly"],
-              ["Four agents", "Facility Investigation, Regulatory Evidence Retriever, Model Ops Analyst, Portfolio Briefing (Vertex AI)"],
-              ["Five validators", "Evidence IDs, numbers, driver direction, quote fidelity, structure"],
-              ["Retry or fall back", "One retry; if it still fails, a labelled template built from the records"]],
-      io: [["Started by", "<code>cms_nh_scores</code>"], ["Reads", "Scores, reasons, evidence, the status file"], ["Never", "Writes to the data or the model"], ["Detail", '<a href="#agents">AI agents page</a>']] },
+              ["Pre-build briefs", "Agent 1’s briefs for the 50 riskiest homes and the demo book, cached on GCS so they open instantly"]],
+      io: [["Started by", "<code>cms_nh_scores</code>"], ["Feeds", "The live agents in Serving: evidence, corpus, cached briefs"], ["Never", "Writes to the data or the model"], ["Detail", '<a href="#agents">AI agents page</a>']] },
     serving: { name: "Serving", color: "#ff6b4a",
-      purpose: "The app underwriters use: a FastAPI back end on Cloud Run and a React dashboard, behind Google sign-in.",
+      purpose: "The app underwriters use: a FastAPI back end on Cloud Run, where the four agents answer live, and a React dashboard, behind Google sign-in.",
       steps: [["Sign in", "Google sign-in; access by request"],
               ["FastAPI on Cloud Run", "1 to 6 instances, one always up"],
               ["Daily cap", "300 runs and a $10 spend stop a day, shared by every instance; then 429"],
+              ["Four agents, live", "Facility Investigation, Regulatory Evidence Retriever, Model Ops Analyst, Portfolio Briefing: read-only, on Vertex AI"],
+              ["Validators", "Every answer: evidence IDs (and their months), numbers, driver direction, quote fidelity, banned wording (no “will be cited”, no underwriting advice), structure; one retry, then a labelled template"],
               ["React dashboard", "The book, a facility's score and drivers, cited briefs, Model health"],
               ["Users", "Underwriters, risk engineers and the platform team"]],
-      io: [["Reads", "Published scores and briefs"], ["Shows", "Data month, model version and caveat on every view"], ["Detail", '<a href="#deployment">Deployment page</a>']] },
+      io: [["Reads", "Published scores, evidence, cached briefs"], ["Calls", "Vertex AI for live agent answers"], ["Shows", "Data month, model version and caveat on every view"], ["Detail", '<a href="#deployment">Deployment page</a>']] },
     stores: { name: "Stores and artifacts", color: "#5f6368",
       purpose: "Every layer is files on one object store, plus the tables and registries that record what each run did.",
-      steps: [["GCS", "Bronze, silver, gold and scores as Parquet"],
-              ["BigQuery", "Published scores; a mirror of <code>ml_runs</code>"],
+      steps: [["GCS", "Bronze, silver, gold and scores as Parquet; the agents’ answer cache; the accounts bucket"],
+              ["BigQuery", "Published scores; a mirror of <code>ml_runs</code>; the agents’ <code>llm_calls</code>"],
               ["MLflow", "One run per task; the model registry with <code>@champion</code> and <code>@challenger</code>"],
-              ["PostgreSQL", "<code>ml_runs</code>: every decision, gate, promotion and rollback"],
-              ["DVC", "Gold snapshots, e.g. V2026-11"],
+              ["PostgreSQL", "<code>ml_runs</code> (every decision, gate, promotion and rollback), <code>dq_results</code>, <code>vintage_registry</code>"],
+              ["DVC", "Gold snapshots taken by hand, e.g. V2026-11"],
               ["status/latest.json", "This month's drift signals, read by the agents and the app"]],
       io: [["Local", "The same layout on a laptop's disk"], ["Cloud", "GCS and BigQuery on GCP"]] },
     platform: { name: "Platform", color: "#3c4043",
@@ -934,6 +946,7 @@ html.pi-opening, html.pi-opening body { overflow: hidden; }
   render("ml");
 })();
 </script>
+
 
 
       <h2 id="arch1">One month, end to end</h2>
